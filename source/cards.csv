@@ -376,7 +376,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 428,14,select_blank,exercise,427,Graph nodes are ___.,operations|tensors|weights,0,,,"In a computation graph, the nodes are operations, such as matrix multiply or add."
 429,14,multiple_choice,exercise,427,Why does a compiler want the graph?,Add layers|Find fusions|Retrain it,1,,,A compiler wants the graph so it can see the whole model and find operations to fuse.
 430,14,match_pairs,exercise,427,Match the graph piece.,Node↔One operation|Edge↔Data flow|Graph↔Whole model|Fusion↔Merged nodes,,,,"A node is one operation, an edge is data flow, the graph is the whole model, and fusion merges nodes."
-431,14,categorize,exercise,427,Node or edge?,Add op↔Node|Tensor flow↔Edge|Matmul↔Node|Data link↔Edge,,,,"Add and matmul are nodes, which are operations; tensor flow and data links are edges."
+431,14,categorize,exercise,427,Node or edge?,ReLU↔Node|Matmul↔Node|Tensors↔Edge|Activations↔Edge,,,,"ReLU and matmul are nodes, which are operations; the tensors and activations flowing between them are edges."
 1413,14,multiple_choice,exercise,427,Compiler must spot mergeable steps. Needs?,Weight file|Graph view|Checkpoint,1,,,"A computation graph shows operations and data flow, which reveals what can be merged."
 432,14,true_false,preview,433,A graph compiler rewrites your model into faster code.,,true,,,It analyzes the whole graph and produces an optimized version.
 433,14,multiple_choice,main,,What does a graph compiler do?,Trains weights|Optimizes graphs|Converts formats,1,,,"Graph compilers such as TensorRT, XLA, TVM and PyTorch's torch.compile fuse operations and pick fast kernels for your hardware. A graph compiler rewrites your model into faster code."

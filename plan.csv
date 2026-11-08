@@ -1,0 +1,149 @@
+section,deck,pack,level,keywords,terms,kind,main_card_id
+Foundations,What a Model Is: Weights and Tensors,What are a model's weights?,1,Weights|Training,Weights|Training,teach,2
+Foundations,What a Model Is: Weights and Tensors,What is a tensor?,1,Tensor|Scalar|Vector|Matrix|Temperature,Tensor|Scalar|Vector|Matrix|Temperature,teach,8
+Foundations,What a Model Is: Weights and Tensors,7B parameters means about 7 billion ___.,1,Parameter count,Parameter count,teach,14
+Foundations,What a Model Is: Weights and Tensors,Higher temperature makes the distribution what?,1,Higher temperature makes the distribution what?,,teach,1789
+Foundations,Training vs Inference,"During inference, weights ___.",1,Inference|Fine-tuning,Inference|Fine-tuning,teach,20
+Foundations,Training vs Inference,Which pass does inference skip?,1,Forward pass|Backward pass|Gradients,Forward pass|Backward pass|Gradients,teach,26
+Foundations,Training vs Inference,Match each step to how often it runs.,1,Match each step to how often it runs.,,teach,32
+Foundations,"Latency, Memory and Money",Pair each measure with its meaning.,1,Latency|Throughput,Latency|Throughput,teach,38
+Foundations,"Latency, Memory and Money",Which two things fill inference memory?,1,Memory footprint|Activations|GPU,Memory footprint|Activations|GPU,teach,44
+Foundations,"Latency, Memory and Money",Serving cost mostly follows ___ time.,1,Cost per request,Cost per request,teach,50
+Foundations,Measure First: Profiling and Benchmarks,What does a profiler find?,1,Profiling|Bottleneck,Profiling|Bottleneck,teach,56
+Foundations,Measure First: Profiling and Benchmarks,Order a fair speed test.,1,Benchmark|Warm-up run,Benchmark|Warm-up run,teach,62
+Foundations,Measure First: Profiling and Benchmarks,Pair each percentile with its meaning.,1,p95 latency|p99 latency,p95 latency|p99 latency,teach,68
+Foundations,Measure First: Profiling and Benchmarks,Benchmark on the ___ hardware.,1,Benchmark on the ___ hardware.,,teach,74
+Foundations,Accuracy vs Speed Trade-offs,Making a model faster often costs what?,1,Accuracy-speed trade-off,Accuracy-speed trade-off,teach,80
+Foundations,Accuracy vs Speed Trade-offs,What is an accuracy budget?,1,Accuracy budget,Accuracy budget,teach,86
+Foundations,Accuracy vs Speed Trade-offs,What is a baseline?,1,Baseline,Baseline,teach,92
+Foundations,Accuracy vs Speed Trade-offs,What is a held-out test set?,1,Held-out test set,Held-out test set,teach,98
+Making Models Smaller,Numeric Precision: FP32 to INT8,Match each format to bytes per number.,1,FP32|Bit,FP32|Bit,teach,104
+Making Models Smaller,Numeric Precision: FP32 to INT8,One FP16 number takes ___ bytes.,1,FP16,FP16,teach,110
+Making Models Smaller,Numeric Precision: FP32 to INT8,What does BF16 keep from FP32?,1,BF16|Overflow,BF16|Overflow,teach,116
+Making Models Smaller,Numeric Precision: FP32 to INT8,INT8 uses ___ the memory of FP16.,1,INT8|4-bit weights,INT8|4-bit weights,teach,122
+Making Models Smaller,Numeric Precision: FP32 to INT8,What is rounding error?,1,Rounding error,Rounding error,teach,128
+Making Models Smaller,Numeric Precision: FP32 to INT8,FP8 is roughly what memory versus FP16?,1,Sparsity|Padding|FP8|E4M3,Sparsity|Padding|FP8|E4M3,teach,1664
+Making Models Smaller,Numeric Precision: FP32 to INT8,E5M2 has how many exponent bits?,1,E5M2,E5M2,teach,1794
+Making Models Smaller,Post-Training Quantization,Order post-training quantization.,1,Quantization|Post-training quantization,Quantization|Post-training quantization,teach,134
+Making Models Smaller,Post-Training Quantization,Converting back: float ≈ integer × ___.,1,Dequantize|Rank,Dequantize|Rank,teach,140
+Making Models Smaller,Post-Training Quantization,What is calibration data for?,1,Calibration data,Calibration data,teach,146
+Making Models Smaller,Post-Training Quantization,Which parts does weight-only quantization shrink?,1,Weight-only quantization,Weight-only quantization,teach,152
+Making Models Smaller,Post-Training Quantization,Which method scales important weights before rounding?,1,GPTQ|AWQ,GPTQ|AWQ,teach,1672
+Making Models Smaller,Post-Training Quantization,Each weight group gets its own ___.,1,Group-wise quantization|Group size,Group-wise quantization|Group size,teach,1679
+Making Models Smaller,Post-Training Quantization,Real value equals integer times what?,1,Quantization scale|Slice,Quantization scale|Slice,teach,1694
+Making Models Smaller,Post-Training Quantization,An outlier stretches the what?,1,Prompt|Outlier,Prompt|Outlier,teach,1785
+Making Models Smaller,Quantization-Aware Training,Order quantization-aware training.,1,Quantization-aware training|Fake quantization|Batching,Quantization-aware training|Fake quantization|Batching,teach,158
+Making Models Smaller,Quantization-Aware Training,When is QAT usually worth it?,1,Pruning,Pruning,teach,164
+Making Models Smaller,Quantization-Aware Training,How does QAT usually start?,1,Pretrained model,Pretrained model,teach,170
+Making Models Smaller,Pruning,What does pruning remove?,1,Magnitude pruning,Magnitude pruning,teach,302
+Making Models Smaller,Pruning,Structured or unstructured pruning?,2,Structured pruning|Unstructured pruning|Attention|Attention head,Structured pruning|Unstructured pruning|Attention|Attention head,teach,308
+Making Models Smaller,Pruning,What is sparsity?,2,What is sparsity?,,teach,314
+Making Models Smaller,Pruning,What follows pruning to recover accuracy?,2,What follows pruning to recover accuracy?,,teach,320
+Making Models Smaller,Knowledge Distillation,Match each model role.,2,Knowledge distillation|Student model,Knowledge distillation|Student model,teach,326
+Making Models Smaller,Knowledge Distillation,What do students copy from teachers?,2,Soft labels,Soft labels,teach,332
+Making Models Smaller,Knowledge Distillation,Higher temperature makes probabilities ___.,2,Higher temperature makes probabilities ___.,,teach,338
+Making Models Smaller,Knowledge Distillation,What do you give up distilling?,2,DistilBERT,DistilBERT,teach,343
+Making Models Smaller,Knowledge Distillation,"In distillation, who is the teacher model?",2,Teacher model|Tokenizer,Teacher model|Tokenizer,teach,1699
+Making Models Smaller,Low-Rank and Weight Sharing,Low-rank factorization splits a matrix into?,2,Low-rank factorization,Low-rank factorization,teach,349
+Making Models Smaller,Low-Rank and Weight Sharing,What does rank control here?,2,What does rank control here?,,teach,355
+Making Models Smaller,Low-Rank and Weight Sharing,Weight sharing reuses the ___ weights.,2,Weight sharing|ALBERT|Tied embeddings,Weight sharing|ALBERT|Tied embeddings,teach,361
+Making Models Smaller,Low-Rank and Weight Sharing,Shared layers still cost what?,2,Shared layers still cost what?,,teach,367
+Faster Compute,"CPU, GPU and Accelerators",Why do GPUs suit neural networks?,2,CPU,CPU,teach,373
+Faster Compute,"CPU, GPU and Accelerators",What is VRAM?,2,VRAM,VRAM,teach,379
+Faster Compute,"CPU, GPU and Accelerators",What is an NPU?,2,NPU|TPU,NPU|TPU,teach,385
+Faster Compute,"CPU, GPU and Accelerators",Memory-bound means waiting on what?,2,Memory-bound|Compute-bound|Bandwidth,Memory-bound|Compute-bound|Bandwidth,teach,391
+Faster Compute,"CPU, GPU and Accelerators",Which is an accelerator?,2,Accelerator,Accelerator,teach,1704
+Faster Compute,Batching,What is batching?,2,Utilization|GPU utilization,Utilization|GPU utilization,teach,397
+Faster Compute,Batching,What does a bigger batch usually cost?,2,What does a bigger batch usually cost?,,teach,403
+Faster Compute,Batching,Dynamic batching waits for what?,2,Dynamic batching|Token,Dynamic batching|Token,teach,409
+Faster Compute,Batching,Padding gives batch items the same ___.,2,Padding gives batch items the same ___.,,teach,415
+Faster Compute,Operator Fusion and Graph Compilers,What does operator fusion combine?,2,Operator fusion|Kernel,Operator fusion|Kernel,teach,421
+Faster Compute,Operator Fusion and Graph Compilers,Match each graph part.,2,Computation graph,Computation graph,teach,427
+Faster Compute,Operator Fusion and Graph Compilers,What does a graph compiler do?,2,Graph compiler|TensorRT|XLA,Graph compiler|TensorRT|XLA,teach,433
+Faster Compute,Operator Fusion and Graph Compilers,What's the cost of compiling?,2,What's the cost of compiling?,,teach,439
+Faster Compute,Operator Fusion and Graph Compilers,What kind of tool is TVM?,2,TVM,TVM,teach,1708
+Faster Compute,Operator Fusion and Graph Compilers,What does torch.compile do?,2,torch.compile,torch.compile,teach,1712
+Faster Compute,Model Formats: ONNX and GGUF,Match each file format to its use.,2,ONNX|ONNX Runtime,ONNX|ONNX Runtime,teach,445
+Faster Compute,Model Formats: ONNX and GGUF,What is GGUF?,2,GGUF|llama.cpp,GGUF|llama.cpp,teach,451
+Faster Compute,Model Formats: ONNX and GGUF,"After conversion, verify what?",2,"After conversion, verify what?",,teach,457
+Faster Compute,Model Formats: ONNX and GGUF,Q4 in GGUF suggests ___ weights.,2,Q4,Q4,teach,463
+Faster Compute,Inference Runtimes,What does an inference runtime do?,2,Inference runtime,Inference runtime,teach,602
+Faster Compute,Inference Runtimes,Match each runtime to its focus.,2,OpenVINO,OpenVINO,teach,608
+Faster Compute,Inference Runtimes,What is an execution provider?,2,Execution provider,Execution provider,teach,614
+LLM-Specific Speedups,Tokens and Context Length,What is a token?,2,What is a token?,,teach,620
+LLM-Specific Speedups,Tokens and Context Length,What limits prompt plus reply length?,2,Context window,Context window,teach,626
+LLM-Specific Speedups,Tokens and Context Length,Longer prompts mostly raise what?,2,Longer prompts mostly raise what?,,teach,632
+LLM-Specific Speedups,The KV Cache,How do LLMs generate replies?,3,Autoregressive decoding,Autoregressive decoding,teach,639
+LLM-Specific Speedups,The KV Cache,Which does the KV cache hold?,3,KV cache,KV cache,teach,645
+LLM-Specific Speedups,The KV Cache,What makes the KV cache grow?,3,What makes the KV cache grow?,,teach,651
+LLM-Specific Speedups,FlashAttention and Attention Tricks,Attention compares each token to?,3,Attention compares each token to?,,teach,657
+LLM-Specific Speedups,FlashAttention and Attention Tricks,FlashAttention mainly cuts ___ traffic.,3,FlashAttention|SRAM|HBM,FlashAttention|SRAM|HBM,teach,663
+LLM-Specific Speedups,FlashAttention and Attention Tricks,Grouped-query attention shrinks what?,3,Grouped-query attention|Sliding-window attention,Grouped-query attention|Sliding-window attention,teach,669
+LLM-Specific Speedups,FlashAttention and Attention Tricks,One layer has several what?,3,One layer has several what?,,teach,1716
+LLM-Specific Speedups,Speculative Decoding,What does a draft model do?,3,Draft model|Target model|Speculative decoding,Draft model|Target model|Speculative decoding,teach,675
+LLM-Specific Speedups,Speculative Decoding,How are drafted tokens checked?,3,How are drafted tokens checked?,,teach,681
+LLM-Specific Speedups,Speculative Decoding,Speedup depends on the ___ rate.,3,Acceptance rate,Acceptance rate,teach,687
+LLM-Specific Speedups,Continuous Batching and Serving Engines,Which describe static batching?,3,Static batching|Cache miss,Static batching|Cache miss,teach,693
+LLM-Specific Speedups,Continuous Batching and Serving Engines,Continuous batching does what?,3,Continuous batching,Continuous batching,teach,699
+LLM-Specific Speedups,Continuous Batching and Serving Engines,What is a serving engine?,3,Serving engine|vLLM|TensorRT-LLM,Serving engine|vLLM|TensorRT-LLM,teach,705
+LLM-Specific Speedups,Continuous Batching and Serving Engines,What does PagedAttention reduce?,3,PagedAttention|KV block|Block table,PagedAttention|KV block|Block table,teach,1687
+LLM-Specific Speedups,Continuous Batching and Serving Engines,Memory fragmentation leaves memory how?,3,Memory fragmentation,Memory fragmentation,teach,1781
+LLM-Specific Speedups,LoRA and QLoRA,Full fine-tuning updates which weights?,3,Full fine-tuning updates which weights?,,teach,711
+LLM-Specific Speedups,LoRA and QLoRA,Which are true of LoRA?,3,LoRA|Adapter,LoRA|Adapter,teach,717
+LLM-Specific Speedups,LoRA and QLoRA,QLoRA keeps its frozen base in ___-bit.,3,QLoRA,QLoRA,teach,723
+LLM-Specific Speedups,LLM Serving Metrics,Order a reply's phases.,3,Prefill,Prefill,teach,1601
+LLM-Specific Speedups,LLM Serving Metrics,Gap between streamed tokens is measured by?,3,Tokens per second,Tokens per second,teach,1608
+LLM-Specific Speedups,LLM Serving Metrics,What does chunked prefill do?,3,Chunked prefill,Chunked prefill,teach,1615
+LLM-Specific Speedups,LLM Serving Metrics,What does goodput count?,3,Goodput,Goodput,teach,1622
+LLM-Specific Speedups,LLM Serving Metrics,The decode phase produces tokens how?,3,Decode phase,Decode phase,teach,1761
+LLM-Specific Speedups,LLM Serving Metrics,Time to first token mostly measures what?,3,Time to first token,Time to first token,teach,1765
+LLM-Specific Speedups,LLM Serving Metrics,Time per output token mostly reflects what?,3,Time per output token,Time per output token,teach,1769
+LLM-Specific Speedups,LLM Serving Metrics,What is a service level objective?,3,Service level objective,Service level objective,teach,1773
+LLM-Specific Speedups,Splitting Models Across GPUs,Model too big for one GPU. Best fix?,3,Parallelism|Sharding|Data parallelism,Parallelism|Sharding|Data parallelism,teach,1629
+LLM-Specific Speedups,Splitting Models Across GPUs,Tensor parallelism splits what across GPUs?,3,Tensor parallelism,Tensor parallelism,teach,1636
+LLM-Specific Speedups,Splitting Models Across GPUs,Pipeline parallelism gives each GPU what?,3,Pipeline parallelism,Pipeline parallelism,teach,1643
+LLM-Specific Speedups,Splitting Models Across GPUs,Which are true of MoE?,3,Expert|Active parameters,Expert|Active parameters,teach,1650
+LLM-Specific Speedups,Splitting Models Across GPUs,Which link is typically fastest between GPUs?,3,Interconnect|NVLink|PCIe,Interconnect|NVLink|PCIe,teach,1657
+LLM-Specific Speedups,Splitting Models Across GPUs,"In a mixture of experts, who picks experts?",3,Mixture of experts,Mixture of experts,teach,1777
+Serving and Cost,Caching and Model Routing,A response cache stores past ___.,3,Response cache|Cache hit,Response cache|Cache hit,teach,902
+Serving and Cost,Caching and Model Routing,Match each term to its meaning.,3,Semantic caching|Embedding|Similarity threshold,Semantic caching|Embedding|Similarity threshold,teach,909
+Serving and Cost,Caching and Model Routing,What does prefix caching reuse?,3,Prefix caching,Prefix caching,teach,916
+Serving and Cost,Caching and Model Routing,What is model routing?,3,Model routing|Cascade,Model routing|Cascade,teach,922
+Serving and Cost,Caching and Model Routing,What happens on a cache miss?,3,What happens on a cache miss?,,teach,1720
+Serving and Cost,Caching and Model Routing,What does a TTL control?,4,TTL,TTL,teach,1725
+Serving and Cost,Autoscaling and Cold Starts,What does autoscaling change?,4,Autoscaling|Replica|Scale out,Autoscaling|Replica|Scale out,teach,929
+Serving and Cost,Autoscaling and Cold Starts,Order a cold start.,4,Cold start,Cold start,teach,936
+Serving and Cost,Autoscaling and Cold Starts,Which setting keeps replicas ready?,4,Warm pool|Minimum replicas,Warm pool|Minimum replicas,teach,943
+Serving and Cost,Autoscaling and Cold Starts,Scale-to-zero means what?,4,Scale-to-zero|Queue depth,Scale-to-zero|Queue depth,teach,950
+Serving and Cost,Cost per Request,Cost divided by ___ gives cost each.,4,Cost divided by ___ gives cost each.,,teach,957
+Serving and Cost,Cost per Request,What is GPU utilization?,4,Right-sizing,Right-sizing,teach,964
+Serving and Cost,Cost per Request,Hosted LLM APIs charge per ___.,4,Hosted LLM APIs charge per ___.,,teach,971
+Serving and Cost,Cost per Request,What is the break-even point?,4,Break-even point|Self-hosting,Break-even point|Self-hosting,teach,978
+Serving and Cost,Cost per Request,Cost per request divides spend by what?,4,Cost per request divides spend by what?,,teach,1730
+Serving and Cost,Cost per Request,Per-token pricing bills by what?,4,Per-token pricing,Per-token pricing,teach,1734
+Serving and Cost,Edge and On-Device Deployment,What is on-device inference?,4,On-device inference,On-device inference,teach,985
+Serving and Cost,Edge and On-Device Deployment,What limits phone models?,4,Thermal throttling,Thermal throttling,teach,992
+Serving and Cost,Edge and On-Device Deployment,Which chip in phones runs neural networks?,4,Core ML,Core ML,teach,999
+Serving and Cost,Edge and On-Device Deployment,What is a hybrid setup?,4,Hybrid deployment,Hybrid deployment,teach,1006
+Serving and Cost,Edge and On-Device Deployment,Edge deployment runs models where?,4,Edge deployment,Edge deployment,teach,1738
+Validating and Shipping,Regression-Testing After Optimizing,What is a regression?,4,Regression,Regression,teach,1013
+Validating and Shipping,Regression-Testing After Optimizing,What is a golden set?,4,Golden set,Golden set,teach,1020
+Validating and Shipping,Regression-Testing After Optimizing,The ___ latency exposes slow outliers.,4,The ___ latency exposes slow outliers.,,teach,1027
+Validating and Shipping,Regression-Testing After Optimizing,Match each term to its meaning.,4,Shadow testing,Shadow testing,teach,1034
+Validating and Shipping,Regression-Testing After Optimizing,A canary release sends traffic where?,4,Canary release,Canary release,teach,1743
+Validating and Shipping,Choosing an Optimization Strategy,What comes first in optimizing?,4,What comes first in optimizing?,,teach,1041
+Validating and Shipping,Choosing an Optimization Strategy,Which usually comes first?,4,Which usually comes first?,,teach,1048
+Validating and Shipping,Choosing an Optimization Strategy,Goal: shrink memory. Try?,4,Goal: shrink memory. Try?,,teach,1055
+Validating and Shipping,Choosing an Optimization Strategy,When should you stop optimizing?,4,Accuracy floor,Accuracy floor,teach,1062
+Validating and Shipping,Choosing an Optimization Strategy,Which is low-hanging fruit?,4,Low-hanging fruit,Low-hanging fruit,teach,1748
+Validating and Shipping,Common Optimization Pitfalls,Biggest pitfall in optimizing?,4,Biggest pitfall in optimizing?,,teach,1069
+Validating and Shipping,Common Optimization Pitfalls,What makes a benchmark misleading?,4,What makes a benchmark misleading?,,teach,1076
+Validating and Shipping,Common Optimization Pitfalls,Average accuracy can hide rare ___.,4,Average accuracy can hide rare ___.,,teach,1083
+Validating and Shipping,Common Optimization Pitfalls,What do huge batches do?,4,What do huge batches do?,,teach,1090
+Validating and Shipping,Common Optimization Pitfalls,Premature optimization skips what?,4,Premature optimization,Premature optimization,teach,1752
+Validating and Shipping,Common Optimization Pitfalls,Bigger batches raise throughput but raise what?,4,Latency-throughput trade-off,Latency-throughput trade-off,teach,1756
+Review,Recap: Key Terms,Recap pack 144,4,Scalar|Vector|Backward pass|Warm-up run|Accuracy-speed trade-off|Held-out test set|Dequantize|Weight-only quantization|GPTQ|AWQ|Group size|Magnitude pruning|Structured pruning|Unstructured pruning|Knowledge distillation|Soft labels|DistilBERT|Low-rank factorization|ALBERT|Tied embeddings,,review,1798
+Review,Recap: Key Terms,Recap pack 145,4,VRAM|Compute-bound|Dynamic batching|Operator fusion|Computation graph|Graph compiler|XLA|Q4|Inference runtime|OpenVINO|Execution provider|Autoregressive decoding|Grouped-query attention|Sliding-window attention|Speculative decoding|Acceptance rate,,review,1805
+Review,Recap: Key Terms,Recap pack 146,4,Serving engine|KV block|Block table|QLoRA|Chunked prefill|Goodput|Sharding|Data parallelism|Expert|Active parameters|Interconnect|NVLink|PCIe|Semantic caching|Embedding|Similarity threshold,,review,1810
+Review,Recap: Key Terms,Recap pack 147,4,Model routing|Cascade|Scale out|Queue depth|Right-sizing|Break-even point|Self-hosting|On-device inference|Thermal throttling|Core ML|Hybrid deployment|Golden set|Shadow testing|Accuracy floor|Teacher model|Accelerator,,review,1815
+Review,Recap: Key Terms,Recap pack 148,4,TVM|TTL|Per-token pricing|Edge deployment|Canary release|Low-hanging fruit|Premature optimization|Latency-throughput trade-off|Decode phase|Time to first token|Time per output token|Service level objective|Mixture of experts|Memory fragmentation|Outlier|E5M2,,review,1820

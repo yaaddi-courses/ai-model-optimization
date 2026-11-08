@@ -249,3 +249,4 @@ Experts,The specialised sub-networks inside a mixture-of-experts model.,,1650,mi
 Outliers,"Unusually extreme values far from the rest, such as a few huge weights or a few very slow requests among thousands.",https://huggingface.co/docs/optimum/concept_guides/quantization,1785,weight-only-quantization#outlier
 Cache hits,"Lookups that find a stored answer, so the model does not have to run at all.",,902,response-caching#cache-hit
 Computation graphs,Models written as operations connected by the tensors that flow between them.,,427,graph-compilers#computation-graph
+Matmul,"Matmul is short for matrix multiplication, the basic operation that combines an input with a layer's weights; most of a model's compute time goes into matmuls.",https://en.wikipedia.org/wiki/Matrix_multiplication,421,operator-fusion
