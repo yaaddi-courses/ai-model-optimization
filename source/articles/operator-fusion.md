@@ -1,6 +1,6 @@
 # Operator fusion and kernels: doing more per trip to memory
 
-**Covers:** Operator fusion, Kernel, ReLU, CUDA, NVIDIA
+**Covers:** Operator fusion, Kernel, Matmul, ReLU, CUDA, NVIDIA
 
 ## The hidden cost of small steps {#overview}
 A model is a chain of small operations: multiply, add, apply a function, and so on. On a GPU, each of these is a separate piece of work, and between them the intermediate result is written out to memory and read back in. Reading and writing memory is slow compared with the arithmetic itself. So a chain of ten tiny steps can spend most of its time moving data and very little time computing. Operator fusion removes that waste. Before we get to it, let's meet the names around it.
@@ -10,6 +10,9 @@ A model is a chain of small operations: multiply, add, apply a function, and so 
 
 ## Kernel {#kernel}
 A **kernel** is a small program that runs on a GPU to perform one operation, such as multiplying matrices or adding two lists of numbers. It is launched across thousands of cores at once. The word has nothing to do with the operating-system kernel. Each kernel launch has a fixed overhead, and each kernel reads its inputs from memory and writes its output back.
+
+## Matmul {#matmul}
+**Matmul** is short for matrix multiplication, the basic operation that combines an input with a layer's weights. Most of a model's compute time goes into matmuls, so they are the typical example of an operation that is limited by computing rather than by memory.
 
 ## ReLU {#relu}
 **ReLU**, short for rectified linear unit, is a function used between layers. It returns zero for negative inputs and the input itself otherwise. In code it is `max(0, x)`. It is cheap to compute, which makes it a good example of an operation whose cost is almost entirely the memory traffic around it.
