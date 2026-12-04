@@ -78,7 +78,7 @@ Graph compiler,A graph compiler analyzes a model's computation graph and rewrite
 TensorRT,TensorRT is NVIDIA's inference optimizer and compiler for running models fast on NVIDIA GPUs.,,433,graph-compilers#tensorrt
 XLA,"XLA is Google's compiler for machine-learning graphs, used with JAX and TensorFlow.",,433,graph-compilers#xla
 TVM,Apache TVM is an open-source compiler that optimizes models for many kinds of hardware.,https://tvm.apache.org/,1708,graph-compilers#tvm
-torch.compile,torch.compile is PyTorch 2's one-line way to compile a model's graph for faster execution.,https://pytorch.org/docs/stable/generated/torch.compile.html,1712,graph-compilers#torch-compile
+torch.compile,torch.compile is PyTorch 2's one-line way to compile a model's graph for faster execution. E.g. fast_model = torch.compile(model) compiles the model graph for faster inference.,https://pytorch.org/docs/stable/generated/torch.compile.html,1712,graph-compilers#torch-compile
 ONNX,"ONNX (Open Neural Network Exchange) is an open file format for a model's graph and weights, letting models move between frameworks and runtimes.",,445,model-formats#onnx
 ONNX Runtime,ONNX Runtime is an engine that runs ONNX models efficiently on many kinds of hardware.,,445,inference-runtimes#onnx-runtime
 GGUF,GGUF is the single-file model format used by llama.cpp and tools like Ollama for running quantized language models locally.,,451,model-formats#gguf
