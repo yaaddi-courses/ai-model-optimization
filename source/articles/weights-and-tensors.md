@@ -1,6 +1,6 @@
 # Weights and tensors: what a model is made of
 
-**Covers:** Weights, Tensor, Scalar, Vector, Matrix, Parameter count, AI, ML
+**Covers:** Weights, Tensor, Scalar, Vector, Matrix, Parameter count, AI, ML, Layer, Layers, Neuron, Neurons, Parameter, Parameters
 
 ## The big picture {#overview}
 Machine learning (ML) is a way of getting a computer to learn a pattern from examples, instead of following rules a person wrote by hand. AI is the wider name for software that does tasks which normally need human judgment, and most AI you meet today is built with ML. A trained ML model is not magic. Open its file, and you find one thing: a very long list of numbers. Everything the model "knows" is stored in those numbers, and everything it does is arithmetic on them.
@@ -8,7 +8,9 @@ Machine learning (ML) is a way of getting a computer to learn a pattern from exa
 In this article we name the three ideas that make that list easy to talk about: weights, tensors and the parameter count. Later articles shrink and speed up models, and every one of those tricks works by changing these numbers or the way they are stored.
 
 ## Weights {#weights}
-A weight is one learned number. Training starts with random weights and adjusts them, example after example, until the model's answers are good. After training, the weights are fixed, and they alone decide what the model predicts.
+A weight is one learned number. Training starts with random weights and adjusts them, example after example, until the model's answers are good. After training, the weights are fixed, and they alone decide what the model predicts. You will also hear them called parameters: a parameter is any number a model learns in training.
+
+The weights are organised in layers. A layer is one stage of a neural network: it takes numbers in, combines them with its weights and passes the result on. Inside a layer, each small unit that adds up its weighted inputs and passes on one number is called a neuron.
 
 Think of a recipe card where each ingredient has an amount. The amounts are the weights. Change one amount slightly, and the dish changes slightly. Change many of them, and you get a different dish. A model file is mostly a huge recipe card, with millions or billions of amounts.
 

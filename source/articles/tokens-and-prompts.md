@@ -1,6 +1,6 @@
 # Tokens, prompts and the context window
 
-**Covers:** Token, Tokenizer, Prompt, Context window, LLM
+**Covers:** Token, Tokenizer, Prompt, Context window, LLM, LLMs, Vocabulary
 
 ## What a language model reads {#overview}
 When you read this sentence, you see letters and words. A large language model, or LLM, does not. An LLM is a neural network trained on huge amounts of text to predict and generate language, and it reads small pieces called tokens. Everything about its cost and its limits is counted in them. Once you know how tokens work, you can estimate cost, plan prompts, and understand why a long conversation eventually breaks.
@@ -9,7 +9,7 @@ When you read this sentence, you see letters and words. A large language model, 
 A **token** is a small chunk of text: a whole common word, part of a rarer word, or a symbol. The word "the" is usually one token. A rare word such as "unbreakable" might be three: "un", "break" and "able". In English, one token averages roughly three quarters of a word, so 1,000 tokens is about 750 words. Other languages often need more tokens for the same meaning.
 
 ## Tokenizer {#tokenizer}
-Who does the cutting? The **tokenizer** is the program that splits raw text into tokens using a fixed vocabulary, and turns tokens back into readable text at the end. Each token has an ID number, and those numbers are what the model actually receives. Every model has its own tokenizer, so the same sentence can produce a different count in different models.
+Who does the cutting? The **tokenizer** is the program that splits raw text into tokens using a fixed vocabulary (the list of all the tokens the model knows), and turns tokens back into readable text at the end. Each token has an ID number, and those numbers are what the model actually receives. Every model has its own tokenizer, so the same sentence can produce a different count in different models.
 
 ## Prompt {#prompt}
 The **prompt** is the input text you give the model: a question, an instruction, or a long document with a question at the end. The model reads the whole prompt first and then continues it with a reply. Everything in the prompt counts toward the cost and toward the limit below, including instructions you reuse every time.

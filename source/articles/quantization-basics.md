@@ -1,11 +1,11 @@
 # Quantization: storing numbers with fewer bits
 
-**Covers:** Quantization, Post-training quantization, PTQ, Quantization scale, Calibration data, Dequantize
+**Covers:** Quantization, Post-training quantization, PTQ, Quantization scale, Calibration data, Dequantize, Calibration
 
 ## What problem does this solve? {#overview}
 A model is a very long list of weights, and each weight takes space. Stored as FP32, every weight uses 4 bytes, so a model with 7 billion weights needs about 28 GB to sit in memory. Many graphics cards cannot hold that, and moving that much data on every answer is slow.
 
-**Quantization** is the fix: store each number with fewer bits. An INT8 weight takes 1 byte instead of 4, so the same model shrinks to about 7 GB. The price is a small rounding error in every weight, and the rest of this article is about keeping that error under control.
+**Quantization** is the fix: store each number with fewer bits. An INT8 weight takes 1 byte instead of 4, so the same model shrinks to about 7 GB. The price is a small rounding error in every weight, and the rest of this article is about keeping that error under control. One tool for this is calibration: running sample inputs through the model to choose suitable number ranges.
 
 ## Post-training quantization {#post-training-quantization}
 There are two ways to get a quantized model. You can train it with rounding in mind, or you can take a model that is already finished and convert it afterwards. The second way is **post-training quantization**, often written PTQ.

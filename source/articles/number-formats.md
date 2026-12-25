@@ -1,9 +1,9 @@
 # Number formats: how a computer stores a weight
 
-**Covers:** Bit, FP32, FP16, BF16, INT8, Overflow, Overflowing, Rounding error
+**Covers:** Bit, FP32, FP16, BF16, INT8, Overflow, Overflowing, Rounding error, Precision
 
 ## Why the format matters {#overview}
-A weight is a number, and you might think storing a number is easy. But a computer cannot keep an unlimited number of digits. It has to pick a format, and the format decides three things at once: how much memory each number takes, how large or small a number can be, and how much fine detail survives. Changing the format is the most direct way to make a model smaller, so it is worth knowing the common ones. We will go through them one by one.
+A weight is a number, and you might think storing a number is easy. But a computer cannot keep an unlimited number of digits. It has to pick a format, and the format decides three things at once: how much memory each number takes, how large or small a number can be, and how much fine detail survives. That last property is called precision: with fewer bits, the values are coarser. Changing the format is the most direct way to make a model smaller, so it is worth knowing the common ones. We will go through them one by one.
 
 ## Bit {#bit}
 A **bit** is a single 0 or 1, the smallest unit of digital storage. Eight bits make a byte. A format with more bits can tell more values apart: with 8 bits you can represent 256 different patterns, and with 32 bits you can represent more than four billion.

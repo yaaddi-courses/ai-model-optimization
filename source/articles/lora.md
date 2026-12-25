@@ -1,9 +1,9 @@
 # LoRA, adapters and QLoRA: cheap fine-tuning
 
-**Covers:** LoRA, Adapter, QLoRA
+**Covers:** LoRA, Adapter, QLoRA, Optimizer
 
 ## The cost of customizing {#overview}
-Suppose you want a large model to follow your company's writing style. Fine-tuning it the usual way updates every weight. That needs memory for the weights, for the gradients and for extra training state, which together can be several times the size of the model itself. It also produces a full copy of the model for each task, so you end up storing and serving a lot of large files. A group of methods avoids both problems: they train only a small add-on and leave the original untouched.
+Suppose you want a large model to follow your company's writing style. Fine-tuning it the usual way updates every weight. That needs memory for the weights, for the gradients and for the extra state kept by the optimizer (the method that decides how to change each weight), which together can be several times the size of the model itself. It also produces a full copy of the model for each task, so you end up storing and serving a lot of large files. A group of methods avoids both problems: they train only a small add-on and leave the original untouched.
 
 ## Adapter {#adapter}
 An **adapter** is a small set of extra trainable weights attached to a frozen base model. The base weights never change; only the adapter learns your task. To use the result, you load the base model once and plug in the adapter. A single large model can then serve many tasks by swapping adapters, which are small files, instead of loading a separate full model for each.

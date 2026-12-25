@@ -1,9 +1,9 @@
 # Computation graphs and graph compilers
 
-**Covers:** Computation graph, Graph compiler, TensorRT, XLA, TVM, torch.compile, NumPy, PyTorch
+**Covers:** Computation graph, Graph compiler, TensorRT, XLA, TVM, torch.compile, NumPy, PyTorch, Compiler, Compilers, TensorFlow, JAX
 
 ## From code to a plan {#overview}
-When you write a model in a framework, you write code that looks ordinary. Behind the scenes, the framework can turn that code into a plan: a list of operations and how data flows between them. Why would you want a plan? Because a tool that sees the whole plan can rearrange it to run faster, in ways nobody could find by looking at one operation at a time. That tool is a graph compiler, and in this article we meet it and the names you will hear around it.
+When you write a model in a framework, you write code that looks ordinary. Common examples are PyTorch, TensorFlow (a library from Google for building and running models) and JAX (a Python library from Google for fast numerical computing and machine learning). Behind the scenes, the framework can turn that code into a plan: a list of operations and how data flows between them. Why would you want a plan? Because a tool that sees the whole plan can rearrange it to run faster, in ways nobody could find by looking at one operation at a time. That tool is a graph compiler. Like any compiler, it turns a description of the work into faster low-level code before it runs, and in this article we meet it and the names you will hear around it.
 
 ## Computation graph {#computation-graph}
 First, the plan itself. A **computation graph** shows a model as operations, called nodes, connected by the tensors that flow between them, called edges. Take the expression `relu(a * b + c)`. It becomes a graph of three nodes: multiply, add, ReLU. The graph says what must be computed and in what order, but not how any single step is carried out. That separation is what makes optimization possible.

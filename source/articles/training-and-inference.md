@@ -1,12 +1,14 @@
 # Training and inference: learning versus answering
 
-**Covers:** Training, Inference, Forward pass, Backward pass, Gradients, Fine-tuning, Pretrained model
+**Covers:** Training, Inference, Forward pass, Backward pass, Gradients, Fine-tuning, Pretrained model, Dataset, Datasets, Epoch, Epochs, Checkpoint, Checkpoints
 
 ## Two phases of a model's life {#overview}
 Think of a student who studies for months and then sits an exam. A model's life has the same two parts. First it learns, which happens once or rarely and takes enormous effort. Then it answers, which happens every time someone uses it. Almost everything in this course is about the second job, because that is where the daily cost and the waiting time live. To see why, you need to know exactly what each phase does.
 
 ## Training {#training}
 **Training** is the process of adjusting a model's weights using many examples until its predictions are good. It starts from random numbers. The model sees an example, makes a guess, is told how wrong it was, and nudges its weights to be a little less wrong next time. Repeat that millions of times, and random numbers turn into something useful.
+
+The examples form a dataset, and one full pass over all of them is called an epoch. Along the way, teams save checkpoints: copies of the weights at one point, which can be loaded later.
 
 Training is expensive. It can need many GPUs for days or weeks. The good news is that it happens rarely: a company may train a model once and then use it for a year.
 

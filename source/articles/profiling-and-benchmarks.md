@@ -1,9 +1,9 @@
 # Profiling and benchmarks: measure before you change anything
 
-**Covers:** Profiling, Bottleneck, Benchmark, Warm-up run, p95 latency, p99 latency
+**Covers:** Profiling, Bottleneck, Benchmark, Warm-up run, p95 latency, p99 latency, Percentile, Percentiles, Profiler, Profilers
 
 ## Guessing is expensive {#overview}
-Here is a common way to waste a week. Someone sees a slow model, picks the part that looks heavy, rewrites it, and the whole system gets 2% faster, because that part was never the problem. The cure is to measure first. In this article we look at the tools for measuring, and the habits that keep the numbers honest.
+Here is a common way to waste a week. Someone sees a slow model, picks the part that looks heavy, rewrites it, and the whole system gets 2% faster, because that part was never the problem. The cure is to measure first. In this article we look at the tools for measuring, such as a profiler (which shows where a program spends its time and memory) and percentiles (for example, 95 percent of requests finish within the p95 time), and the habits that keep the numbers honest.
 
 ## Profiling {#profiling}
 **Profiling** means measuring how long each part of a program takes, and how much memory it uses, so you can see where the time really goes. A profile might show that loading the input takes 30 ms, the model takes 60 ms, and turning the result into text takes 10 ms. Few people would have guessed the loading step, but there it is.

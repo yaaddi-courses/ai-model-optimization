@@ -2,12 +2,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1,1,true_false,preview,2,A model's behavior is stored in numbers called weights.,,true,,,A model doesn't hold rules written by a person; what it 'knows' is a big pile of numbers called weights.
 2,1,multiple_choice,main,,What are a model's weights?,Hand-set rules|Learned numbers|Training inputs,1,,,Weights are the numbers a model learns from data. Change them and you change what the model predicts.
 3,1,select_blank,exercise,2,A model's knowledge lives in its ___.,inputs|weights|outputs,1,,,Everything the model learned is packed into its weights.
-4,1,multiple_choice,exercise,2,Which change alters what a model predicts?,Editing weights|Renaming file|Restarting server,0,,,"Editing the weights changes what a model predicts, because the weights are the learned numbers that turn inputs into outputs."
+4,1,multiple_choice,exercise,2,Which change alters what a model predicts?,Editing weights|Copying model|Reloading model,0,,,"Editing the weights changes what a model predicts, because the weights are the learned numbers that turn inputs into outputs."
 5,1,multi_select,exercise,2,Which describe a model's weights?,Learned|Numbers|Hand-written|Per-request,0|1,,,"Weights are just numbers, and they are learned from data rather than typed in by a person."
 6,1,match_pairs,exercise,2,Match each idea to its role.,Weights↔Learned numbers|Input↔Data given|Output↔Prediction,,,,"Weights are the learned numbers, the input is the data you give the model, and the output is its prediction."
 1300,1,multiple_choice,exercise,2,"Same code, different weights: same predictions?",Identical|Differ|Slower only,1,,,"Predictions come from the weights, so different weights give different behavior even with the same code."
 7,1,true_false,preview,8,A tensor is a grid of numbers.,,true,,,"True: a tensor is a grid of numbers, like a table or an image. Frameworks such as PyTorch store almost everything as tensors."
-8,1,multiple_choice,main,,What is a tensor?,Number grid|Neural layer|Model file,0,,,"A single number (a scalar) is a 0-D tensor, a list (a vector) is 1-D, a table (matrix) is 2-D, and a color image is usually 3-D: height, width, color channels. A tensor is a grid of numbers. Temperature: Temperature is a knob that divides a model's raw scores before turning them into probabilities; higher values flatten the distribution and lower values make it more peaked. PyTorch: A popular open-source Python library for building and training neural networks."
+8,1,multiple_choice,main,,What is a tensor?,Number grid|Neural layer|Model file,0,,,"A single number (a scalar) is a 0-D tensor, a list (a vector) is 1-D, a table (matrix) is 2-D, and a color image is usually 3-D: height, width, color channels. A tensor is a grid of numbers."
 9,1,order,exercise,8,"Order by number of dimensions, fewest first.",Scalar|Vector|Matrix|3-D tensor,,,,"A scalar has 0 dimensions, a vector 1, a matrix 2, and so on."
 10,1,select_blank,exercise,8,A color image is usually a ___ tensor.,3-D|1-D|0-D,0,,,"Height, width and color channels make three dimensions."
 11,1,multiple_choice,exercise,8,Which is a 2-D tensor?,Matrix|Scalar|Vector,0,,,A matrix is a 2-D tensor: a grid of numbers with rows and columns.
@@ -15,11 +15,11 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1301,1,multiple_choice,exercise,8,One temperature reading arrives. Which tensor?,Scalar|Vector|Matrix,0,,,"A single number is a scalar, a 0-D tensor."
 13,1,true_false,preview,14,More parameters usually means a bigger model file.,,true,,,"Every parameter is one stored number, so more of them means more bytes on disk and in memory."
 14,1,select_blank,main,,7B parameters means about 7 billion ___.,Weights|Layers|Word pieces,0,,,"7B means about 7 billion individual weights. At 2 bytes each that is roughly 14 GB. More parameters usually means a bigger model file. Parameter count: The parameter count is how many individual weights a model has, often written like 7B for seven billion."
-15,1,select_blank,exercise,14,File size grows with parameter ___.,order|names|count,2,,,"File size grows with parameter count, since each parameter is a number that must be stored."
+15,1,select_blank,exercise,14,File size grows with parameter ___.,values|signs|count,2,,,"File size grows with parameter count, since each parameter is a number that must be stored."
 16,1,multiple_choice,exercise,14,7B weights at 2 bytes each ≈?,14 GB|7 GB|70 GB,0,,,"7 billion times 2 bytes is 14 billion bytes, about 14 GB."
 17,1,multiple_choice,exercise,14,Which model is likely smallest on disk?,1B params|7B params|70B params,0,,,"A 1B-parameter model has the fewest numbers to store, so it is likely the smallest on disk."
 18,1,match_pairs,exercise,14,Match parameter count to size.,1B↔Small|7B↔Medium|70B↔Large,,,,Rough labels only; exact sizes depend on how each number is stored.
-1302,1,multiple_choice,exercise,14,Model doubles its parameter count. File size?,Halves|Stays same|Doubles,2,,,"Each parameter is one stored number, so twice as many means roughly twice the bytes."
+1302,1,multiple_choice,exercise,14,Parameter count goes from 7B to 14B. File size?,Halves|Stays same|Doubles,2,,,"Each parameter is one stored number, so twice as many means roughly twice the bytes."
 19,2,true_false,preview,20,Training learns weights; inference leaves them unchanged.,,true,,,True: training is when weights get learned. Inference runs a finished model and leaves the weights unchanged.
 20,2,select_blank,main,,"During inference, weights ___.",Get nudged|Stay fixed|Get relearned,1,,,"Inference means running a trained model to get a prediction, like answering a chat message. The weights are only read, never changed. Training learns weights; inference leaves them unchanged. Fine-tuning: Fine-tuning is a short extra round of training on top of a ready-made model to adapt it to a new goal or condition."
 21,2,select_blank,exercise,20,Training learns weights; inference ___ them.,uses|updates|relearns,0,,,Training learns the weights once; inference then uses those fixed weights to make predictions.
@@ -48,11 +48,11 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 41,3,multiple_choice,exercise,38,Which metric does a waiting user feel?,Latency|Throughput|Memory use,0,,,A person staring at a spinner cares about their own wait.
 42,3,categorize,exercise,38,Latency or throughput?,Reply time↔Latency|Requests/min↔Throughput|Wait time↔Latency|Users/hour↔Throughput,,,,Reply time and wait time measure latency; requests per minute and users per hour measure throughput.
 1306,3,multiple_choice,exercise,38,Users say each reply feels slow. Check?,Latency|Throughput|Model size,0,,,"Each user feels their own wait, which is latency."
-43,3,true_false,preview,44,A model must fit in memory to run.,,true,,,"If the numbers don't fit on the chip, the model can't run there at all."
-44,3,multi_select,main,,Which two things fill inference memory?,Weights|Activations|Gradients|Training data,0|1,,,"Weights are the stored numbers. Activations are the intermediate results each layer produces while a request runs. Together they set the memory footprint. A model must fit in memory to run. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models."
-45,3,multiple_choice,exercise,44,"If weights exceed GPU memory, then?",Won't load|Auto-shrinks|Costs less,0,,,"A GPU (graphics processing unit, the chip most models run on) has a fixed memory size."
+43,3,true_false,preview,44,A model must fit in memory to run.,,true,,,"If there is no room for the numbers, the model can't run."
+44,3,multi_select,main,,Which two things fill inference memory?,Weights|Activations|Gradients|Training data,0|1,,,"Weights are the stored numbers. Activations are the intermediate results each layer produces while a request runs. Together they set the memory footprint. A model must fit in memory to run. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models. Checkpoint: A checkpoint is a saved copy of a model's weights at one point, which you can load later."
+45,3,multiple_choice,exercise,44,"Weights exceed GPU memory, no offloading. Then?",Won't load|Loads slower|Loses accuracy,0,,,"A GPU (graphics processing unit) has a fixed memory size. Without offloading parts to slower memory, a model that doesn't fit fails to load."
 46,3,select_blank,exercise,44,Intermediate results are called ___.,gradients|activations|checkpoints,1,,,Intermediate results computed while the model runs are called activations.
-47,3,multiple_choice,exercise,44,Smaller footprint helps you use?,Cheaper chips|Costlier chips|Slower clouds,0,,,"A smaller footprint lets you run on cheaper chips, because the model needs less memory and compute."
+47,3,multiple_choice,exercise,44,What does a smaller memory footprint unlock?,Cheaper chips|Higher accuracy|Fewer labels,0,,,"A smaller footprint lets you run on cheaper chips, because the model needs less memory and compute."
 48,3,order,exercise,44,"Order by typical memory, smallest first.",Smartwatch|Laptop|Datacenter GPU server,,,,"Roughly, and it varies by device."
 1307,3,multiple_choice,exercise,44,"Weights fit the GPU, yet memory runs out. Suspect?",Extra weights|Activations|Throughput,1,,,"Activations, the intermediate results of a request, also fill memory alongside the weights."
 49,3,true_false,preview,50,"Slow, memory-hungry models cost more to serve.",,true,,,"You rent hardware by time, so slower or bigger models mean a bigger bill."
@@ -60,18 +60,18 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 51,3,select_blank,exercise,50,Faster inference lowers cost per ___.,epoch|request|layer,1,,,"Faster inference lowers the cost per request, since each request uses the hardware for less time."
 52,3,multiple_choice,exercise,50,Twice requests per GPU: cost per request?,Doubled|Halved|Unchanged,1,,,The same hardware bill is split across twice as many requests.
 53,3,match_pairs,exercise,50,Match each concern to its effect.,Latency↔Wait time|Memory↔Fits hardware|Money↔Hardware hours,,,,"Latency is wait time, memory decides what fits on the hardware, and money is the hardware hours you pay for."
-54,3,multi_select,exercise,50,Which cut serving cost?,Faster requests|Smaller models|Idle GPUs|Bigger chips,0|1,,,"Faster requests and smaller models both cut serving cost, since each uses less hardware time or memory."
-1308,3,multiple_choice,exercise,50,GPU bills are too high. Best lever?,Faster requests|Costlier chips|Idle capacity,0,,,"You pay for chip time, so finishing each request faster lowers cost per request."
+54,3,multi_select,exercise,50,Which cut serving cost?,Faster requests|Smaller models|Higher precision|More layers,0|1,,,"Faster requests and smaller models both cut serving cost, since each uses less hardware time or memory."
+1308,3,multiple_choice,exercise,50,GPU bills are too high. Best lever?,Faster requests|More layers|Higher precision,0,,,"You pay for chip time, so finishing each request faster lowers cost per request."
 55,4,true_false,preview,56,Profiling shows where your model spends time.,,true,,,"A profiler records how long each step takes, so you see the slow spots instead of guessing."
-56,4,multiple_choice,main,,What does a profiler find?,Test failures|Security holes|Bottlenecks,2,,,A bottleneck is the slowest part that limits the whole system's speed. Fixing something that isn't the bottleneck barely helps. Profiling shows where your model spends time.
+56,4,multiple_choice,main,,What does a profiler find?,Wrong answers|Memory leaks|Bottlenecks,2,,,A bottleneck is the slowest part that limits the whole system's speed. Fixing something that isn't the bottleneck barely helps. Profiling shows where your model spends time.
 57,4,select_blank,exercise,56,Fix the slowest part first: the ___.,benchmark|bottleneck|throughput,1,,,"Fix the slowest part first: the bottleneck, because speeding up anything else barely changes total time."
-58,4,multiple_choice,exercise,56,Which finds real slowness reliably?,Guessing|Profiling|Code review,1,,,Profiling finds real slowness reliably by measuring where the time goes instead of guessing.
+58,4,multiple_choice,exercise,56,Which finds real slowness reliably?,Intuition|Profiling|Code review,1,,,Profiling finds real slowness reliably by measuring where the time goes instead of guessing.
 59,4,order,exercise,56,Order the optimization loop.,Measure|Find bottleneck|Optimize|Re-measure,,,,Measure again afterwards to confirm it actually got faster.
 60,4,match_pairs,exercise,56,Match tool to job.,Profiler↔Finds bottleneck|Latency↔Wait time|Bottleneck↔Slowest part,,,,"A profiler finds the bottleneck, latency is wait time, and the bottleneck is the slowest part."
-1309,4,multiple_choice,exercise,56,App feels slow. Where do you start?,Profile it|Rewrite it|Add GPUs,0,,,A profiler shows the real bottleneck before you change anything.
+1309,4,multiple_choice,exercise,56,App feels slow. Where do you start?,Profile it|Quantize it|Add GPUs,0,,,A profiler shows the real bottleneck before you change anything.
 61,4,true_false,preview,62,First runs are often slower than later ones.,,true,,,Loading weights and filling caches take extra time the first time.
 62,4,order,main,,Order the steps of a fair speed test.,Warm-up run|Timed repeats|Combined results,,,,"A warm-up run is a trial you don't count, because the first runs are slow while things load. Then you time many repeats and take the results together. First runs are often slower than later ones. Benchmark: A benchmark is a repeatable test that measures speed or accuracy under fixed conditions, so you can compare versions of a model fairly. Weights: The weights are the numbers inside a model that were learned during training and that decide what it predicts."
-63,4,select_blank,exercise,62,Time ___ runs after warm-up.,many|one|zero,0,,,"After discarding warm-up, time many repeats and combine the results."
+63,4,select_blank,exercise,62,A reliable benchmark averages ___ runs.,many|cold|initial,0,,,"After discarding warm-up, time many repeats and combine the results."
 64,4,multiple_choice,exercise,62,Why is the first run slower?,Caches cold|Model retrains|Weights change,0,,,Data still has to be loaded and cached.
 65,4,order,exercise,62,Order the steps of a fair benchmark.,Warm up|Time many runs|Average results|Report,,,,"A fair benchmark warms up first, times many runs, averages the results, then reports them."
 66,4,multi_select,exercise,62,Which are good benchmark habits?,Warm up|Repeat runs|Time once|Skip warm-up,0|1,,,"Warming up and repeating runs are good benchmark habits, because single cold runs are noisy and unrepresentative."
@@ -86,8 +86,8 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 73,4,true_false,preview,74,Benchmark on the hardware you will deploy on.,,true,,,Speed on your laptop says little about speed on the server that will really run the model.
 74,4,select_blank,main,,Benchmark on the ___ hardware.,target|laptop|cheapest,0,,,Use the real deployment hardware and realistic input sizes; a model can look fast on tiny test data and be slow on real requests.
 75,4,select_blank,exercise,74,Test with ___ input sizes and data.,minimal|realistic|synthetic,1,,,"Test with realistic input sizes and data, because a model that is fast on toy inputs may be slow on real ones."
-76,4,multiple_choice,exercise,74,Fast on your laptop guarantees what?,Nothing|Fast servers|Low cost,0,,,"Fast on your laptop guarantees nothing, because production hardware, input sizes and load are different."
-77,4,multi_select,exercise,74,What should a benchmark mimic?,Hardware|Input sizes|Code style|Repo name,0|1,,,"A benchmark should mimic the real hardware and input sizes, or its numbers will not predict production."
+76,4,multiple_choice,exercise,74,Fast on your laptop guarantees what?,Nothing|Fast phones|Fast GPUs,0,,,"Fast on your laptop guarantees nothing, because production hardware, input sizes and load are different."
+77,4,multi_select,exercise,74,What should a benchmark mimic?,Hardware|Input sizes|Training order|Epoch count,0|1,,,"A benchmark should mimic the real hardware and input sizes, or its numbers will not predict production."
 78,4,match_pairs,exercise,74,Match term to meaning.,Warm-up↔Ignored run|Benchmark↔Repeatable test|p99↔Slow tail,,,,"Warm-up is a run you ignore, a benchmark is a repeatable test, and p99 is the slow tail."
 1312,4,multiple_choice,exercise,74,Laptop benchmark looks fast. Next step?,Ship it|Test target|Rerun laptop,1,,,"Speed on a laptop says little about the deployment hardware, so benchmark there."
 79,5,true_false,preview,80,Faster models usually lose a little accuracy.,,true,,,True: squeezing a model to run faster usually costs a little accuracy.
@@ -96,19 +96,19 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 82,5,multiple_choice,exercise,80,"2x faster, slightly less accurate: called?",Baseline|Trade-off|Bottleneck,1,,,Getting 2x the speed for slightly less accuracy is a trade-off: you give up a little of one to gain the other.
 83,5,match_pairs,exercise,80,Match idea to meaning.,Speed↔Latency|Accuracy↔Right answers|Trade-off↔Give and take,,,,"Speed is latency, accuracy is how many answers are right, and a trade-off means giving up some of one for the other."
 84,5,multi_select,exercise,80,Which usually get better when compressing?,Accuracy|Memory use|Latency|File size,1|2|3,,,"Compressing shrinks the file and memory and speeds up replies, while accuracy is what may slip."
-1313,5,multiple_choice,exercise,80,Speedup cost 0.5% accuracy. Reaction?,Expected|Alarming|Impossible,0,,,Faster models often lose a little accuracy; that give and take is the trade-off.
+1313,5,multiple_choice,exercise,80,Speedup cost 0.5% accuracy. Reaction?,Normal trade-off|Broken conversion|Bad weights,0,,,Faster models often lose a little accuracy; that give and take is the trade-off.
 85,5,true_false,preview,86,Decide acceptable accuracy loss before optimizing.,,true,,,"Without a limit, you can't tell when a speedup has gone too far."
 86,5,multiple_choice,main,,What is an accuracy budget?,Cost limit|Allowed loss|Speed target,1,,,"It is the maximum accuracy drop you accept, for example 1%. Stop when an optimization would push you past it. Decide acceptable accuracy loss before optimizing."
 87,5,select_blank,exercise,86,Stop optimizing when accuracy leaves the ___.,baseline|budget|trade-off,1,,,"Stop optimizing when accuracy leaves the budget, the amount of loss you agreed to accept."
-88,5,multiple_choice,exercise,86,Budget is 1% loss; you got 3%. Action?,Reject it|Ship it|Ship carefully,0,,,"A 3% loss is over the 1% budget, so you reject that version or try a gentler optimization."
+88,5,multiple_choice,exercise,86,Budget is 1% loss; you got 3%. Action?,Reject it|Ship anyway|Drop baseline,0,,,"A 3% loss is over the 1% budget, so you reject that version or try a gentler optimization."
 89,5,order,exercise,86,Order the steps of budget-driven optimizing.,Set budget|Optimize|Measure accuracy|Compare to budget,,,,"Set the budget first, optimize, measure accuracy, then compare to the budget to decide whether to keep the result."
 90,5,categorize,exercise,86,Within a 1% budget?,0.5% drop↔Within|3% drop↔Over|1% drop↔Within|2% drop↔Over,,,,0.5% and 1% are within a 1% budget; 2% and 3% go over it.
-1314,5,multiple_choice,exercise,86,Speedup drops accuracy 0.5%; budget is 1%. Verdict?,Too much|Acceptable|Untestable,1,,,"The drop is inside the allowed budget, so the optimization is acceptable."
+1314,5,multiple_choice,exercise,86,Speedup drops accuracy 0.5%; budget is 1%. Verdict?,Too much|Acceptable|Retrain first,1,,,"The drop is inside the allowed budget, so the optimization is acceptable."
 91,5,true_false,preview,92,Compare optimized models against an unoptimized baseline.,,true,,,You need the 'before' numbers to see what an optimization really changed.
 92,5,multiple_choice,main,,What is a baseline?,Before numbers|After numbers|Target numbers,0,,,A baseline is the accuracy and speed of the model before you changed anything. Every optimization is judged against it. Compare optimized models against an unoptimized baseline.
 93,5,select_blank,exercise,92,Always compare against the ___ numbers.,baseline|optimized|fastest,0,,,"Always compare against the baseline numbers, the measurements from before you optimized."
 94,5,multiple_choice,exercise,92,Why keep baseline numbers?,Save memory|Raise accuracy|Show change,2,,,Baseline numbers let you show how much accuracy and speed actually changed after optimizing.
-95,5,multi_select,exercise,92,What belongs in a baseline?,Accuracy|Latency|Future goals|Team opinions,0|1,,,"A baseline should include both accuracy and latency, so you can see both sides of any trade-off."
+95,5,multi_select,exercise,92,What belongs in a baseline?,Accuracy|Latency|Future goals|Target budget,0|1,,,"A baseline should include both accuracy and latency, so you can see both sides of any trade-off."
 96,5,match_pairs,exercise,92,Match term to meaning.,Baseline↔Before numbers|Budget↔Allowed loss|Trade-off↔Give and take,,,,"A baseline is the before numbers, a budget is the allowed loss, and a trade-off is giving up one thing for another."
 1315,5,multiple_choice,exercise,92,No original scores were saved. What's missing?,Baseline|Budget|Trade-off,0,,,The baseline is the before-optimization accuracy and speed you compare against.
 97,5,true_false,preview,98,Measure accuracy on data the model never trained on.,,true,,,True: measure on unseen data. Scoring on data it memorized would make any model look great.
@@ -131,14 +131,14 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 112,6,multiple_choice,exercise,110,70B weights in FP16 need roughly?,140 GB|70 GB|280 GB,0,,,70 billion times 2 bytes.
 113,6,match_pairs,exercise,110,Match format to name.,FP32↔Single precision|FP16↔Half precision|32-bit↔4 bytes|16-bit↔2 bytes,,,,FP32 is single precision (4 bytes) and FP16 is half precision (2 bytes).
 114,6,multi_select,exercise,110,Which are true for FP16?,2 bytes|Half size|4 bytes|64 bits,0|1,,,"FP16 uses 2 bytes per number, which is half the size of FP32."
-1318,6,multiple_choice,exercise,110,Halve memory starting from FP32. Switch to?,FP16|FP32|FP64,0,,,FP16 uses 2 bytes per number instead of 4.
+1318,6,multiple_choice,exercise,110,Halve memory starting from FP32. Switch to?,FP16|INT8|FP64,0,,,FP16 uses 2 bytes per number instead of 4.
 115,6,true_false,preview,116,BF16 and FP16 both use 16 bits.,,true,,,They take the same space but split the bits differently.
 116,6,multiple_choice,main,,What does BF16 keep from FP32?,Exact detail|Byte size|Number range,2,,,BF16 and FP16 are both 16-bit formats. BF16 (brain float) keeps FP32's wide range with fewer detail bits; FP16 has finer detail but can overflow (exceed the largest number it can hold).
 117,6,select_blank,exercise,116,BF16 trades detail to keep ___.,range|speed|size,0,,,BF16 gives up some fine detail to keep the wide range of values that FP32 can represent.
 118,6,multiple_choice,exercise,116,Which is safer against overflow?,BF16|FP16|Both equal,0,,,BF16 is safer against overflow because it has a much wider range than FP16.
 119,6,match_pairs,exercise,116,Match format to trait.,BF16↔Wide range|FP16↔Narrow range|Overflow↔Too large,,,,"BF16 has a wide range, FP16 a narrow range, and overflow means a value too large to represent."
 120,6,multi_select,exercise,116,Which use 16 bits?,BF16|FP16|FP32|INT32,0|1,,,Both BF16 and FP16 use 16 bits per number; they split those bits differently between range and detail.
-1319,6,multiple_choice,exercise,116,FP16 keeps overflowing. Which 16-bit format helps?,FP16|BF16|INT8,1,,,"BF16 keeps FP32's wide number range, so it overflows less than FP16."
+1319,6,multiple_choice,exercise,116,FP16 keeps overflowing. Which format helps?,INT8|BF16|4-bit,1,,,"BF16 keeps FP32's wide number range, so it overflows less than FP16."
 121,6,true_false,preview,122,INT8 stores each number in 8 bits.,,true,,,"True: INT8 uses 8 bits (1 byte) per number, which is half of FP16."
 122,6,select_blank,main,,INT8 uses ___ the memory of FP16.,half|double|equal,0,,,"INT8 uses 1 byte per weight versus 2 for FP16. Going down to 4-bit uses about a quarter of FP16's memory. INT8 stores each number in 8 bits. 4-bit weights: 4-bit weights store each weight in just 4 bits, about a quarter of FP16's memory, at the price of coarser numbers."
 123,6,select_blank,exercise,122,4-bit weights take about ___ of FP16 memory.,1/2|1/4|1/8,1,,,"4 bits is a quarter of 16 bits, so 4-bit weights take about a quarter of the memory of FP16."
@@ -154,16 +154,16 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 132,6,multi_select,exercise,128,What can rounding error affect?,Accuracy|Predictions|File size|Load time,0|1,,,"Rounding error can change the weights slightly, which can affect accuracy and the model's predictions."
 1321,6,multiple_choice,exercise,128,Outputs drift after switching to 4-bit. Cause?,Rounding error|Range overflow|Extra layers,0,,,"With fewer bits, numbers are rounded more coarsely, and small errors add up."
 1663,6,true_false,preview,1664,FP8 stores each number in only 8 bits.,,true,,,That is half the size of FP16's 16 bits.
-1664,6,multiple_choice,main,,FP8 is roughly what memory versus FP16?,Half|Double|Quarter,0,,,"FP8 is an 8-bit floating point format, half of FP16. Newer GPUs have hardware for it, so it can speed up math too. It comes in two flavors: E4M3 (more detail) and E5M2 (wider range). FP8 stores each number in only 8 bits. Sparsity: Sparsity is the fraction of a model's weights that are exactly zero; a 90%-sparse model has nine zeros for every non-zero weight. Padding: Padding adds dummy filler values to shorter inputs so all inputs in a batch have the same length; it costs compute without adding information."
+1664,6,multiple_choice,main,,FP8 is roughly what memory versus FP16?,Half|Double|Quarter,0,,,"FP8 is an 8-bit floating point format, half of FP16. Modern datacenter GPUs have hardware for it, so it can speed up math too. It comes in two flavors: E4M3 (more detail) and E5M2 (wider range). FP8 stores each number in only 8 bits."
 1665,6,select_blank,exercise,1664,"With 8 bits, FP8 keeps little fine ___.",precision|storage|latency,0,,,"With only 8 bits, each number keeps little fine detail (precision)."
 1666,6,multiple_choice,exercise,1664,FP8 comes as E4M3 and which other?,E5M2|E8M7|E2M5,0,,,E5M2 spends more bits on range; E4M3 spends more on detail.
-1667,6,multiple_choice,exercise,1664,E4M3 favors detail; E5M2 favors?,Range|Speed|Sparsity,0,,,More exponent bits let E5M2 cover bigger and smaller values.
-1668,6,multiple_choice,exercise,1664,GPU supports FP8; memory is tight. Try?,FP8 weights|FP32 weights|More padding,0,,,FP8 halves memory compared with FP16.
+1667,6,multiple_choice,exercise,1664,E4M3 favors detail; E5M2 favors?,Range|Speed|Storage size,0,,,More exponent bits let E5M2 cover bigger and smaller values.
+1668,6,multiple_choice,exercise,1664,GPU supports FP8; memory is tight. Try?,FP8 weights|FP32 weights|FP64 weights,0,,,FP8 halves memory compared with FP16.
 1669,6,match_pairs,exercise,1664,Match each format to its size.,FP32↔32 bits|FP16↔16 bits|FP8↔8 bits|INT8↔8-bit integers,,,,"FP32 is 32 bits, FP16 is 16 bits, FP8 is 8 bits, and INT8 is 8-bit integers."
 1670,6,categorize,exercise,1664,Sort each by number type.,FP8↔Float|INT8↔Integer|BF16↔Float|INT4↔Integer,,,,"FP8 and BF16 are floating-point formats, while INT8 and INT4 store whole-number integers."
 133,7,true_false,preview,134,Post-training quantization needs no retraining.,,true,,,True: it shrinks a finished model without retraining it.
 134,7,order,main,,Order the steps of post-training quantization.,Train model|Quantize weights|Serve model,,,,"Quantization means storing numbers with fewer bits, such as INT8 instead of FP32. Post-training quantization (PTQ) does it to a finished model, quickly and without retraining."
-135,7,select_blank,exercise,134,PTQ shrinks a model that is already ___.,trained|untrained|blank,0,,,"PTQ, post-training quantization, shrinks a model that is already trained."
+135,7,select_blank,exercise,134,PTQ applies quantization ___ training.,after|before|during,0,,,"PTQ, post-training quantization, applies quantization after a model is already trained."
 136,7,multiple_choice,exercise,134,Which route skips retraining?,Full retraining|Fine-tuning|PTQ,2,,,PTQ skips retraining: it converts a finished model's weights to fewer bits.
 137,7,order,exercise,134,Order a PTQ workflow.,Train model|Quantize weights|Test accuracy|Deploy,,,,"With PTQ you train the model first, then quantize the weights, test accuracy, and deploy."
 138,7,match_pairs,exercise,134,Match term to meaning.,PTQ↔After training|Quantization↔Fewer bits|INT8↔1 byte,,,,"PTQ happens after training, quantization means using fewer bits, and INT8 is 1 byte per number."
@@ -180,7 +180,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 147,7,select_blank,exercise,146,Calibration uses a ___ sample of real inputs.,full|small|labeled,1,,,Calibration uses a small sample of real inputs to measure typical value ranges.
 148,7,multiple_choice,exercise,146,Does calibration update weights?,No|Yes|Slightly,0,,,No. Calibration only measures ranges to choose scales; the weights are not retrained or updated.
 149,7,order,exercise,146,Order calibration steps.,Collect samples|Record ranges|Pick scales|Quantize,,,,"Collect samples, record the value ranges, pick scales from them, then quantize."
-150,7,multi_select,exercise,146,Good calibration data is?,Representative|Realistic|Random noise|Blank inputs,0|1,,,"Good calibration data is representative and realistic, so the ranges it shows match real use."
+150,7,multi_select,exercise,146,Good calibration data is?,Representative|Realistic|Single class|Outliers only,0|1,,,"Good calibration data is representative and realistic, so the ranges it shows match real use."
 1324,7,multiple_choice,exercise,146,Scales fit poorly on real traffic. Suspect?,Slow GPU|Bad samples|Long prompts,1,,,"Calibration data should be typical of real inputs, or the recorded ranges will be off."
 151,7,true_false,preview,152,"You can quantize just weights, or activations too.",,true,,,Weights and activations are separate sets of numbers; either can be shrunk.
 152,7,multiple_choice,main,,Which parts does weight-only quantization shrink?,Weights only|Activations only|Both together,0,,,Weight-only saves memory while activations stay at higher precision like FP16. Quantizing activations too can also speed up the math on hardware that supports it.
@@ -190,18 +190,18 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 156,7,match_pairs,exercise,152,Match approach to benefit.,Weight-only↔Saves memory|Full INT8↔Faster math|Calibration↔Picks ranges,,,,"Weight-only saves memory, full INT8 makes the math faster, and calibration picks the value ranges."
 1325,7,multiple_choice,exercise,152,Save memory; keep activations FP16. Choose?,Activation-only|Weight-only|Full INT8,1,,,Weight-only quantization shrinks weights while activations stay at higher precision.
 1671,7,true_false,preview,1672,AWQ protects important weights by scaling them first.,,true,,,Scaling up the weights that matter most makes rounding hurt them less.
-1672,7,multiple_choice,main,,Which method scales important weights before rounding?,GPTQ|AWQ|FP16,1,,,"Both are popular post-training methods that make 4-bit weight-only models using a small calibration set. AWQ (activation-aware) spots the few weights that matter most by looking at activations and scales them up so rounding hurts less. GPTQ quantizes layer by layer, rounding weights one at a time and adjusting the remaining ones to cancel the error."
+1672,7,multiple_choice,main,,Which method scales important weights before rounding?,GPTQ|AWQ|FP16,1,,,"GPTQ and AWQ are popular post-training methods that make 4-bit weight-only models using a small calibration set. AWQ (activation-aware) spots the few weights that matter most by looking at activations and scales them up so rounding hurts less. GPTQ quantizes layer by layer, rounding weights one at a time and adjusting the remaining ones to cancel the error."
 1673,7,select_blank,exercise,1672,GPTQ adjusts leftover weights to cancel ___.,rounding error|padding|latency,0,,,"It rounds one weight, then nudges the rest to compensate."
 1674,7,multiple_choice,exercise,1672,AWQ needs what data?,Calibration data|Training run|Extra GPUs,0,,,A small sample shows which weights see large activations.
 1675,7,match_pairs,exercise,1672,Match each method to its idea.,GPTQ↔Layer-wise rounding|AWQ↔Activation scaling|Calibration↔Sample data,,,,"GPTQ rounds weights layer by layer, AWQ scales by activation importance, and calibration uses sample data."
-1676,7,multiple_choice,exercise,1672,Need 4-bit LLM without retraining. Option?,"GPTQ, AWQ|FP32 weights|More epochs",0,,,Both quantize a finished model after training.
+1676,7,multiple_choice,exercise,1672,Which two are 4-bit LLM PTQ methods?,"GPTQ, AWQ|FP16, BF16|FP32, INT8",0,,,Both quantize a finished model after training.
 1677,7,multi_select,exercise,1672,Which describe both GPTQ and AWQ?,Post-training|Weight-only|Needs retraining|FP32 only,0|1,,,"Both GPTQ and AWQ are post-training, weight-only methods."
 1678,7,true_false,preview,1679,Group-wise quantization gives each small group its own scale.,,true,,,"It gives each small group of weights its own scale, so one odd value only harms its own group."
 1679,7,select_blank,main,,Each weight group gets its own ___.,scale|layer|tensor,0,,,"Instead of one scale per layer, weights are split into small groups (often 32 to 128 values), each with its own quantization scale. An outlier then damages only its group. Smaller groups improve accuracy but store more scales, so files grow a bit. Group-wise quantization gives each small group its own scale. Group size: The number of weights that share one quantization scale in group-wise quantization."
 1680,7,select_blank,exercise,1679,Smaller groups mean ___ scales stored.,more|fewer|zero,0,,,More groups means more scale numbers saved.
 1681,7,select_blank,exercise,1679,One scale covers a group of 128 ___.,weights|layers|word pieces,0,,,Group size counts the weights that share a scale.
 1682,7,multiple_choice,exercise,1679,Group-wise scales limit damage from?,Outliers|Padding|Latency,0,,,A single extreme value only stretches its own group's scale.
-1683,7,multiple_choice,exercise,1679,4-bit model lost accuracy. Cheap fix?,Smaller groups|Larger groups|Drop scales,0,,,Finer groups fit the values more closely.
+1683,7,multiple_choice,exercise,1679,4-bit model lost accuracy. Cheap fix?,Smaller groups|Larger groups|Fewer bits,0,,,Finer groups fit the values more closely.
 1684,7,order,exercise,1679,"Order by accuracy, best first.",Group 32|Group 128|Whole layer,,,,Usually finer scales give better accuracy.
 1685,7,match_pairs,exercise,1679,Match each term to its meaning.,Group↔Shared scale|Small group↔More scales|Large group↔Fewer scales|Outlier↔Odd value,,,,"A group shares one scale; smaller groups mean more scales, larger groups fewer, and an outlier is an odd value."
 157,8,true_false,preview,158,QAT simulates low precision during training.,,true,,,True: QAT simulates rounding during training so the weights adapt. Doing it afterwards is post-training quantization.
@@ -214,7 +214,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 163,8,true_false,preview,164,QAT costs more effort than post-training quantization.,,true,,,"It needs training runs, while PTQ does not."
 164,8,multiple_choice,main,,When is QAT usually worth it?,Accuracy tight|Speed irrelevant|Data missing,0,,,"Reach for QAT when very low bits, like 4-bit, make PTQ lose too much accuracy. The price is training data and compute. QAT costs more effort than post-training quantization. Pruning: Pruning removes weights (or bigger chunks) that contribute little to a model's output, making it smaller and cheaper to run, usually followed by a short fine-tune to recover accuracy."
 165,8,select_blank,exercise,164,"At 4-bit, ___ may lose accuracy QAT keeps.",PTQ|Pruning|Batching,0,,,"At 4-bit, PTQ may lose accuracy that QAT keeps, because QAT lets the model adapt to the rounding."
-166,8,multiple_choice,exercise,164,PTQ lost too much accuracy; next?,Try QAT|Fewer bits|Skip tests,0,,,"If PTQ lost too much accuracy, try QAT, which trains the model to handle the lower precision."
+166,8,multiple_choice,exercise,164,PTQ lost too much accuracy; next?,Try QAT|Fewer bits|Larger groups,0,,,"If PTQ lost too much accuracy, try QAT, which trains the model to handle the lower precision."
 167,8,categorize,exercise,164,PTQ or QAT?,Needs training↔QAT|Fast to apply↔PTQ|Best low-bit accuracy↔QAT|Calibration only↔PTQ,,,,QAT needs training and gives the best low-bit accuracy; PTQ is fast to apply and needs only calibration.
 168,8,multi_select,exercise,164,Which are QAT downsides?,Training cost|Needs data|Lower accuracy|Bigger model,0|1,,,QAT's downsides are its training cost and the need for training data.
 1327,8,multiple_choice,exercise,164,Shipping 4-bit; accuracy budget is very tight. Pick?,QAT|PTQ|Weight-only,0,,,"When PTQ loses too much accuracy at very low bits, QAT is worth its extra training cost."
@@ -224,7 +224,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 172,8,multiple_choice,exercise,170,Starting QAT from scratch is?,Costly|Cheap|Required,0,,,"Starting QAT from scratch is costly, because you repeat full training instead of briefly fine-tuning."
 173,8,order,exercise,170,Order the QAT recipe.,Pretrained model|Add fake quantization|Fine-tune briefly|Export INT8,,,,"Start from a pretrained model, add fake quantization, fine-tune briefly, then export as INT8."
 174,8,match_pairs,exercise,170,Match term to meaning.,Pretrained↔Already trained|QAT↔Train with rounding|PTQ↔No retraining,,,,"Pretrained means already trained, QAT trains with rounding, and PTQ needs no retraining."
-1328,8,multiple_choice,exercise,170,"Little compute, pretrained model available. QAT plan?",Retrain fully|Fine-tune it|Start over,1,,,Start from the pretrained model and fine-tune briefly with fake quantization.
+1328,8,multiple_choice,exercise,170,"Little compute, pretrained model available. QAT plan?",Retrain fully|Fine-tune it|Freeze weights,1,,,Start from the pretrained model and fine-tune briefly with fake quantization.
 301,9,true_false,preview,302,Pruning removes weights that barely affect the output.,,true,,,"Many weights are tiny and contribute almost nothing, so deleting them shrinks the model with little harm."
 302,9,multiple_choice,main,,What does pruning remove?,Extra data|Weak weights|Output labels,1,,,"Pruning drops the weights that matter least. Magnitude pruning, the simplest kind, removes those closest to zero first."
 303,9,select_blank,exercise,302,Pruning sets unimportant weights to ___.,random|zero|negative,1,,,"Pruning sets unimportant weights to zero, so they no longer affect the output."
@@ -234,7 +234,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1329,9,multiple_choice,exercise,302,Many weights sit near zero. What now?,Prune them|Add layers|Quantize all,0,,,"Near-zero weights influence results least, so pruning removes them with little harm."
 307,9,true_false,preview,308,Removing whole channels is coarser than removing single weights.,,true,,,"True: removing whole chunks is coarser. Removing single weights is the fine-grained, unstructured kind."
 308,9,categorize,main,,Structured or unstructured pruning?,Whole channels↔Structured|Single weights↔Unstructured|Whole neurons↔Structured|Scattered zeros↔Unstructured,,,,"Structured pruning deletes whole neurons or channels, leaving a smaller dense model that ordinary hardware runs faster. Unstructured pruning zeroes scattered single weights instead. Attention: Attention is the transformer step where each word piece is compared with the other word pieces to decide which ones matter most, which means the model can use context when predicting the next word piece. Attention head: An attention head is one of several parallel attention computations in a layer, and each can focus on a different kind of relationship between word pieces, such as grammar or topic."
-309,9,select_blank,exercise,308,Unstructured pruning zeroes ___ weights.,individual|whole-layer|entire-head,0,,,"Unstructured pruning zeroes individual weights, wherever they are in the matrix."
+309,9,select_blank,exercise,308,Unstructured pruning zeroes ___ weights.,individual|whole-layer|entire-row,0,,,"Unstructured pruning zeroes individual weights, wherever they are in the matrix."
 310,9,multiple_choice,exercise,308,Which pruning speeds up ordinary GPUs?,Structured|Unstructured,0,,,"A smaller dense matrix just works on normal hardware, while scattered zeros usually need special support."
 311,9,categorize,exercise,308,Which pruning style?,Single weight↔Unstructured|Whole channel↔Structured|Entire neuron↔Structured|Scattered zero↔Unstructured,,,,Single weights and scattered zeros are unstructured pruning; whole channels and neurons are structured pruning.
 312,9,multiple_choice,exercise,308,Removing a whole attention head is which pruning?,Structured|Unstructured|Neither|Both,0,,,"Whole heads go as one block, so it is structured pruning."
@@ -284,12 +284,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 349,11,multiple_choice,main,,Low-rank factorization splits a matrix into?,Pruned rows|Thin factors|Fewer bits,1,,,"A 1000x1000 matrix holds 1,000,000 weights; two factors of 1000x50 hold only 100,000 combined."
 350,11,select_blank,exercise,349,A 1000x1000 matrix has ___ weights.,1 million|100 thousand|2 thousand,0,,,1000 x 1000 is one million weights.
 351,11,multiple_choice,exercise,349,Why do two thin matrices save memory?,Fewer weights|Fewer layers|Lower precision,0,,,"Two thin matrices together hold fewer weights than one big matrix, so they use less memory."
-352,11,multi_select,exercise,349,Low-rank factorization can cut:,Memory|Compute|Accuracy always|Bit depth,0|1,,,"Low-rank factorization can cut memory and compute, because fewer weights mean less to store and multiply."
+352,11,multi_select,exercise,349,Low-rank factorization can cut:,Memory|Compute|Training data|Bit depth,0|1,,,"Low-rank factorization can cut memory and compute, because fewer weights mean less to store and multiply."
 353,11,match_pairs,exercise,349,Match the sizes.,Original↔1M weights|Factored↔100K weights|Savings↔About 90%,,,,"1M weights factored into two thin matrices can need only about 100K, a saving of roughly 90%."
 1400,11,multiple_choice,exercise,349,Weight matrix hogs memory. Best move?,Low-rank split|Wider matrix|Higher precision,0,,,Splitting the big matrix into two thin factors stores far fewer numbers.
 354,11,true_false,preview,355,"Lower rank means a smaller, simpler approximation.",,true,,,Rank is the width of the narrow middle between the two factors.
 355,11,multiple_choice,main,,What does rank control here?,Inner width|Batch size|Bit depth,0,,,A rank of 8 forces the approximation through 8 numbers; rank 512 keeps far more detail but saves less.
-356,11,select_blank,exercise,355,Lower rank compresses more but ___ accuracy.,may hurt|improves|ignores,0,,,"Lower rank compresses more but may hurt accuracy, because less information is kept."
+356,11,select_blank,exercise,355,Lower rank compresses more but ___ accuracy.,may hurt|improves|keeps,0,,,"Lower rank compresses more but may hurt accuracy, because less information is kept."
 357,11,order,exercise,355,"Order by rank, lowest to highest.",Rank 4|Rank 16|Rank 64|Rank 256,,,,"Lowest to highest rank: 4, 16, 64, then 256; a higher rank keeps more information."
 358,11,multiple_choice,exercise,355,Which rank compresses most?,Rank 8|Rank 64|Rank 512,0,,,"Rank 8 is the lowest rank listed, so it compresses the most."
 359,11,categorize,exercise,355,Compression or fidelity?,Low rank↔Smaller size|High rank↔Better fidelity|Rank 4↔Smaller size|Rank 512↔Better fidelity,,,,Low ranks such as 4 give a smaller size; high ranks such as 512 give better fidelity to the original.
@@ -321,16 +321,16 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 381,12,multiple_choice,exercise,379,Model exceeds VRAM. Best fix?,Raise precision|Quantize it|Train longer,1,,,"Quantizing shrinks the weights to fewer bits, so a model that exceeds VRAM can fit without changing its design."
 382,12,multi_select,exercise,379,Ways to fit in VRAM:,Quantize|Prune|Raise precision|Bigger batch,0|1,,,"Quantizing and pruning both shrink the model, which helps it fit in VRAM."
 383,12,order,exercise,379,"Order by memory, smallest first.",INT4 weights|INT8 weights|FP16 weights|FP32 weights,,,,"Memory per weight grows with bits: INT4 is smallest, then INT8, FP16, and FP32 is largest."
-1405,12,multiple_choice,exercise,379,7B FP16 needs 14 GB; GPU has 8. Result?,"Fits fine|Won't fit|Fits, faster",1,,,"Weights larger than VRAM can't sit on the GPU, so you must shrink them or shuffle data in."
+1405,12,multiple_choice,exercise,379,7B FP16 needs 14 GB; GPU has 8. Result?,Fits fine|Won't fit|Fits tightly,1,,,"Weights larger than VRAM can't sit on the GPU, so you must shrink them or shuffle data in."
 384,12,true_false,preview,385,Accelerators are chips built for neural-network math.,,true,,,"Beyond CPUs and GPUs, some chips are designed specifically for AI workloads."
 385,12,multiple_choice,main,,What is an NPU?,Graphics card|AI chip|Memory module,1,,,An NPU (neural processing unit) is a low-power AI chip often found in phones and laptops. A TPU is Google's tensor processing unit. Accelerators are chips built for neural-network math.
 386,12,match_pairs,exercise,385,Match each chip.,GPU↔Graphics-born|TPU↔Google's chip|NPU↔Phone AI chip|CPU↔General purpose,,,,"GPU began as graphics hardware, TPU is Google's chip, NPU is a phone AI chip, and CPU is general purpose."
 387,12,select_blank,exercise,385,TPU stands for Tensor ___ Unit.,Processing|Power|Program,0,,,"TPU stands for Tensor Processing Unit, Google's chip built for tensor math."
-388,12,multiple_choice,exercise,385,Where do NPUs often live?,Phones|Routers|Printers,0,,,"NPUs, neural processing units, often live in phones, where they run AI efficiently on little power."
+388,12,multiple_choice,exercise,385,Which device commonly includes an NPU?,Smartphone|GPU cluster|File server,0,,,"NPUs, neural processing units, often live in phones, where they run AI efficiently on little power."
 389,12,categorize,exercise,385,General or specialized?,CPU↔General|TPU↔Specialized|NPU↔Specialized|Laptop CPU↔General,,,,CPUs are general-purpose; TPUs and NPUs are specialized chips built for AI math.
 1406,12,multiple_choice,exercise,385,Low-power AI on a phone. Which chip?,NPU|TPU|CPU,0,,,NPUs are low-power AI chips often built into phones and laptops.
 390,12,true_false,preview,391,Chips usually do math faster than they fetch numbers.,,true,,,"Chips usually do math faster than they can fetch numbers from memory, so moving data can cost more time than math."
-391,12,multiple_choice,main,,Memory-bound means waiting on what?,Math units|Memory reads|Disk writes,1,,,Memory-bound work spends its time reading weights; compute-bound work is limited by math speed instead. LLM generation is often memory-bound. Chips usually do math faster than they fetch numbers. Bandwidth: Memory bandwidth is how many bytes per second a chip can read or write to its memory.
+391,12,multiple_choice,main,,Memory-bound means waiting on what?,Math units|Weight fetches|Disk writes,1,,,Memory-bound work spends its time reading weights; compute-bound work is limited by math speed instead. LLM generation is often memory-bound. Chips usually do math faster than they fetch numbers. Bandwidth: Memory bandwidth is how many bytes per second a chip can read or write to its memory.
 392,12,select_blank,exercise,391,Compute-bound work is limited by ___.,math speed|memory reads|disk speed,0,,,Compute-bound work is limited by math speed: the chip cannot do the calculations any faster.
 393,12,multiple_choice,exercise,391,Why does INT8 speed memory-bound work?,Fewer bytes|More math|Bigger caches,0,,,Half the bytes to read means roughly half the waiting.
 394,12,match_pairs,exercise,391,Match the bottleneck idea.,Bandwidth↔Bytes per second|Compute↔Math per second|Memory-bound↔Waiting on data|Compute-bound↔Waiting on math,,,,"Bandwidth is bytes per second and compute is math per second; memory-bound waits on data, compute-bound on math."
@@ -338,7 +338,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1407,12,multiple_choice,exercise,391,Memory-bound chatbot too slow. First fix?,Add cores|Shrink weights|Faster math,1,,,"Fewer bytes to read means less waiting, which is what limits memory-bound work."
 396,13,true_false,preview,397,Batching processes several inputs in one pass.,,true,,,"Instead of running inputs one by one, you stack them and run them together."
 397,13,multiple_choice,main,,What is batching?,Grouped inputs|Split models|Cached weights,0,,,"Batching stacks several inputs so a GPU handles them in one pass, keeping its many cores busy. Utilization: Utilization is the share of a chip's capacity that is actually doing useful work. GPU utilization: The share of a GPU's capacity that is doing useful work; low utilization means you are paying for idle hardware."
-398,13,select_blank,exercise,397,A batch of 8 means ___ inputs together.,8|1|64,0,,,A batch of 8 means 8 inputs are processed together in one pass.
+398,13,select_blank,exercise,397,A batch of 8 inputs needs ___ forward pass.,1|8|64,0,,,Batching runs all 8 inputs together in one forward pass.
 399,13,multiple_choice,exercise,397,Why batch on GPUs?,GPU utilization|Smaller weights|Lower precision,0,,,Utilization is how much of the chip is actually working. One input rarely fills it.
 400,13,match_pairs,exercise,397,Match the batch idea.,Batch size 1↔Idle GPU|Batch size 32↔Busy GPU|Batch↔Grouped inputs|Throughput↔Items per second,,,,"Batch size 1 leaves a GPU idle, size 32 keeps it busy, a batch is grouped inputs, and throughput is items per second."
 401,13,multi_select,exercise,397,Batching can improve:,Throughput|GPU utilization|Model accuracy|Weight count,0|1,,,"Batching can improve throughput and GPU utilization, because the GPU does more useful work per pass."
@@ -380,7 +380,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1413,14,multiple_choice,exercise,427,Compiler must spot mergeable steps. Needs?,Weight file|Graph view|Checkpoint,1,,,"A computation graph shows operations and data flow, which reveals what can be merged."
 432,14,true_false,preview,433,A graph compiler rewrites your model into faster code.,,true,,,It analyzes the whole graph and produces an optimized version.
 433,14,multiple_choice,main,,What does a graph compiler do?,Trains weights|Optimizes graphs|Converts formats,1,,,"Graph compilers such as TensorRT, XLA, TVM and PyTorch's torch.compile fuse operations and pick fast kernels for your hardware. A graph compiler rewrites your model into faster code."
-434,14,multiple_choice,exercise,433,Which is a graph compiler?,Pandas|XLA|NumPy,1,,,XLA is a graph compiler that turns a model's graph into optimized machine code.
+434,14,multiple_choice,exercise,433,Which is a graph compiler?,ONNX|XLA|GGUF,1,,,XLA is a graph compiler that turns a model's graph into optimized machine code.
 435,14,select_blank,exercise,433,torch.compile speeds PyTorch by ___ graphs.,optimizing|retraining|quantizing,0,,,`torch.compile` speeds up PyTorch by optimizing the model's computation graphs.
 436,14,match_pairs,exercise,433,Match the compiler.,TensorRT↔NVIDIA|XLA↔Google|TVM↔Apache|torch.compile↔PyTorch,,,,"TensorRT comes from NVIDIA, XLA from Google, TVM from Apache, and `torch.compile` from PyTorch."
 437,14,multi_select,exercise,433,Compilers can:,Fuse ops|Pick kernels|Retrain model|Add layers,0|1,,,Compilers can fuse operations and pick the best kernels for the hardware.
@@ -402,7 +402,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 450,15,true_false,preview,451,GGUF packs a quantized LLM into a single file.,,true,,,One file holds the weights and the info needed to load them.
 451,15,multiple_choice,main,,What is GGUF?,Inference engine|LLM file format|Training library,1,,,"GGUF is the file format of the llama.cpp project, widely used (e.g. by Ollama) for running quantized language models on laptops. GGUF packs a quantized LLM into a single file. Weights: The weights are the numbers inside a model that were learned during training and that decide what it predicts."
 452,15,select_blank,exercise,451,GGUF files are loaded by ___.cpp.,`llama`|`numpy`|`torch`,0,,,"GGUF files are loaded by `llama.cpp`, a runtime for running LLMs locally."
-453,15,multiple_choice,exercise,451,Which format suits laptop LLMs?,GGUF|JSON|Pickle,0,,,"GGUF suits laptop LLMs, because it holds quantized weights that `llama.cpp` can run on ordinary hardware."
+453,15,multiple_choice,exercise,451,Which format suits laptop LLMs?,GGUF|JSON|PyTorch checkpoint,0,,,"GGUF suits laptop LLMs, because it holds quantized weights that `llama.cpp` can run on ordinary hardware."
 454,15,match_pairs,exercise,451,Match the format.,ONNX↔Cross-framework|GGUF↔Local LLMs|.onnx↔ONNX file|.gguf↔GGUF file,,,,"ONNX works across frameworks, GGUF is for local LLMs, `.onnx` is an ONNX file, and `.gguf` is a GGUF file."
 455,15,categorize,exercise,451,ONNX or GGUF?,llama.cpp↔GGUF|ONNX Runtime↔ONNX|Quantized LLM↔GGUF|Vision export↔ONNX,,,,`llama.cpp` and quantized LLMs use GGUF; ONNX Runtime and vision exports use ONNX.
 1417,15,multiple_choice,exercise,451,llama.cpp needs a model file. Which type?,.onnx|.gguf|.pt,1,,,GGUF is llama.cpp's own file format.
@@ -410,7 +410,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 457,15,multiple_choice,main,,"After conversion, verify what?",Layer names|Outputs match|Export speed,1,,,"Compare the converted model's outputs to the original on sample inputs; tiny numeric differences are normal, big ones signal a problem."
 458,15,select_blank,exercise,457,Compare outputs against the ___ model's.,original|smaller|newest,0,,,"Compare outputs against the original model's, to confirm the converted model still gives matching results."
 459,15,order,exercise,457,Order the conversion workflow.,Train in PyTorch|Export to ONNX|Verify outputs|Deploy runtime,,,,"Train in PyTorch, export to ONNX, verify the outputs match, then deploy on a runtime."
-460,15,multiple_choice,exercise,457,Verify after conversion. Which call exports to ONNX?,torch.save|torch.onnx.export|torch.compile,1,,,`torch.onnx.export` is the call that converts a PyTorch model to ONNX.
+460,15,multiple_choice,exercise,457,"For conversion, which call exports to ONNX?",torch.save|torch.onnx.export|torch.compile,1,,,`torch.onnx.export` is the call that converts a PyTorch model to ONNX.
 461,15,match_pairs,exercise,457,Match the step.,Export↔Convert format|Verify↔Compare outputs|Deploy↔Serve model|Train↔Learn weights,,,,"Train learns weights, export converts the format, verify compares outputs, and deploy serves the model."
 1418,15,multiple_choice,exercise,457,Converted outputs differ wildly from original. Do?,Ship anyway|Investigate|Retrain more,1,,,"Tiny numeric differences are normal, but big ones signal a conversion problem."
 462,15,true_false,preview,463,Q4 in GGUF names means roughly 4-bit weights.,,true,,,"Q4 means roughly 4-bit weights, Q8 roughly 8-bit. It describes precision, not layer count."
@@ -424,25 +424,25 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 602,16,multiple_choice,main,,What does an inference runtime do?,Trains models|Runs models|Converts models,1,,,"It loads a saved model's weights and executes it on your CPU or GPU, turning inputs into predictions."
 603,16,select_blank,exercise,602,A ___ executes a saved model on your hardware.,runtime|trainer|converter,0,,,A runtime is the software that executes a saved model on your hardware.
 604,16,match_pairs,exercise,602,Match each term to its meaning.,Weights↔Learned numbers|Latency↔Response time|Runtime↔Runs model|GGUF↔File format,,,,"Weights are learned numbers, latency is response time, a runtime runs the model, and GGUF is a file format."
-605,16,multi_select,exercise,602,Which are runtime jobs?,Load weights|Schedule kernels|Update weights|Label data,0|1,,,"Scheduling kernels means deciding which small GPU programs run, and in what order."
+605,16,multi_select,exercise,602,Which are runtime jobs?,Load weights|Schedule kernels|Update weights|Pick weights,0|1,,,"Scheduling kernels means deciding which small GPU programs run, and in what order."
 606,16,order,exercise,602,Order one prediction's journey.,Load model|Prepare input|Run model|Return output,,,,"One prediction's journey: load the model, prepare the input, run the model, then return the output."
 1420,16,multiple_choice,exercise,602,Model file exists but nothing executes it. Need?,Dataset|Runtime|Trainer,1,,,A runtime loads the saved weights and runs them on your hardware.
 607,16,true_false,preview,608,TensorRT is a runtime built for NVIDIA GPUs.,,true,,,"TensorRT is NVIDIA's runtime, tuned for its own GPUs. OpenVINO is the one aimed at Intel hardware."
 608,16,match_pairs,main,,Match each runtime to its focus.,TensorRT↔NVIDIA GPUs|llama.cpp↔GGUF models|ONNX Runtime↔ONNX files|OpenVINO↔Intel chips,,,,Each runtime has a home turf. Vendor runtimes squeeze the most from their own chips; ONNX Runtime and llama.cpp aim for wide reach.
 609,16,multiple_choice,exercise,608,Which runtime targets NVIDIA GPUs?,TensorRT|OpenVINO|llama.cpp,0,,,"TensorRT targets NVIDIA GPUs, using kernels tuned for them."
 610,16,select_blank,exercise,608,___ runs GGUF models on ordinary CPUs.,llama.cpp|TensorRT|OpenVINO,0,,,"llama.cpp began as a way to run LLMs on laptops, and it now supports GPUs too."
-611,16,multiple_choice,exercise,608,Which runtime focuses on ONNX files?,ONNX Runtime|TensorRT|llama.cpp,0,,,"ONNX Runtime is built around ONNX files. TensorRT targets NVIDIA GPUs, and llama.cpp uses GGUF."
+611,16,multiple_choice,exercise,608,Which engine is built for ONNX files?,ONNX Runtime|TensorRT|llama.cpp,0,,,"ONNX Runtime is built around ONNX files. TensorRT targets NVIDIA GPUs, and llama.cpp uses GGUF."
 612,16,multiple_choice,exercise,608,Why pick a hardware-specific runtime?,More speed|Wider support|Easier training,0,,,"A hardware-specific runtime is tuned for that chip, so it usually gives more speed."
 1421,16,multiple_choice,exercise,608,Intel chip target. Which vendor runtime?,TensorRT|OpenVINO|llama.cpp,1,,,OpenVINO is the vendor runtime tuned for Intel hardware.
 613,16,true_false,preview,614,One runtime can send work to different hardware backends.,,true,,,"ONNX Runtime, for example, can run the same model on a CPU or a GPU just by switching backend."
 614,16,multiple_choice,main,,What is an execution provider?,Cloud vendor|Hardware backend|Model format,1,,,"In ONNX Runtime, an execution provider is a plug-in backend for one kind of hardware, such as CPU, CUDA GPU or TensorRT. One runtime can send work to different hardware backends."
 615,16,select_blank,exercise,614,ONNX Runtime picks an execution ___ per chip.,format|provider|kernel,1,,,"ONNX Runtime picks an execution provider for each chip, the backend that actually runs the operations."
 616,16,multiple_choice,exercise,614,Best way to choose a runtime?,Benchmark yours|Trust headlines|Pick newest,0,,,"Speeds vary by model and hardware, so measure your own model rather than trusting charts."
-617,16,match_pairs,exercise,614,Match each term to its meaning.,Execution provider↔Hardware backend|ONNX Runtime↔Has providers|CUDA GPU↔GPU backend|CPU↔CPU backend,,,,"An execution provider is a hardware backend. ONNX Runtime has providers, such as CPU and CUDA GPU."
+617,16,match_pairs,exercise,614,Match each term to its meaning.,Execution provider↔Hardware backend|ONNX Runtime↔Has providers|CUDA GPU↔GPU backend|CPU↔Plain processor backend,,,,"An execution provider is a hardware backend. ONNX Runtime has providers, such as CPU and CUDA GPU."
 618,16,multi_select,exercise,614,Which can be execution providers?,CPU|CUDA GPU|TensorRT|GGUF,0|1|2,,,"CPU, CUDA GPU and TensorRT can all be execution providers in ONNX Runtime."
 1422,16,multiple_choice,exercise,614,Same ONNX model moves from CPU to GPU. Change?,Weights|Provider|Model graph,1,,,Switch the execution provider; the model itself stays the same.
 619,17,true_false,preview,620,LLMs read text as small chunks called tokens.,,true,,,"A token is often a word or part of a word, like 'un' + 'believ' + 'able'."
-620,17,multiple_choice,main,,What is a token?,Whole sentence|Text chunk|Model layer,1,,,"Language models split text into tokens: whole short words, word pieces, or punctuation. English averages roughly three quarters of a word per token. LLMs read text as small chunks called tokens."
+620,17,multiple_choice,main,,What is a token?,Whole sentence|Text chunk|Model layer,1,,,"Language models split text into tokens: whole short words, word pieces, or punctuation. A tokenizer is the program that does the splitting. English averages roughly three quarters of a word per token. LLMs read text as small chunks called tokens."
 621,17,select_blank,exercise,620,A long word may split into several ___.,tokens|models|layers,0,,,"A long or rare word may split into several tokens, such as word pieces."
 622,17,multiple_choice,exercise,620,What splits text into tokens?,Tokenizer|Compiler|Profiler,0,,,"The tokenizer is a small program with a fixed vocabulary of pieces, applied before the model runs."
 623,17,multi_select,exercise,620,Which can be a token?,Word piece|Whole word|Punctuation mark|Model layer,0|1|2,,,"A token can be a word piece, a whole word or a punctuation mark."
@@ -461,10 +461,10 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 634,17,select_blank,exercise,632,Trimming prompt tokens saves time and ___.,money|weights|accuracy,0,,,"Trimming prompt tokens saves time and money, since both grow with the number of tokens processed."
 635,17,categorize,exercise,632,Sort each prompt by its cost.,Long chat history↔Costs more|Short question↔Costs less|Pasted document↔Costs more|One-line prompt↔Costs less,,,,"Cost tracks token count, not how hard the question seems."
 636,17,order,exercise,632,"Order prompts by token cost, low to high.",Greeting|Paragraph|Long article|Whole book,,,,"Token cost grows with length: a greeting, then a paragraph, a long article, and a whole book is the most."
-637,17,multi_select,exercise,632,Which cut prompt tokens?,Trim history|Summarize chat|Add filler|Repeat rules,0|1,,,Trimming history and summarizing the chat both reduce the number of prompt tokens.
-1425,17,multiple_choice,exercise,632,Chat history grows every turn. Tweak?,Keep all|Summarize it|Repeat it,1,,,"Summarizing old turns cuts prompt tokens, which cuts time, memory and cost."
+637,17,multi_select,exercise,632,Which cut prompt tokens?,Trim history|Summarize chat|Use FP16|Bigger batch,0|1,,,Trimming history and summarizing the chat both reduce the number of prompt tokens.
+1425,17,multiple_choice,exercise,632,Chat history grows every turn. Tweak?,Keep all|Summarize it|Quantize model,1,,,"Summarizing old turns cuts prompt tokens, which cuts time, memory and cost."
 638,18,true_false,preview,639,LLMs write replies one token at a time.,,true,,,"Each new token is chosen using all the tokens before it, then added to the text."
-639,18,multiple_choice,main,,How do LLMs generate replies?,In parallel|Sequentially|In reverse,1,,,"This is called autoregressive decoding: the model predicts one token, appends it, and repeats until done."
+639,18,multiple_choice,main,,How do LLMs generate replies?,In parallel|Sequentially|By sentence,1,,,"This is called autoregressive decoding: the model predicts one token, appends it, and repeats until done."
 640,18,select_blank,exercise,639,Each new token depends on the ___ ones.,earlier|later|nearby,0,,,"Each new token depends on the earlier ones, so the model must generate them one after another."
 641,18,multiple_choice,exercise,639,Why is autoregressive decoding sequential?,Needs history|Slow disks|Small batches,0,,,You cannot pick token five before you know tokens one to four.
 642,18,order,exercise,639,Order the decoding loop.,Read prompt|Pick token|Append token|Repeat,,,,"Decoding loops: read the prompt, pick a token, append it, then repeat until the reply is finished."
@@ -479,11 +479,11 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1427,18,multiple_choice,exercise,645,Decoding redoes old tokens each step. Fix?,Add layers|KV cache|Lower rank,1,,,Storing keys and values for earlier tokens lets each step compute only the new one.
 650,18,true_false,preview,651,The KV cache grows as chats grow.,,true,,,"Each new token adds another key and value to store, so the cache grows and long chats eat memory."
 651,18,multi_select,main,,What makes the KV cache grow?,More tokens|More users|Smaller weights|Fewer tokens,0|1,,,Cache size grows with context length and with the number of requests served at once.
-652,18,select_blank,exercise,651,Long chats can exhaust GPU ___.,memory|cores|drivers,0,,,"Long chats can exhaust GPU memory, because the KV cache grows with every token."
+652,18,select_blank,exercise,651,Long chats can exhaust GPU ___.,memory|cores|clocks,0,,,"Long chats can exhaust GPU memory, because the KV cache grows with every token."
 653,18,multiple_choice,exercise,651,More simultaneous users means?,More cache|Less cache|Same cache,0,,,Each conversation keeps its own cache.
 654,18,categorize,exercise,651,Sort each change by cache effect.,Longer context↔Bigger cache|Shorter chat↔Smaller cache|More users↔Bigger cache|Fewer users↔Smaller cache,,,,Longer context and more users mean a bigger cache; shorter chats and fewer users mean a smaller one.
-655,18,multi_select,exercise,651,Ways to shrink KV memory?,Quantize cache|Shorter context|More tokens|Bigger prompts,0|1,,,Storing the cache in INT8 or lower precision is a real technique.
-1428,18,multiple_choice,exercise,651,Long chats overflow GPU memory. First fix?,More users|Cap context|Longer replies,1,,,"Shorter context means fewer stored keys and values, so a smaller cache."
+655,18,multi_select,exercise,651,Ways to shrink KV memory?,Quantize cache|Shorter context|Compile graph|Fuse ops,0|1,,,Storing the cache in INT8 or lower precision is a real technique.
+1428,18,multiple_choice,exercise,651,Long chats overflow GPU memory. First fix?,Compile graph|Cap context|Warm up,1,,,"Shorter context means fewer stored keys and values, so a smaller cache."
 656,19,true_false,preview,657,Attention compares each token with every other token.,,true,,,That is how the model decides which earlier words matter for the current one.
 657,19,multiple_choice,main,,Attention compares each token to?,Only itself|All others|Nearby only,1,,,Attention scores how relevant every token is to every other. That all-pairs comparison is powerful but expensive.
 658,19,select_blank,exercise,657,Attention work grows with length ___.,squared|linearly|slowly,0,,,"Attention work grows with length squared, since every token is compared with every other token."
@@ -527,12 +527,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 691,20,match_pairs,exercise,687,Match each term to its meaning.,Acceptance rate↔Share kept|Draft model↔Small guesser|Latency↔Response time|Speculation↔Guessing ahead,,,,"Acceptance rate is the share of guesses kept, the draft model is the small guesser, latency is response time, and speculation guesses ahead."
 1434,20,multiple_choice,exercise,687,Guesses keep getting rejected. Best fix?,Bigger target|Better draft|Longer prompt,1,,,A draft model that guesses better raises the acceptance rate and the speedup.
 692,21,true_false,preview,693,Static batching leaves short-reply slots idle.,,true,,,"True: in static batching, short replies leave their slots idle until the longest reply in the batch finishes."
-693,21,multi_select,main,,Which describe static batching?,Fixed group|Idle waiting|Refills slots|Live joins,0|1,,,"Static batching runs a fixed group of requests together. Because replies have different lengths, the GPU wastes time on finished ones. Cache miss: A cache miss happens when a lookup finds nothing stored, so the model has to run as usual, and the fresh result can then be saved to serve future repeat requests."
+693,21,multi_select,main,,Which describe static batching?,Fixed group|Idle waiting|Refills slots|Live joins,0|1,,,"Static batching runs a fixed group of requests together. Because replies have different lengths, the GPU wastes time on finished ones."
 694,21,select_blank,exercise,693,Short replies wait for ___ ones.,cached|long|new,1,,,"In a static batch, short replies wait for long ones, because the whole batch finishes together."
-695,21,multiple_choice,exercise,693,Replies finish at?,The same time|Every step|Different times,2,,,"Some answers take five tokens, others five hundred."
+695,21,multiple_choice,exercise,693,"In one batch, replies stop generating at?",Same moment|Every step|Different times,2,,,"Some answers take five tokens, others five hundred."
 696,21,multi_select,exercise,693,Static batch downsides?,Idle slots|Higher latency|Refilled slots|Lower cost,0|1,,,Static batches leave idle slots after short replies finish and raise latency for those who wait.
 697,21,match_pairs,exercise,693,Match each term to its meaning.,Batching↔Grouping requests|Throughput↔Requests per second|Latency↔Response time|Static batch↔Fixed group,,,,"Batching groups requests, throughput is requests per second, latency is response time, and a static batch is a fixed group."
-1500,21,multiple_choice,exercise,693,Batch of 8 waits on one long reply. Cause?,Static batching|Cache miss|Continuous batching,0,,,"Static batches run in a fixed group, so everyone waits for the slowest reply."
+1500,21,multiple_choice,exercise,693,Batch of 8 waits on one long reply. Cause?,Static batching|Slow disk|Continuous batching,0,,,"Static batches run in a fixed group, so everyone waits for the slowest reply."
 698,21,true_false,preview,699,Continuous batching lets new requests join as others finish.,,true,,,Freed slots get refilled right away instead of sitting idle.
 699,21,multi_select,main,,Continuous batching does what?,Exits early|Joins mid-run|Waits together|Fixed group,0|1,,,"After every token step, finished requests leave and waiting ones join, keeping the GPU busy and raising throughput."
 700,21,select_blank,exercise,699,Finished requests free ___ for new ones.,weights|slots|layers,1,,,"Finished requests free slots for new ones, so the batch stays full."
@@ -589,12 +589,12 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1611,30,order,exercise,1608,Order a streamed reply's timeline.,Request sent|First token|Later tokens,,,,The gap up to the first token is TTFT; the gaps after it are TPOT.
 1612,30,multiple_choice,exercise,1608,Chat starts fast but types slowly. Metric?,TTFT|TPOT|Padding,1,,,Fast start means a good TTFT; slow typing means a high TPOT.
 1613,30,match_pairs,exercise,1608,Match each metric to its phase.,TTFT↔Prefill|TPOT↔Decode|Tokens/sec↔Reply speed,,,,"TTFT, time to first token, reflects prefill; TPOT, time per output token, reflects decode; tokens per second measures reply speed."
-1614,30,true_false,preview,1615,Chunked prefill splits a long prompt into smaller pieces.,,true,,,"Instead of processing a giant prompt in one go, the engine handles it a slice at a time."
-1615,30,multiple_choice,main,,What does chunked prefill do?,Splits prompts|Skips prefill|Shrinks weights,0,,,"A giant prompt processed in one go can stall every other user's decoding. Chunks are mixed in with decode steps, keeping TPOT (time per output token) steady, at the cost of a slightly slower TTFT for that long prompt. Chunked prefill splits a long prompt into smaller pieces. Slice: A slice is a subgroup of your test data, such as one language or input type, evaluated on its own, so a problem hidden inside a good overall average still shows up."
+1614,30,true_false,preview,1615,Chunked prefill splits a long prompt into smaller pieces.,,true,,,"Instead of processing a giant prompt in one go, the engine handles it a piece at a time."
+1615,30,multiple_choice,main,,What does chunked prefill do?,Splits prompts|Skips prefill|Shrinks weights,0,,,"A giant prompt processed in one go can stall every other user's decoding. Chunks are mixed in with decode steps, keeping TPOT (time per output token) steady, at the cost of a slightly slower TTFT for that long prompt. Chunked prefill splits a long prompt into smaller pieces."
 1616,30,select_blank,exercise,1615,Chunks are mixed with ___ steps.,decode|training|pruning,0,,,The engine fills each step with a bit of prompt work plus everyone's next tokens.
 1617,30,multiple_choice,exercise,1615,One huge prompt freezes everyone's typing. Fix?,Bigger batch|Chunked prefill|Fewer GPUs,1,,,Chunking stops one long prefill from blocking other users' decode steps.
 1618,30,multiple_choice,exercise,1615,What does chunking cost the long prompt?,Slower TTFT|Lower accuracy|More weights,0,,,"Its prefill is spread over several steps, so its first token can come a little later."
-1619,30,multi_select,exercise,1615,Chunking mainly protects?,Steady TPOT|Other users|Model accuracy|Disk space,0|1,,,"Chunking mainly protects steady TPOT and other users, so a long prompt does not stall their replies."
+1619,30,multi_select,exercise,1615,Chunking mainly protects?,Steady TPOT|Other users|Model accuracy|Weight size,0|1,,,"Chunking mainly protects steady TPOT and other users, so a long prompt does not stall their replies."
 1620,30,match_pairs,exercise,1615,Match each term to its role.,Chunk↔Prompt piece|Decode step↔One token|TPOT↔Time per token|Prefill↔Prompt reading,,,,"A chunk is a piece of the prompt, a decode step is one token, TPOT is the time per token, and prefill is prompt reading."
 1621,30,true_false,preview,1622,Raw throughput alone can hide unhappy users.,,true,,,Throughput can look great while many users wait too long. Goodput counts only requests that meet their targets.
 1622,30,multiple_choice,main,,What does goodput count?,Timely requests|Finished requests|Generated tokens,0,,,"An SLO (service level objective) is a target such as TTFT under 1 second and TPOT under 50 ms. Goodput is the request rate that meets those targets. Bigger batches raise tokens per second but slow each user, so throughput alone can hide unhappy users."
@@ -603,15 +603,15 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1625,30,multiple_choice,exercise,1622,Larger batches often slow?,Each user|The GPU|Total output,0,,,A bigger batch raises total tokens per second but each user's tokens arrive a bit slower.
 1626,30,multi_select,exercise,1622,Typical SLO targets?,TTFT limit|TPOT limit|Weight count|Batch shape,0|1,,,"Typical SLO targets limit TTFT, how soon the first token appears, and TPOT, how fast tokens follow."
 1627,30,categorize,exercise,1622,Sort each metric by type.,Tokens/sec total↔Throughput|Requests served↔Throughput|TTFT↔Latency|TPOT↔Latency,,,,Total tokens per second and requests served are throughput; TTFT and TPOT are latency.
-1628,31,true_false,preview,1629,A 70-billion-parameter FP16 model needs about 140 GB.,,true,,,"FP16 uses 2 bytes per weight, and 70 billion times 2 bytes is about 140 GB, more than one typical GPU holds."
-1629,31,multiple_choice,main,,Model too big for one GPU. Best fix?,Split model|Clone model|Bigger batch,0,,,"When the weights exceed one GPU's memory, you shard them across several GPUs. Data parallelism instead makes full copies (copies) to serve more traffic, but every copy must still fit on its own GPU or GPUs. A 70-billion-parameter FP16 model needs about 140 GB. Sharding: Splitting a model's weights into pieces stored on different GPUs so a model too big for one GPU can run."
+1628,31,true_false,preview,1629,A 70-billion-parameter FP16 model needs about 140 GB.,,true,,,"FP16 uses 2 bytes per weight, or 140 GB total, beyond common 80 GB GPUs (newer GPUs reach 141–192+ GB)."
+1629,31,multiple_choice,main,,Model too big for one GPU. Best fix?,Split model|Clone model|Bigger batch,0,,,"When the weights exceed one GPU's memory, you shard them across several GPUs. Data parallelism instead makes full copies to serve more traffic, but every copy must still fit on its own GPU or GPUs. A 70-billion-parameter FP16 model needs about 140 GB. Sharding: Splitting a model's weights into pieces stored on different GPUs so a model too big for one GPU can run."
 1630,31,select_blank,exercise,1629,Weights of 70B FP16 need about ___ GB.,140|35|700,0,,,2 bytes times 70 billion parameters.
 1631,31,multiple_choice,exercise,1629,Copies mainly add?,Request capacity|Memory capacity|Accuracy,0,,,Copies serve more users at once but don't make a too-big model fit.
 1632,31,match_pairs,exercise,1629,Match each fix to its goal.,Sharding↔Fit model|Copies↔More traffic|Quantization↔Smaller weights,,,,"Sharding splits a model to fit it, copies handle more traffic, and quantization makes weights smaller."
 1633,31,multiple_choice,exercise,1629,Model fits fine; traffic doubled. Best move?,Shard weights|Add copies|Prune more,1,,,"The model already fits, so extra copies add capacity."
 1634,31,categorize,exercise,1629,Sort each situation by fix.,Weights too big↔Shard|Busy server↔Replicate|Won't load↔Shard|Long queue↔Replicate,,,,"When weights are too big or will not load, shard the model; when the server is busy or the queue long, replicate it."
 1635,31,true_false,preview,1636,Tensor parallelism splits each layer across several GPUs.,,true,,,"Every layer's big weight matrices are cut into pieces, one piece per GPU."
-1636,31,multiple_choice,main,,Tensor parallelism splits what across GPUs?,Layer matrices|Whole requests|Token lists,0,,,"Each GPU holds a slice of every layer and all GPUs work on the same token together, combining partial results after each layer. That can lower latency but needs constant fast GPU-to-GPU communication, so it is usually used inside one machine."
+1636,31,multiple_choice,main,,Tensor parallelism splits what across GPUs?,Layer matrices|Whole requests|Token lists,0,,,"Each GPU holds a piece of every layer and all GPUs work on the same token together, combining partial results after each layer. That can lower latency but needs constant fast GPU-to-GPU communication, so it is usually used inside one machine."
 1637,31,select_blank,exercise,1636,Tensor-parallel GPUs all work on the ___ request.,same|next|oldest,0,,,They cooperate on one request instead of taking separate ones.
 1638,31,multiple_choice,exercise,1636,Tensor parallelism depends on fast?,GPU links|Disks|Tokenizers,0,,,"Partial results are exchanged after every layer, so slow links become the bottleneck."
 1639,31,multi_select,exercise,1636,Tensor parallelism effects?,Splits matrices|Cuts latency|Fast links|Model copies,0|1|2,,,"Tensor parallelism splits matrices across GPUs, which cuts latency but needs fast links between them."
@@ -625,7 +625,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1647,31,multi_select,exercise,1643,Pipeline parallelism traits?,Layer stages|Lighter traffic|Faster replies|Slice matrices,0|1,,,"Pipeline parallelism splits the model into layer stages, and it needs lighter traffic between GPUs than tensor parallelism."
 1648,31,match_pairs,exercise,1643,Match each split to its trait.,Tensor parallel↔Splits matrices|Pipeline parallel↔Splits layers|Data parallel↔Copies model,,,,"Tensor parallel splits matrices, pipeline parallel splits layers, and data parallel copies the whole model."
 1649,31,true_false,preview,1650,A mixture-of-experts model uses only some experts per token.,,true,,,"A router picks a few small sub-networks for each token, leaving the rest idle."
-1650,31,multi_select,main,,Which are true of MoE?,Router routes|Experts load|All compute|Memory drops,0|1,,,"A router sends each token to a few experts (sub-networks), so only a fraction of the parameters, the active parameters, do math. But every expert must still be loaded, so memory needs follow the total parameter count."
+1650,31,multi_select,main,,Which are true of MoE?,Router picks|All loaded|All compute|Less memory,0|1,,,"A router sends each token to a few experts (sub-networks), so only a fraction of the parameters, the active parameters, do math. But every expert must still be loaded, so memory needs follow the total parameter count."
 1651,31,select_blank,exercise,1650,All ___ must still fit in GPU memory.,experts|tokens|prompts,0,,,"Any expert might be chosen for the next token, so all stay loaded."
 1652,31,multiple_choice,exercise,1650,Who picks the experts for a token?,Router|Tokenizer|Scheduler,0,,,The router scores the experts and selects the top few.
 1653,31,multiple_choice,exercise,1650,MoE runs 2 of 8 experts. Memory needed?,All 8|Just 2|Just 1,0,,,"Compute drops, but the weights of all 8 experts still sit in memory."
@@ -639,9 +639,9 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1661,31,match_pairs,exercise,1657,Match each link to its trait.,NVLink↔Fast GPU link|PCIe↔General slot|Bandwidth↔Data per second|Tensor parallel↔Needs fast links,,,,"NVLink is a fast GPU link, PCIe is a general slot, bandwidth is data per second, and tensor parallelism needs fast links."
 1662,31,multi_select,exercise,1657,Which move data between GPUs?,NVLink|PCIe|HBM|SRAM,0|1,,,"NVLink and PCIe both move data between GPUs, but NVLink is much faster."
 901,23,true_false,preview,902,Repeated identical requests can reuse a stored answer.,,true,,,"A response cache saves the answer to a request. If the exact same request shows up again, you return the saved answer instead of running the model."
-902,23,select_blank,main,,A response cache stores past ___.,answers|weights|tokens,0,,,"It keeps finished answers keyed by the request. A repeated question like 'What are your opening hours?' costs almost nothing the second time. Repeated identical requests can reuse a stored answer. Cache hit: A cache hit happens when a lookup finds a stored answer, which means the model does not have to run at all and you get the reply almost instantly and for free."
+902,23,select_blank,main,,A response cache stores past ___.,answers|weights|tokens,0,,,"It keeps finished answers keyed by the request. A repeated question like 'What are your opening hours?' costs almost nothing the second time. Repeated identical requests can reuse a stored answer. Cache hit: A cache hit happens when a lookup finds a stored answer, which means the model does not have to run at all and you get the reply almost instantly and for free. Cache miss: A cache miss happens when no stored answer is found, so the model has to run as usual."
 903,23,select_blank,exercise,902,A cache hit skips running the ___.,model|network|prompt,0,,,"On a hit the stored answer is returned directly, so no model compute happens."
-904,23,multiple_choice,exercise,902,Which requests suit exact-match caching best?,Unique ones|Similar ones|Exact repeats,2,,,"Exact-match caching only helps when the very same input arrives again, like a common FAQ question."
+904,23,multiple_choice,exercise,902,Which requests suit exact-match caching best?,Unique ones|Similar ones|Identical repeats,2,,,"Exact-match caching only helps when the very same input arrives again, like a common FAQ question."
 905,23,multi_select,exercise,902,Which benefits come from a response cache?,Lower latency|Lower cost|Higher accuracy|Smaller weights,0|1,,,Cached answers return fast and skip compute. They do not make the model more accurate or smaller.
 906,23,match_pairs,exercise,902,Match the cache term.,Hit↔Found|Miss↔Not found|TTL↔Expiry time,,,,"A hit means the answer was stored, a miss means the model must run, and a TTL (time to live) says how long an entry stays valid."
 907,23,order,exercise,902,Order a cached request flow.,Check cache|Miss|Run model|Store answer,,,,"Look up first; on a miss run the model, then save the answer for next time."
@@ -656,19 +656,19 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1507,23,multiple_choice,exercise,909,Users reword the same question constantly. Fix?,Semantic cache|Exact cache|Bigger batch,0,,,"A semantic cache matches by meaning, so rewordings still hit."
 915,23,true_false,preview,916,Many prompts begin with the same long instructions.,,true,,,"A chatbot may send the same 2,000-token system prompt with every question. Recomputing it each time is wasteful."
 916,23,multiple_choice,main,,What does prefix caching reuse?,Query embeddings|KV cache|Final answers,1,,,"Prefix caching keeps the KV cache (attention state) computed for a shared prompt start, so new requests skip recomputing it. Many prompts begin with the same long instructions. Token: A token is a small chunk of text, such as a word, part of a word or a symbol, which means a language model reads and writes text one token at a time rather than letter by letter."
-917,23,select_blank,exercise,916,Prefix caching helps most with shared ___ prompts.,system|empty|random,0,,,A fixed system prompt or long document repeated across requests is the ideal shared prefix.
+917,23,select_blank,exercise,916,Prefix caching helps most with repeated ___.,system prompts|short greetings|prompt endings,0,,,A fixed system prompt or long document repeated across requests is the ideal shared prefix.
 918,23,multiple_choice,exercise,916,Where should the shared text go?,Middle|End|Start,2,,,Only an identical beginning can be reused. Put fixed instructions first and changing user text last.
 919,23,multi_select,exercise,916,What does prefix caching cut?,Prefill time|Compute cost|Vocabulary size|Weight size,0|1,,,Prefill is the first pass over the prompt. Skipping it for cached text saves time and compute.
 920,23,match_pairs,exercise,916,Match each cache to what it stores.,Response cache↔Final answers|Semantic cache↔Similar questions|Prefix cache↔KV state,,,,"Each cache reuses a different thing: whole answers, similar-meaning answers, or the attention state for a shared beginning."
 1508,23,multiple_choice,exercise,916,"Every request starts with a 2,000-token prompt. Fix?",Response cache|Smaller model|Prefix caching,2,,,Cache the shared beginning once; a response cache would be wrong because the answers differ.
 921,23,true_false,preview,922,"Easy questions rarely need your biggest, priciest model.",,true,,,Asking 'What is 2+2?' of a huge model wastes money. A small model answers it just as well.
 922,23,multiple_choice,main,,What is model routing?,Choosing models|Merging models|Caching answers,0,,,"A router looks at each request and sends it to a suitable model, such as a small cheap one for simple tasks. Easy questions rarely need your biggest, priciest model. Cascade: A cascade is a routing setup where a small, cheap model answers first and passes the request to a larger model only when it is unsure, so most traffic stays inexpensive."
-923,23,select_blank,exercise,922,A router sends easy requests to a ___ model.,small|huge|untested,0,,,"Small models are cheaper and faster, and often good enough for simple requests."
+923,23,select_blank,exercise,922,A router sends easy requests to a ___ model.,small|large|multi-GPU,0,,,"Small models are cheaper and faster, and often good enough for simple requests."
 924,23,multiple_choice,exercise,922,What does a cascade do on doubt?,Retries small|Escalates|Caches it,1,,,"In a cascade the small model answers first. If it is unsure, the request goes to a larger model."
 925,23,multi_select,exercise,922,Routing can save which things?,Money|Latency|Weight size|Model accuracy,0|1,,,Cheap models cost less and respond faster. You still must check quality.
 926,23,categorize,exercise,922,Route each request to a model size.,Greeting↔Small|Legal analysis↔Large|FAQ lookup↔Small|Complex reasoning↔Large,,,,"Simple, predictable requests go small; hard ones go large."
 927,23,order,exercise,922,Order the steps of a cascade.,Small model|Check confidence|Escalate|Large model,,,,"Try cheap first, judge the confidence, and only then pay for the big model."
-1509,23,multiple_choice,exercise,922,Simple greetings hit the largest model. Fix?,Model routing|Prefix caching|Bigger GPU,0,,,"A router can send easy requests to a small, cheap model."
+1509,23,multiple_choice,exercise,922,Simple greetings hit your biggest LLM. Fix?,Model routing|Prefix caching|Bigger GPU,0,,,"A router can send easy requests to a small, cheap model."
 928,24,true_false,preview,929,Autoscaling changes the replica count with load.,,true,,,"True: autoscaling changes the replica count, adding copies when load rises and removing them when it falls."
 929,24,multiple_choice,main,,What does autoscaling change?,Prompt text|Replica count|Weight values,1,,,"Autoscaling adds copies (replicas) of your model server when load rises and removes them when it falls. Scale out: Scaling out means adding more replicas of your service to handle more load, instead of making a single machine bigger, so capacity grows by running more copies side by side."
 930,24,select_blank,exercise,929,Autoscaling adds ___ when load rises.,replicas|weights|caches,0,,,A replica is one more running copy of the serving process.
@@ -678,7 +678,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 934,24,order,exercise,929,Order the steps of a traffic surge response.,Load rises|Metric trips|Replica added|Load shared,,,,"A metric crosses a limit, the scaler launches a replica, then requests spread across replicas."
 1510,24,multiple_choice,exercise,929,"Traffic spikes at noon, servers overwhelmed. Fix?",Pruning|Autoscaling|Quantization,1,,,Autoscaling adds replicas when load rises and removes them later.
 935,24,true_false,preview,936,A brand-new server must load large weights before answering.,,true,,,A model with billions of weights may take tens of seconds or minutes to read from disk into GPU memory.
-936,24,order,main,,Order the steps of a cold start.,Instance starts|Weights load|Gets ready|Serves request,,,,"A cold start is the delay while a new instance starts, loads weights, and gets ready to serve its first request. A brand-new server must load large weights before answering. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models. A brand-new server must load large weights before answering."
+936,24,order,main,,Order the steps of a cold start.,Instance starts|Weights load|Gets ready|Serves request,,,,"A cold start is the delay while a new instance starts, loads weights, and gets ready to serve its first request. A brand-new server must load large weights before answering. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models."
 937,24,select_blank,exercise,936,Cold starts are dominated by loading ___.,weights|prompts|logs,0,,,Reading large weight files into memory is usually the biggest part of startup time.
 938,24,multiple_choice,exercise,936,Who feels a cold start?,First requests|Every request|Cached ones,0,,,"Requests arriving while a new replica boots wait longer, or fail if they time out."
 939,24,multi_select,exercise,936,What lengthens cold starts?,Big weights|Slow disk|Warm pool|Small image,0|1,,,More bytes to read and slower storage both add delay. A warm pool does the opposite.
@@ -690,19 +690,19 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 944,24,select_blank,exercise,943,Smaller weights make loading ___ for a warm pool.,slower|unchanged|faster,2,,,Fewer bytes to read means a shorter cold start. Quantization from the earlier decks helps here too.
 945,24,multiple_choice,exercise,943,What is a warm pool?,Spare servers|Queue depth|Cached prompts,0,,,A warm pool holds pre-started instances that can take traffic the moment demand jumps.
 946,24,multi_select,exercise,943,Which reduce cold-start pain?,Warm pool|Minimum replicas|Bigger weights|Zero replicas,0|1,,,Both keep capacity loaded. Bigger weights and scaling to zero make cold starts worse.
-947,24,match_pairs,exercise,943,Match the fix to its cost.,Warm pool↔Pay idle|Small weights↔Some accuracy|Min replicas↔Pay idle,,,,Every fix trades something: idle spend or possible accuracy loss.
+947,24,match_pairs,exercise,943,Match the fix to its cost.,Warm pool↔Idle spare servers|Small weights↔Some accuracy|Min replicas↔Always-on bill,,,,Every fix trades something: idle spend or possible accuracy loss.
 948,24,order,exercise,943,Order from most to least ready.,Serving|Warm idle|Booting|Off,,,,"A serving replica is ready now, a warm one is seconds away, a booting one is minutes away, and an off one still needs everything."
 1512,24,multiple_choice,exercise,943,Live chat must never wait on boot. Setting?,Smaller batches|Scale-to-zero|Minimum replicas,2,,,A minimum replica count keeps some servers loaded and warm.
 949,24,true_false,preview,950,Scale-to-zero removes every replica when idle.,,true,,,"True: scale-to-zero removes every replica when idle, so an idle service costs nothing."
 950,24,multi_select,main,,Scale-to-zero means what?,Free idle|Cold start|Keeps one|Instant replies,0|1,,,"Scale-to-zero removes every replica when idle, so you pay nothing, but the first request meets a cold start. Queue depth: Queue depth is the number of requests waiting to be processed, and because a growing queue means users are waiting, it is a common signal for deciding when to add replicas."
 951,24,select_blank,exercise,950,Scale-to-zero trades savings for ___ starts.,fast|cold|warm,1,,,The first request after idle time must wait for a full boot.
-952,24,multiple_choice,exercise,950,Which service suits scale-to-zero?,Payment checks|Live chat|Internal tool,2,,,"Rarely used, latency-tolerant workloads gain the savings and can accept a slow first call."
+952,24,multiple_choice,exercise,950,Which service suits scale-to-zero?,Fraud checks|Live chat|Internal tool,2,,,"Rarely used, latency-tolerant workloads gain the savings and can accept a slow first call."
 953,24,multiple_choice,exercise,950,Which signal should trigger scaling?,Model size|Queue depth|Weight bits,1,,,"Signals like queue length, requests per second, or GPU utilization show real load."
 954,24,multi_select,exercise,950,Good autoscaling signals include?,Queue length|GPU use|Request rate|Model size,0|1|2,,,Any signal that tracks load works. Cosmetic details do not.
 955,24,categorize,exercise,950,Which fits scale-to-zero?,Nightly report↔Yes|Live chatbot↔No|Demo site↔Yes|Fraud check↔No,,,,"Latency-tolerant, bursty jobs fit; interactive or critical ones need warm capacity."
 1513,24,multiple_choice,exercise,950,Nightly report tool idle most days. Cheapest setup?,Minimum replicas|Scale-to-zero|Warm pool,1,,,"Rare, latency-tolerant work can accept a slow first call in exchange for zero idle cost."
 956,25,true_false,preview,957,Hourly server bills are shared across requests.,,true,,,"If a GPU costs $2 per hour and handles 1,000 requests, each costs about $0.002."
-957,25,select_blank,main,,Cost divided by ___ gives cost each.,requests|layers|tokens,0,,,"Divide what you paid for a period by the number of requests handled in that period. Hourly server bills are shared across requests. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models. Hourly server bills are shared across requests."
+957,25,select_blank,main,,Cost divided by ___ gives cost each.,requests|layers|tokens,0,,,"Divide what you paid for a period by the number of requests handled in that period. Hourly server bills are shared across requests. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models."
 958,25,select_blank,exercise,957,More requests per hour means ___ cost each.,equal|higher|lower,2,,,The fixed hourly bill gets spread thinner across more requests.
 959,25,multiple_choice,exercise,957,"A $3/hour GPU serves 3,000 requests. Cost each?",$0.1|$0.001|$0.01,1,,,"$3 divided by 3,000 requests equals $0.001 per request."
 960,25,multi_select,exercise,957,Which are cost-per-request inputs?,Hourly price|Requests served|Weight bits|Layer count,0|1,,,Only money spent and work done matter for the ratio.
@@ -713,18 +713,18 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 964,25,multiple_choice,main,,What is GPU utilization?,Hourly rate|Total spend|Busy share,2,,,"Utilization measures how much of the GPU's capacity is actually doing useful work. An idle rented GPU still bills hourly. Right-sizing: Right-sizing means choosing hardware just big enough for your workload instead of overprovisioning, so you avoid paying for an expensive GPU that mostly sits idle."
 965,25,select_blank,exercise,964,Low utilization makes cost per request ___.,equal|lower|higher,2,,,"You pay the same bill while doing less work, so each request costs more."
 966,25,multiple_choice,exercise,964,Which raises utilization?,Bigger prompts|Idle servers|Batching,2,,,Batching keeps the GPU busy by processing several requests at once.
-967,25,multi_select,exercise,964,What lifts utilization?,Batching|Autoscaling in|Idle replicas|Rare traffic,0|1,,,Batching packs the work; scaling in removes idle capacity. Extra idle replicas do the opposite.
+967,25,multi_select,exercise,964,What lifts utilization?,Batching|Scaling in|Longer TTL|More replicas,0|1,,,Batching packs the work; scaling in removes idle capacity. More replicas and a longer TTL do not make a busy GPU busier.
 968,25,categorize,exercise,964,Does each raise or lower unit cost?,Idle GPU↔Raises|Batching↔Lowers|Right-sizing↔Lowers|Overprovision↔Raises,,,,Anything that leaves capacity unused raises cost per request.
-969,25,multiple_choice,exercise,964,A GPU is busy 20% of time. Utilization?,20%|80%|2%,0,,,"Busy share of time is the utilization, so 20%."
+969,25,multiple_choice,exercise,964,A GPU works 3 hours out of 12. Utilization?,25%|75%|3%,0,,,"Utilization is the busy share of time, and 3 of 12 hours is 25%."
 1515,25,multiple_choice,exercise,964,Rented GPU idle half the day. Cost per request?,Higher|Lower|Unchanged,0,,,"You pay the same bill for less work, so each request costs more."
 970,25,true_false,preview,971,Hosted LLM APIs charge by the amount of text processed.,,true,,,"Providers bill per token, often quoted per million tokens, so longer prompts and answers cost more."
 971,25,select_blank,main,,Hosted LLM APIs charge per ___.,token|layer|GPU,0,,,"Hosted LLM APIs bill per token, often quoted per million tokens. Output tokens often cost more than input. Shorter prompts and capped output cut the bill. Hosted LLM APIs charge by the amount of text processed."
 972,25,select_blank,exercise,971,Output tokens often cost ___ than input tokens.,more|equal|less,0,,,"Generating tokens one at a time is costlier than reading the prompt, so providers typically charge more for output."
-973,25,multiple_choice,exercise,971,Which cuts API spend?,Short prompts|Long prompts|More retries,0,,,"Fewer tokens in means a smaller bill, so trim needless instructions."
-974,25,multi_select,exercise,971,Which reduce token spend?,Shorter prompts|Output cap|Longer answers|More retries,0|1,,,Trimming prompts and capping output both lower the tokens billed.
+973,25,multiple_choice,exercise,971,Which cuts API spend?,Short prompts|Warm pool|Faster GPUs,0,,,"Fewer tokens in means a smaller bill, so trim needless instructions."
+974,25,multi_select,exercise,971,Which reduce token spend?,Shorter prompts|Output cap|Warm pool|Faster CPU,0|1,,,Trimming prompts and capping output both lower the tokens billed.
 975,25,match_pairs,exercise,971,Match the billing term.,Input↔Tokens sent|Output↔Tokens written|Price↔Per million tokens,,,,"Input is what you send, output is what the model writes, and prices are quoted per million tokens."
 976,25,multiple_choice,exercise,971,Price is quoted per?,Million users|Single request|Million tokens,2,,,Rates are usually expressed per one million tokens so numbers stay readable.
-1516,25,multiple_choice,exercise,971,Chatbot bills spiked from long system prompts. Fix?,Longer answers|Shorter prompts|More retries,1,,,Fewer input tokens means a smaller bill.
+1516,25,multiple_choice,exercise,971,Chatbot bills spiked from long system prompts. Fix?,Warm pool|Trim instructions|More replicas,1,,,Fewer input tokens means a smaller bill.
 977,25,true_false,preview,978,Self-hosting only beats an API above some traffic volume.,,true,,,True: self-hosting only wins above a certain traffic volume; with low traffic a per-token API is often cheaper.
 978,25,multiple_choice,main,,What is the break-even point?,Latency equal|Peak traffic|Costs equal,2,,,"Break-even is the traffic volume where self-hosting costs the same as paying an API. Self-hosting only beats an API above some traffic volume. Token: A token is a small chunk of text, such as a word, part of a word or a symbol, which means a language model reads and writes text one token at a time rather than letter by letter."
 979,25,select_blank,exercise,978,Low steady traffic usually favors an ___.,API|cluster|owned GPU,0,,,"With little traffic a dedicated GPU sits idle, so pay-per-use is cheaper."
@@ -735,7 +735,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1517,25,multiple_choice,exercise,978,Only 50 requests daily. Best choice?,Hosted API|Own GPU|Cluster,0,,,"Below break-even, a dedicated GPU sits idle, so pay-per-use is cheaper."
 984,26,true_false,preview,985,A phone can run a model without any internet connection.,,true,,,Live translation on a plane works because the model lives on the device.
 985,26,multiple_choice,main,,What is on-device inference?,Cloud hosting|Model training|Running locally,2,,,"On-device (edge) inference runs the model on the user's own phone, laptop, or gadget rather than a remote server. A phone can run a model without any internet connection."
-986,26,select_blank,exercise,985,On-device models keep data on the ___.,cloud|server|device,2,,,"Nothing needs to be uploaded, which helps privacy."
+986,26,select_blank,exercise,985,Edge inference keeps the user's data on the ___.,cloud|server|phone,2,,,"Nothing needs to be uploaded, which helps privacy."
 987,26,multiple_choice,exercise,985,Which is an on-device benefit?,Works offline|Bigger models|Cheaper training,0,,,"No network round trip is needed, so it works without a connection."
 988,26,multi_select,exercise,985,Edge inference advantages include?,Privacy|Low latency|Unlimited RAM|Offline use,0|1|3,,,Local processing avoids uploads and network delay. Devices actually have limited RAM.
 989,26,match_pairs,exercise,985,Match the place to its trait.,Cloud↔Big hardware|Edge↔Data stays local|Hybrid↔Both,,,,Each location trades power against privacy and speed.
@@ -750,26 +750,26 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 997,26,multiple_choice,exercise,992,Why do phone apps prefer small models?,Limited RAM|Cheaper GPUs|Longer prompts,0,,,Big models simply do not fit in shared phone memory.
 1519,26,multiple_choice,exercise,992,Model won't fit in phone memory. First fix?,Raise batch|Add layers|Quantize it,2,,,Lower-precision weights shrink the memory footprint.
 998,26,true_false,preview,999,Many phones include chips built just for neural networks.,,true,,,An NPU does the same math as a CPU but faster and with less battery drain.
-999,26,multiple_choice,main,,Which chip in phones runs neural networks?,NPU|Modem chip|GPS chip,0,,,"A neural processing unit is a chip specialized for running neural networks efficiently. Many phones include chips built just for neural networks. Core ML: Core ML is Apple's framework for running machine learning models on iPhones, iPads and Macs, and it can use the device's Neural Engine, GPU and CPU to run them efficiently."
-1000,26,select_blank,exercise,999,An NPU saves both speed and ___.,storage|battery|bandwidth,1,,,Specialized hardware does the same math using less energy.
+999,26,multiple_choice,main,,Which chip in phones runs neural networks?,NPU|RAM chip|Storage chip,0,,,"A neural processing unit is a chip specialized for running neural networks efficiently. Many phones include chips built just for neural networks. Core ML: Core ML is Apple's framework for running machine learning models on iPhones, iPads and Macs, and it can use the device's Neural Engine, GPU and CPU to run them efficiently."
+1000,26,select_blank,exercise,999,An NPU adds speed and also saves ___.,storage|battery|bandwidth,1,,,Specialized hardware does the same math using less energy.
 1001,26,multiple_choice,exercise,999,Which runtime targets Apple devices?,vLLM|TensorRT-LLM|Core ML,2,,,"Core ML is Apple's framework for running models on its devices, using its neural hardware."
-1002,26,multi_select,exercise,999,Which are on-device chips?,CPU|GPU|NPU|Data center,0|1|2,,,"Phones may run models on any of these three. A data center is a place, not a chip."
+1002,26,multi_select,exercise,999,Which on-device chips can run models?,CPU|GPU|NPU|RAM,0|1|2,,,"Phones may run models on CPU, GPU or NPU; RAM is memory, not a processor."
 1003,26,match_pairs,exercise,999,Match chip to trait.,CPU↔General purpose|GPU↔Parallel math|NPU↔Neural specialist,,,,Each chip is tuned differently; NPUs are best for neural nets.
 1004,26,order,exercise,999,"Order by specialization, most general first.",CPU|GPU|NPU,,,,"General-purpose CPUs are least specialized, GPUs handle parallel math, and NPUs are built for neural networks."
 1520,26,multiple_choice,exercise,999,Battery drains fast running a vision model. Try?,CPU only|Bigger model|Use NPU,2,,,An NPU does the same neural math with less energy.
 1005,26,true_false,preview,1006,Hybrid apps use both local and cloud models.,,true,,,True: a hybrid app answers locally when it can and falls back to a bigger cloud model for hard requests.
 1006,26,multiple_choice,main,,What is a hybrid setup?,Cloud only|Edge only|Edge+cloud,2,,,"Hybrid deployment splits work between the device and the cloud, playing to each one's strengths. Hybrid apps use both local and cloud models."
 1007,26,select_blank,exercise,1006,Hybrid apps may fall back to the ___.,cloud|device|cache,0,,,"When the local model is unsure, the request goes to a larger cloud model."
-1008,26,multiple_choice,exercise,1006,How do device models get updated?,App update|Server patch|Live retraining,0,,,"New model files are delivered like other app data, so they need versioning and size care."
-1009,26,multi_select,exercise,1006,Hybrid trade-offs include?,Complexity|Privacy limits|Free compute|Sync issues,0|1|3,,,"More moving parts appear, and cloud fallback sends data off-device."
-1010,26,match_pairs,exercise,1006,Match task to place.,Wake word↔Local|Long essay↔Cloud|Photo blur↔Local,,,,"Small, private, latency-critical tasks stay local; heavy generation goes to the cloud."
+1008,26,multiple_choice,exercise,1006,How do device models get updated?,App update|Cache refresh|Server restart,0,,,"New model files are delivered like other app data, so they need versioning and size care."
+1009,26,multi_select,exercise,1006,Hybrid trade-offs include?,Complexity|Privacy limits|Offline only|Sync issues,0|1|3,,,"More moving parts appear, and cloud fallback sends data off-device."
+1010,26,match_pairs,exercise,1006,Match task to place.,Wake word↔On-device|Long essay↔Cloud|Local-first fallback↔Hybrid,,,,"Small, private, latency-critical tasks stay local; heavy generation goes to the cloud."
 1011,26,order,exercise,1006,Order the steps of a hybrid request.,Try local|Low confidence|Call cloud|Return answer,,,,"Attempt cheap local inference first, escalate when needed, then return the result."
 1521,26,multiple_choice,exercise,1006,"Phone answers easy prompts, hard ones fail. Design?",Hybrid fallback|Smaller model|Local only,0,,,Try local first and escalate hard requests to a bigger cloud model.
 1012,27,true_false,preview,1013,Optimizing can quietly break a model that worked before.,,true,,,"After quantizing, a model might still run yet misread rare inputs. You only notice by checking."
 1013,27,multiple_choice,main,,What is a regression?,Model update|Speed boost|Quality drop,2,,,"A regression is something that used to work correctly and now does not, such as lower accuracy after an optimization. Optimizing can quietly break a model that worked before."
 1014,27,select_blank,exercise,1013,Regression testing compares against a ___.,budget|baseline|forecast,1,,,You compare the optimized model against the original model's results.
 1015,27,multiple_choice,exercise,1013,When should you regression-test?,After changes|At launch|Before changes,0,,,"Every optimization can change outputs, so check right after each change."
-1016,27,multi_select,exercise,1013,Which need a baseline?,Accuracy|Latency|Output quality|Model name,0|1|2,,,Any metric you want to protect needs a known starting value to compare against.
+1016,27,multi_select,exercise,1013,Which need a baseline?,Accuracy|Latency|Output quality|Training date,0|1|2,,,Any metric you want to protect needs a known starting value to compare against.
 1017,27,match_pairs,exercise,1013,Match the term.,Baseline↔Original results|Regression↔Got worse|Tolerance↔Allowed drop,,,,A tolerance says how much loss is acceptable before you reject the change.
 1018,27,order,exercise,1013,Order the steps of a regression check.,Save baseline|Optimize|Rerun tests|Compare,,,,"Record what good looks like, apply the change, rerun, and compare against the baseline."
 1522,27,multiple_choice,exercise,1013,Quality fell after optimizing. Name for this?,Tolerance|Baseline|Regression,2,,,Something that used to work well and now does not is a regression.
@@ -785,26 +785,26 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1027,27,select_blank,main,,The ___ latency exposes slow outliers.,p99|mean|median,0,,,"p99 is the time within which 99% of requests finish, so it exposes the slowest tail."
 1028,27,select_blank,exercise,1027,"Compare p95 latency, not just the ___.",accuracy|average|budget,1,,,Averages hide the slow tail that frustrates real users.
 1029,27,multiple_choice,exercise,1027,"Accuracy fell 3 points, latency fine. Tolerance 1. Ship?",Yes|No,1,,,"The drop exceeds the tolerance you set, so the change fails the check."
-1030,27,multi_select,exercise,1027,Which should you compare after optimizing?,Accuracy|p99 latency|Memory use|Prompt wording,0|1|2,,,"Quality, speed, and resources are the three things optimization trades."
+1030,27,multi_select,exercise,1027,Which should you compare after optimizing?,Accuracy|p99 latency|Memory use|Training epochs,0|1|2,,,"Quality, speed, and resources are the three things optimization trades."
 1031,27,match_pairs,exercise,1027,Match each metric to what it measures.,Accuracy↔Answer quality|p99 latency↔Slowest requests|Memory use↔Footprint,,,,Each metric watches a different side of the trade-off.
 1032,27,order,exercise,1027,"Order by strictness, least strict first.",Median|p95|p99,,,,"Higher percentiles reach further into the slow tail, so p99 is the strictest of the three."
 1524,27,multiple_choice,exercise,1027,"Average latency looks fine, users complain. Check?",p99 latency|Mean latency|Model size,0,,,p99 exposes the slow tail that averages hide.
 1033,27,true_false,preview,1034,Models can be tested on live traffic.,,true,,,Sending a small share of users to the optimized model limits damage if something is wrong.
-1034,27,match_pairs,main,,Match each term to its meaning.,Canary↔Small share|Shadow test↔Hidden copies|Regression↔Quality drop,,,,"A canary sends a small share of real traffic to the new model first, so problems show up before everyone is affected. A shadow test is safer still: the new model sees copies of real requests, but its answers are never shown. Models can be tested on live traffic. Shadow testing: Shadow testing runs a new model on copies of real requests without showing its answers to users, so you can compare it against the current model on real traffic with no risk."
+1034,27,match_pairs,main,,Match each term to its meaning.,Canary↔Small share|Shadow test↔Hidden copies|Regression↔Quality drop,,,,"A canary sends a small share of real traffic to the new model first, so problems show up before everyone is affected. A shadow test is safer still: the new model sees copies of real requests, but its answers are never shown. Models can be tested on live traffic. Shadow testing: Shadow testing runs a new model on copies of real requests without showing its answers to users, so you can compare it against the current model on real traffic with no risk. Rollback: A rollback is switching back to the previous version when a new one misbehaves."
 1035,27,select_blank,exercise,1034,Shadow testing runs the new model ___ users.,beside|instead of|without,0,,,"The new model gets copies of real requests, but its answers are only logged, not shown."
 1036,27,multiple_choice,exercise,1034,Which test risks no users?,Shadow|Canary|Full release,0,,,"Shadow answers are never shown, so users cannot be harmed."
-1037,27,multi_select,exercise,1034,Safe release steps include?,Shadow test|Canary|Instant rollback|Skip tests,0|1|2,,,Layered gradual checks plus an easy way back reduce risk.
+1037,27,multi_select,exercise,1034,Safe release steps include?,Shadow test|Canary|Instant rollback|Full rollout,0|1|2,,,Layered gradual checks plus an easy way back reduce risk.
 1038,27,categorize,exercise,1034,Which sees users?,Shadow↔No|Canary↔Yes|Full rollout↔Yes|Offline test↔No,,,,Only canary and full rollouts show answers to real users.
 1039,27,order,exercise,1034,Order the steps of a safe rollout.,Offline tests|Shadow|Canary|Full,,,,"Move from least to most exposure, checking at each stage."
 1525,27,multiple_choice,exercise,1034,Want zero user risk testing a new model. Use?,Shadow test|Canary|Full rollout,0,,,Shadow answers are logged but never shown to users.
 1040,28,true_false,preview,1041,You cannot fix a slowdown until you know its cause.,,true,,,"Guessing wastes time. If memory is the limit, faster math changes nothing."
 1041,28,multiple_choice,main,,What comes first in optimizing?,Pick technique|Find bottleneck|Add replicas,1,,,"Measure where time, memory, or money is going, so you spend effort on the real limit. You cannot fix a slowdown until you know its cause."
 1042,28,select_blank,exercise,1041,The ___ is the part limiting overall speed.,bottleneck|baseline|target,0,,,Speeding up anything other than the bottleneck barely helps.
-1043,28,multiple_choice,exercise,1041,"Memory full, speed fine. Bottleneck?",Memory|Compute|Network,0,,,"The scarce resource is what to shrink, for example with quantization."
-1044,28,multi_select,exercise,1041,Which metrics reveal bottlenecks?,Latency|Memory use|GPU utilization|Repo size,0|1|2,,,Profiling from earlier decks shows where resources go.
+1043,28,multiple_choice,exercise,1041,"VRAM is full, speed fine. Bottleneck?",Memory|Compute|Network,0,,,"The scarce resource is what to shrink, for example with quantization."
+1044,28,multi_select,exercise,1041,Which metrics reveal bottlenecks?,Latency|Memory use|GPU utilization|Training loss,0|1|2,,,Profiling from earlier decks shows where resources go.
 1045,28,match_pairs,exercise,1041,Match symptom to limit.,Out of memory↔Memory|Idle GPU↔Batching gap|High p99↔Queueing,,,,Symptoms point to the resource actually causing trouble.
 1046,28,order,exercise,1041,Order the first steps.,Set goal|Measure|Find bottleneck|Pick fix,,,,"Know the target, gather data, locate the limit, and only then choose a technique."
-1526,28,multiple_choice,exercise,1041,"Slow app, unknown cause. First step?",Rewrite model|Measure it|Buy GPUs,1,,,Find the real bottleneck before choosing any fix.
+1526,28,multiple_choice,exercise,1041,"Slow app, unknown cause. First step?",Prune it|Measure it|Quantize it,1,,,Find the real bottleneck before choosing any fix.
 1047,28,true_false,preview,1048,Some optimizations are cheap and safe; others need retraining.,,true,,,Turning on batching or caching is a config change. Retraining the weights needs a whole new training run.
 1048,28,multiple_choice,main,,Which usually comes first?,Cheap safe wins|New hardware|Retraining,0,,,"Start with low-effort, low-risk steps such as caching, batching, or a faster runtime. Some optimizations are cheap and safe; others need retraining. Training changes weights, so it costs more than cheap, safe tweaks."
 1049,28,select_blank,exercise,1048,Try config changes before ___ the model.,retraining|measuring|testing,0,,,"Retraining costs time, compute, and risk, so it comes later."
@@ -824,16 +824,16 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1061,28,true_false,preview,1062,Stop optimizing once you meet your target.,,true,,,"True: once the target is met, extra tuning adds risk and complexity for little gain."
 1062,28,multiple_choice,main,,When should you stop optimizing?,Peak load|Launch day|Target met,2,,,"Once the goal is met, extra work trades away accuracy or simplicity for little gain. Accuracy floor: An accuracy floor is the lowest quality level you are willing to accept, so any optimization that drops results below it is rejected no matter how much faster or cheaper it is."
 1063,28,select_blank,exercise,1062,Optimization stops once you meet the ___.,baseline|target|bottleneck,1,,,"A concrete target, like p95 under 500 ms, defines when you are done."
-1064,28,multiple_choice,exercise,1062,Which is a good target?,Faster|Better|p95 under 500ms,2,,,A measurable target lets you tell whether the effort worked.
-1065,28,multi_select,exercise,1062,What belongs in a target?,Latency limit|Cost limit|Accuracy floor|Random hunch,0|1|2,,,"Set limits for speed, spend, and minimum quality together."
+1064,28,multiple_choice,exercise,1062,Which is measurable?,Feels fast|Lowest latency|p95 under 500ms,2,,,A measurable target lets you tell whether the effort worked.
+1065,28,multi_select,exercise,1062,What belongs in a target?,Latency limit|Cost limit|Accuracy floor|Weight format,0|1|2,,,"Set limits for speed, spend, and minimum quality together."
 1066,28,match_pairs,exercise,1062,Match to constraint.,Latency↔Speed limit|Budget↔Cost limit|Accuracy floor↔Quality limit,,,,Together these define the acceptable region of trade-offs.
 1067,28,order,exercise,1062,Order the loop.,Set target|Optimize|Measure|Stop if met,,,,"Iterate until the measured result meets the target, then stop."
 1529,28,multiple_choice,exercise,1062,p95 already under target. Next move?,Add pruning|Keep tuning|Stop here,2,,,"Once the target is met, more tuning adds risk for little gain."
 1068,29,true_false,preview,1069,Guessing at slowness often optimizes the wrong thing.,,true,,,Teams sometimes rewrite model code while the real delay is in tokenizing or waiting in a queue.
-1069,29,multiple_choice,main,,Biggest pitfall in optimizing?,Setting targets|Testing more|Not measuring,2,,,Without profiling you might spend weeks speeding up something that was never the bottleneck. Guessing at slowness often optimizes the wrong thing.
+1069,29,multiple_choice,main,,Biggest pitfall in optimizing?,Slow hardware|Old libraries|Not measuring,2,,,Without profiling you might spend weeks speeding up something that was never the bottleneck. Guessing at slowness often optimizes the wrong thing.
 1070,29,select_blank,exercise,1069,Avoid the biggest pitfall in optimizing: always ___ first.,refactor|profile|retrain,1,,,Profiling shows what is really slow.
 1071,29,multiple_choice,exercise,1069,"Rewrite model, but queue is slow. Result?",Big gain|Slower model|Little gain,2,,,Optimizing a non-bottleneck barely changes total time.
-1072,29,multi_select,exercise,1069,Which are signs of careless optimizing?,No baseline|No profile|Clear target|Guessing,0|1|3,,,Working without data or goals is the classic trap.
+1072,29,multi_select,exercise,1069,Which are signs of careless optimizing?,No baseline|No profile|Fixed target|Guessing,0|1|3,,,Working without data or goals is the classic trap.
 1073,29,match_pairs,exercise,1069,Match pitfall to fix.,Guessing↔Profile|No baseline↔Record one|No target↔Set one,,,,Each mistake has a simple counter that earlier decks introduced.
 1074,29,categorize,exercise,1069,Good habit or pitfall?,Profile first↔Habit|Guess fixes↔Pitfall|Set targets↔Habit|Skip baseline↔Pitfall,,,,Habits are measured and goal-driven; pitfalls skip measurement.
 1530,29,multiple_choice,exercise,1069,Team rewrote model code; no speedup. Missed?,Profiling|Distilling|Caching,0,,,"Without profiling, effort can go to something that was never the bottleneck."
@@ -846,15 +846,15 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1081,29,order,exercise,1076,Order the steps of a benchmark.,Warmup|Run|Repeat|Report p95,,,,"Warm up, measure, repeat for stability, and report a percentile."
 1531,29,multiple_choice,exercise,1076,Benchmark used tiny prompts; production slower. Why?,Extra layers|Warm caches|Toy inputs,2,,,Tiny prompts do not resemble real traffic.
 1082,29,true_false,preview,1083,Good average scores can hide rare failures.,,true,,,After quantization a chatbot may keep 99% accuracy overall but stumble on unusual numbers or languages.
-1083,29,select_blank,main,,Average accuracy can hide rare ___.,slices|layers|epochs,0,,,"Average accuracy hides that small groups of unusual inputs can degrade much more. Good average scores can hide rare failures. Quantization: Quantization means storing a model's numbers with fewer bits, for example INT8 instead of FP32, to save memory and often speed things up."
-1084,29,select_blank,exercise,1083,"Check accuracy per ___, not overall.",batch|layer|slices,2,,,"A slice is a subgroup, such as one language or input type."
+1083,29,select_blank,main,,Average accuracy can hide rare ___.,slices|layers|epochs,0,,,"Average accuracy hides that small groups of unusual inputs can degrade much more. Such a subgroup is called a slice. Good average scores can hide rare failures. Quantization: Quantization means storing a model's numbers with fewer bits, for example INT8 instead of FP32, to save memory and often speed things up. Epoch: An epoch is one full pass of training over the whole set of examples."
+1084,29,select_blank,exercise,1083,"Check accuracy per ___, not overall.",batch|layer|slice,2,,,"A slice is a subgroup, such as one language or input type."
 1085,29,multiple_choice,exercise,1083,Skipped testing after quantizing. Risk?,Quiet loss|Cold starts|Higher bills,0,,,Outputs still look plausible while quality quietly falls.
 1086,29,multi_select,exercise,1083,Which slices deserve checks?,Rare languages|Long inputs|Edge cases|Average only,0|1|2,,,"Unusual conditions break first, so test them on purpose."
 1087,29,match_pairs,exercise,1083,Match each term to its meaning.,Slice↔Data subgroup|Average score↔Blends groups|Per-slice check↔Reveals hidden failures,,,,"A slice is a data subgroup, an average blends groups together, and a per-slice check reveals hidden failures."
 1088,29,categorize,exercise,1083,Overall or slice check?,Mean accuracy↔Overall|Per-language score↔Slice|Total error↔Overall|Long-input score↔Slice,,,,Slices zoom into subgroups; overall metrics blend them together.
 1532,29,multiple_choice,exercise,1083,"Overall accuracy fine, users report failures. Check?",Mean accuracy|Slice accuracy|Model size,1,,,Rare subgroups can fail while the average looks fine.
 1089,29,true_false,preview,1090,Bigger batches raise throughput but can slow each request.,,true,,,"Waiting to fill a batch of 32 gives the GPU more work per pass, but the first request waits."
-1090,29,multi_select,main,,What do huge batches do?,Raise throughput|Slows users|Cut waiting|Lower throughput,0|1,,,"Requests wait for the batch to fill and run, so individual response time grows. Bigger batches raise throughput but can slow each request. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models."
+1090,29,multi_select,main,,What do huge batches do?,Raise throughput|Slow users|Cut waiting|Lower throughput,0|1,,,"Requests wait for the batch to fill and run, so individual response time grows. Bigger batches raise throughput but can slow each request. GPU: A GPU (graphics processing unit) is a chip with thousands of small cores and its own fast memory, which makes it the usual choice for running and training models."
 1091,29,select_blank,exercise,1090,Batching trades ___ for throughput.,latency|accuracy|cost,0,,,You accept some waiting to serve more requests per second.
 1092,29,multiple_choice,exercise,1090,Chat apps should prefer?,Long queues|Huge batches|Small batches,2,,,Interactive users care about response time more than raw throughput.
 1093,29,multi_select,exercise,1090,Over-optimization pitfalls include?,Throughput only|Ignoring accuracy|Balanced targets|Overtuning,0|1|3,,,"Improving one number at the expense of others, or continuing after the goal, wastes effort."
@@ -862,41 +862,41 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1095,29,order,exercise,1090,"Order by batch size, smallest first.",Batch 1|Batch 8|Batch 64,,,,Larger batches raise throughput and typically increase waiting time.
 1533,29,multiple_choice,exercise,1090,Live chat feels laggy at batch 128. Fix?,More retries|Smaller batches|Bigger batches,1,,,"Smaller batches cut waiting time, trading away some throughput."
 1693,7,true_false,preview,1694,A quantization scale turns stored integers back into real values.,,true,,,Real value is about the integer times the scale.
-1694,7,multiple_choice,main,,Real value equals integer times what?,Scale|Rank|Batch,0,,,"The quantization scale converts a stored integer back to an approximate real value. Slice: A slice is a subgroup of your test data, such as one language or input type, evaluated on its own, so a problem hidden inside a good overall average still shows up."
+1694,7,multiple_choice,main,,Real value equals integer times what?,Scale|Rank|Batch,0,,,The quantization scale converts a stored integer back to an approximate real value.
 1695,7,multiple_choice,exercise,1694,"Integer 40, quantization scale 0.5. Real value?",20|80|40|0.5,0,,,"40 x 0.5 = 20, so the approximate real value is 20."
-1696,7,select_blank,exercise,1694,The quantization scale comes from the number ___.,range|colour|name,0,,,It is chosen from the range of the numbers being quantized.
-1697,7,true_false,exercise,1694,A bigger quantization scale means coarser steps.,,true,,,Each integer step then covers a larger slice of the real range.
+1696,7,select_blank,exercise,1694,The quantization scale comes from the number ___.,range|count|order,0,,,It is chosen from the range of the numbers being quantized.
+1697,7,true_false,exercise,1694,A bigger quantization scale means coarser steps.,,true,,,Each integer step then covers a larger piece of the real range.
 1698,10,true_false,preview,1699,A teacher model guides a smaller student during distillation.,,true,,,The student learns from the teacher's outputs.
-1699,10,multiple_choice,main,,"In distillation, who is the teacher model?",Large model|Small model|Dataset,0,,,"The teacher model is the large, accurate model whose outputs guide the student. Tokenizer: A tokenizer is the program that splits raw text into word pieces using a fixed vocabulary, so the model gets numbers to work with, and then turns generated word pieces back into readable text."
-1700,10,select_blank,exercise,1699,The student learns from the teacher ___ outputs.,model's|user's|GPU's,0,,,"The student copies the teacher model's outputs, not raw labels alone."
+1699,10,multiple_choice,main,,"In distillation, who is the teacher model?",Large model|Small model|Dataset,0,,,"The teacher model is the large, accurate model whose outputs guide the student."
+1700,10,select_blank,exercise,1699,The student learns from the ___ outputs.,teacher's|tokenizer's|dataset's,0,,,"The student copies the teacher model's outputs, not raw labels alone."
 1701,10,true_false,exercise,1699,A teacher model is usually smaller than its student.,,false,,,"The teacher model is the larger, more accurate one."
-1702,10,multiple_choice,exercise,1699,Which model is the teacher model?,70B model|1B model|Tokenizer,0,,,Distilling a 70B model into a 1B model makes the 70B model the teacher.
+1702,10,multiple_choice,exercise,1699,Which model is the teacher model?,70B model|1B model|Test set,0,,,Distilling a 70B model into a 1B model makes the 70B model the teacher.
 1703,12,true_false,preview,1704,An accelerator is a chip specialized for a workload.,,true,,,"GPUs, TPUs and NPUs are all accelerators."
-1704,12,multiple_choice,main,,Which is an accelerator?,GPU|Keyboard|Router,0,,,An accelerator is a chip specialized for a workload such as neural networks.
-1705,12,multi_select,exercise,1704,Which are accelerators for neural networks?,GPU|TPU|NPU|Printer,0|1|2,,,"GPUs, TPUs and NPUs are accelerator chips; a printer is not."
+1704,12,multiple_choice,main,,Which is an accelerator?,GPU|CPU|RAM,0,,,An accelerator is a chip specialized for a workload such as neural networks.
+1705,12,multi_select,exercise,1704,Which are accelerators for neural networks?,GPU|TPU|NPU|RAM,0|1|2,,,"GPUs, TPUs and NPUs are accelerator chips; RAM is memory, not an accelerator."
 1706,12,true_false,exercise,1704,Every accelerator is also a CPU.,,false,,,An accelerator is specialized; a CPU is general purpose.
 1707,14,true_false,preview,1708,TVM optimizes models for many kinds of hardware.,,true,,,Apache TVM is an open-source compiler.
-1708,14,multiple_choice,main,,What kind of tool is TVM?,Compiler|Database|Browser,0,,,Apache TVM is an open-source compiler that optimizes models for many kinds of hardware.
+1708,14,multiple_choice,main,,What kind of tool is TVM?,Compiler|Profiler|Dataset,0,,,Apache TVM is an open-source compiler that optimizes models for many kinds of hardware.
 1709,14,true_false,exercise,1708,TVM only targets one brand of chip.,,false,,,"It targets many kinds of hardware, which is its point."
 1710,14,select_blank,exercise,1708,TVM is an open-source ___.,compiler|dataset|cloud,0,,,TVM compiles model graphs into fast code for a chosen device.
 1711,14,true_false,preview,1712,torch.compile speeds up a PyTorch model in one line.,,true,,,It compiles the model's graph for faster execution.
-1712,14,multiple_choice,main,,What does torch.compile do?,Compiles graph|Trains model|Deletes weights,0,,,torch.compile compiles a model's graph for faster execution. torch.compile speeds up a PyTorch model in one line.
-1713,14,select_blank,exercise,1712,Call ___ on a model to speed it up.,torch.compile|print|open,0,,,One call to torch.compile wraps the model with a compiled version.
+1712,14,multiple_choice,main,,What does torch.compile do?,Optimizes graph|Trains model|Prunes weights,0,,,torch.compile compiles a model's graph for faster execution. torch.compile speeds up a PyTorch model in one line.
+1713,14,select_blank,exercise,1712,Call ___ on a model to speed it up.,torch.compile|torch.save|torch.load,0,,,One call to torch.compile wraps the model with a compiled version.
 1714,14,true_false,exercise,1712,torch.compile needs a rewrite of the model.,,false,,,It is a one-line change; the model code stays as it is.
 1715,19,true_false,preview,1716,An attention head is one parallel attention computation.,,true,,,A layer runs several heads side by side.
-1716,19,multiple_choice,main,,One layer has several what?,Attention heads|Tokenizers|Datasets,0,,,A layer runs several attention heads in parallel.
+1716,19,multiple_choice,main,,One layer has several what?,Attention heads|Weight files|Datasets,0,,,A layer runs several attention heads in parallel.
 1717,19,true_false,exercise,1716,Each attention head can focus on different relationships.,,true,,,One attention head may track grammar while another tracks topic.
-1718,19,select_blank,exercise,1716,One attention head might follow ___.,grammar|colour|price,0,,,"Heads specialise, for example on grammar or topic."
+1718,19,select_blank,exercise,1716,One attention head might follow ___.,grammar|file size|batch size,0,,,"Heads specialise, for example on grammar or topic."
 1719,23,true_false,preview,1720,A cache miss means nothing was stored for the lookup.,,true,,,The model then runs as usual.
 1720,23,multiple_choice,main,,What happens on a cache miss?,Model runs|Request fails|Cache clears,0,,,"The model runs as usual, and the fresh result can be saved."
 1721,23,true_false,exercise,1720,A cache miss can save its result for later.,,true,,,The fresh answer is stored so future repeat requests hit the cache.
-1722,23,select_blank,exercise,1720,"After a cache miss, a repeat is a ___.",hit|miss|crash,0,,,"Once saved, the same request finds the stored answer: a cache hit."
+1722,23,select_blank,exercise,1720,"After a cache miss, a repeat is a ___.",hit|miss|retry,0,,,"Once saved, the same request finds the stored answer: a cache hit."
 1723,23,multiple_choice,exercise,1720,First ever request to a cache?,Cache miss|Cache hit|Expired,0,,,"Nothing is stored yet, so the first lookup is a cache miss."
 1724,23,true_false,preview,1725,A TTL sets how long a cache entry stays valid.,,true,,,TTL stands for time to live.
 1725,23,multiple_choice,main,,What does a TTL control?,Entry lifetime|Batch size|Model size,0,,,"TTL, or time to live, is how long a cache entry stays valid before it expires."
-1726,23,select_blank,exercise,1725,A TTL-expired entry is replaced by ___ answers.,fresh|stale|longer,0,,,"A TTL makes old entries expire, so they are replaced with fresh answers instead of served stale forever."
+1726,23,select_blank,exercise,1725,A TTL-expired entry is replaced by ___ answers.,fresh|stale|cached,0,,,"A TTL makes old entries expire, so they are replaced with fresh answers instead of served stale forever."
 1727,23,true_false,exercise,1725,A very long TTL risks serving stale answers.,,true,,,"The longer an entry lives, the older the answer it may return."
-1728,23,multiple_choice,exercise,1725,News answers change hourly. TTL?,Short|Very long|None,0,,,Fast-changing content needs a short TTL so answers refresh quickly.
+1728,23,multiple_choice,exercise,1725,News answers change hourly. TTL?,Short|Very long|No expiry,0,,,Fast-changing content needs a short TTL so answers refresh quickly.
 1729,25,true_false,preview,1730,Cost per request is spend divided by requests served.,,true,,,It gives one number to compare optimizations.
 1730,25,multiple_choice,main,,Cost per request divides spend by what?,Requests|Tokens only|GPUs,0,,,Cost per request is the money spent on serving divided by the requests handled.
 1731,25,multiple_choice,exercise,1730,"$50 spent, 1000 requests. Cost per request?",5 cents|50 cents|$5|$50,0,,,"$50 / 1000 = $0.05 per request, which is 5 cents."
@@ -905,31 +905,35 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1734,25,multiple_choice,main,,Per-token pricing bills by what?,Tokens|Hours|Users,0,,,Per-token pricing charges for the tokens you send and receive.
 1735,25,true_false,exercise,1734,Longer answers cost more under per-token pricing.,,true,,,More output tokens directly means a higher bill.
 1736,25,multiple_choice,exercise,1734,Shorter prompts lower which bill?,Per-token|Fixed hardware|Flat fee,0,,,Only per-token pricing shrinks when you send fewer tokens.
+1901,25,true_false,preview,1902,A model's hidden thinking can add to your bill.,,true,,,"Many models write out reasoning before the answer, and providers charge for it even when you never see it."
+1902,25,multiple_choice,main,,Reasoning tokens are billed as?,Input tokens|Output tokens|Cached tokens,1,,,"Reasoning tokens: hidden thinking text, billed as output, that also fills context space. A model's hidden thinking can add to your bill."
+1903,25,multiple_choice,exercise,1902,"Short reply, big output bill. Likely cause?",Long prompt|Reasoning tokens|Cold start,1,,,"A long hidden chain of reasoning is charged as output, even when the visible answer is short."
+1904,25,multi_select,exercise,1902,What do reasoning tokens use up?,Output limit|Context window|Model weights|Training data,0|1,,,"They count against the output limit and the context window, so a small limit can run out before any answer appears."
 1737,26,true_false,preview,1738,Edge deployment runs models close to the user.,,true,,,It avoids a trip to a central data center.
-1738,26,multiple_choice,main,,Edge deployment runs models where?,Near users|Only central|In orbit,0,,,Edge deployment runs models on devices or servers close to the user.
-1739,26,select_blank,exercise,1738,Edge deployment cuts ___ delay.,network|training|labeling,0,,,Running near the user removes much of the network round trip.
+1738,26,multiple_choice,main,,Edge deployment runs models where?,Near users|Central cloud|Model hub,0,,,Edge deployment runs models on devices or servers close to the user.
+1739,26,select_blank,exercise,1738,Edge deployment cuts ___ delay.,network|training|loading,0,,,Running near the user removes much of the network round trip.
 1740,26,true_false,exercise,1738,Edge deployment can keep data on the device.,,true,,,Data need not travel to a central data center.
 1741,26,multiple_choice,exercise,1738,Phone runs the model itself. Which is it?,Edge deployment|Cloud|Batch,0,,,A model running on the device is the clearest edge deployment.
 1742,27,true_false,preview,1743,A canary release tests few users first.,,true,,,Only a small share of traffic sees it first.
 1743,27,multiple_choice,main,,A canary release sends traffic where?,Few users|Everyone|Nobody,0,,,A small share of live traffic goes to the new model first.
 1744,27,true_false,exercise,1743,A canary release lets you roll back early.,,true,,,"Problems show up for a few users, so you can roll back before everyone is affected."
 1745,27,multiple_choice,exercise,1743,Canary release at 5% of 2000 requests. How many?,100|500|50|1000,0,,,5% of 2000 is 100 requests sent to the new model.
-1746,27,multiple_choice,exercise,1743,Canary release shows errors. Next?,Roll back|Ship all|Ignore,0,,,"Roll back, since only a few users were affected."
+1746,27,multiple_choice,exercise,1743,Canary release shows errors. Next?,Roll back|Raise share|Keep running,0,,,"Roll back, since only a few users were affected."
 1747,28,true_false,preview,1748,"Low-hanging fruit means cheap, low-risk optimizations.",,true,,,Try these first.
 1748,28,multiple_choice,main,,Which is low-hanging fruit?,Caching|Retraining|New chip,0,,,"Caching is cheap and low-risk, unlike retraining."
 1749,28,true_false,exercise,1748,Retraining is low-hanging fruit.,,false,,,It is expensive and risky; low-hanging fruit is cheap and low-risk.
 1750,28,select_blank,exercise,1748,Try low-hanging fruit like ___ first.,batching|redesign|rewriting,0,,,Batching is easy to apply and often gives quick wins.
 1751,29,true_false,preview,1752,Premature optimization speeds things up before measuring.,,true,,,It often wastes time for no real gain.
-1752,29,multiple_choice,main,,Premature optimization skips what?,Measuring|Coding|Testing UI,0,,,It means optimizing before measuring whether something is really the bottleneck. Premature optimization speeds things up before measuring.
+1752,29,multiple_choice,main,,Premature optimization skips what?,Measuring|Coding|Deployment,0,,,It means optimizing before measuring whether something is really the bottleneck. Premature optimization speeds things up before measuring.
 1753,29,true_false,exercise,1752,Profiling first avoids premature optimization.,,true,,,Measuring shows the real bottleneck before you spend effort.
 1754,29,multiple_choice,exercise,1752,Rewrote a fast function unmeasured. Which is it?,Premature optimization|Profiling|Caching,0,,,Optimizing something never shown to be slow is premature optimization.
 1755,29,true_false,preview,1756,The latency-throughput trade-off links batch size to waiting.,,true,,,Bigger batches serve more requests but each waits longer.
 1756,29,multiple_choice,main,,Bigger batches raise throughput but raise what?,Latency|Accuracy|Model size,0,,,"Each request waits longer, which is the latency-throughput trade-off. The latency-throughput trade-off links batch size to waiting."
 1757,29,true_false,exercise,1756,Batch size 1 gives the highest throughput.,,false,,,Small batches waste hardware; throughput rises with bigger batches.
-1758,29,multiple_choice,exercise,1756,Chat app needs snappy replies. Batch size?,Small|Huge|Zero,0,,,"Interactive apps favour low latency, so smaller batches."
-1759,29,multiple_choice,exercise,1756,"Overnight job, only speed overall. Batch?",Large|Tiny|One,0,,,"With no one waiting, favour throughput with large batches."
+1758,29,multiple_choice,exercise,1756,Chat app needs snappy replies. Batch size?,Small|Huge|Maximum,0,,,"Interactive apps favour low latency, so smaller batches."
+1759,29,multiple_choice,exercise,1756,"Overnight job, only speed overall. Batch?",Large|Medium|One,0,,,"With no one waiting, favour throughput with large batches."
 1760,30,true_false,preview,1761,The decode phase writes the reply.,,true,,,Each step re-reads the weights and the KV cache.
-1761,30,multiple_choice,main,,The decode phase produces tokens how?,Stepwise|Together|Backwards,0,,,"The decode phase writes the reply one token at a time, and each step re-reads the weights and the KV cache. Weights: The weights are the numbers inside a model that were learned during training and that decide what it predicts. KV cache: Memory that stores the attention keys and values of earlier tokens so a language model does not recompute them for each new token."
+1761,30,multiple_choice,main,,The decode phase produces tokens how?,Stepwise|Together|By sentence,0,,,"The decode phase writes the reply one token at a time, and each step re-reads the weights and the KV cache. Weights: The weights are the numbers inside a model that were learned during training and that decide what it predicts. KV cache: Memory that stores the attention keys and values of earlier tokens so a language model does not recompute them for each new token."
 1762,30,true_false,exercise,1761,The decode phase is limited by memory bandwidth.,,true,,,"Every step re-reads the weights and KV cache, so memory speed dominates."
 1763,30,select_blank,exercise,1761,Prefill reads the prompt; ___ writes the reply.,decode|compile|cache,0,,,The decode phase follows prefill and emits tokens step by step.
 1764,30,true_false,preview,1765,Time to first token is the wait before any output.,,true,,,It is mostly the cost of prefill.
@@ -941,17 +945,17 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1770,30,multiple_choice,exercise,1769,Time per output token 50 ms. Tokens per second?,20|50|5|200,0,,,1000 ms / 50 ms = 20 tokens per second.
 1771,30,true_false,exercise,1769,Lower time per output token means faster streaming.,,true,,,Smaller gaps between tokens make the reply appear faster.
 1772,30,true_false,preview,1773,A service level objective is a measurable performance target.,,true,,,"For example, first token under one second for 99% of requests."
-1773,30,multiple_choice,main,,What is a service level objective?,Target|Bug|Model,0,,,"It is a measurable target a service promises to meet. A service level objective is a measurable performance target. Token: A token is a small chunk of text, such as a word, part of a word or a symbol, which means a language model reads and writes text one token at a time rather than letter by letter."
+1773,30,multiple_choice,main,,What is a service level objective?,Target|Metric|Model,0,,,"It is a measurable target a service promises to meet. A service level objective is a measurable performance target. Token: A token is a small chunk of text, such as a word, part of a word or a symbol, which means a language model reads and writes text one token at a time rather than letter by letter."
 1774,30,true_false,exercise,1773,A service level objective can be vague.,,false,,,"It must be measurable, such as 99% of requests under one second."
 1775,30,multiple_choice,exercise,1773,99% of replies under 2 s is a what?,SLO|Cache|Batch,0,,,A measurable promise like this is a service level objective.
 1776,31,true_false,preview,1777,A mixture of experts activates few experts.,,true,,,A router picks the experts.
-1777,31,multiple_choice,main,,"In a mixture of experts, who picks experts?",Router|Tokenizer|User,0,,,A router activates only a few experts for each token.
+1777,31,multiple_choice,main,,"In a mixture of experts, who picks experts?",Router|Tokenizer|Scheduler,0,,,A router activates only a few experts for each token.
 1778,31,true_false,exercise,1777,A mixture of experts cuts compute per token.,,true,,,"Only a few experts run, so each token needs less compute."
 1779,31,true_false,exercise,1777,A mixture of experts needs less memory for weights.,,false,,,All experts still have to be held in memory.
 1780,21,true_false,preview,1781,Memory fragmentation wastes GPU memory in scattered gaps.,,true,,,Free memory exists but cannot fit a new request.
-1781,21,multiple_choice,main,,Memory fragmentation leaves memory how?,Scattered|Encrypted|Doubled,0,,,Reserved-but-unused space and gaps leave free memory that cannot fit a new request. Memory fragmentation wastes GPU memory in scattered gaps.
+1781,21,multiple_choice,main,,Memory fragmentation leaves memory how?,Scattered|Contiguous|Fully used,0,,,Reserved-but-unused space and gaps leave free memory that cannot fit a new request. Memory fragmentation wastes GPU memory in scattered gaps.
 1782,21,true_false,exercise,1781,Memory fragmentation can block a request despite free memory.,,true,,,The free memory sits in gaps too small for the new allocation.
-1783,21,multiple_choice,exercise,1781,Which technique reduces memory fragmentation?,PagedAttention|Dropout|Rounding,0,,,"PagedAttention stores the KV cache in blocks, avoiding big scattered gaps."
+1783,21,multiple_choice,exercise,1781,Which technique reduces memory fragmentation?,PagedAttention|Pruning|Fine-tuning,0,,,"PagedAttention stores the KV cache in blocks, avoiding big scattered gaps."
 1784,7,true_false,preview,1785,An outlier weight can hurt quantization precision.,,true,,,It stretches the quantization scale.
 1785,7,multiple_choice,main,,An outlier stretches the what?,Scale|Prompt|Batch,0,,,An unusually large weight stretches the quantization scale for its neighbours. An outlier weight can hurt quantization precision.
 1786,7,true_false,exercise,1785,One outlier can hurt its neighbours' precision.,,true,,,A stretched scale leaves fewer distinct steps for ordinary values.
@@ -960,7 +964,7 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1789,1,multiple_choice,main,,Higher temperature makes the distribution what?,Flatter|Sharper|Smaller,0,,,Higher temperature flattens the distribution; lower makes it more peaked. Temperature reshapes a model's probabilities before sampling.
 1790,1,true_false,exercise,1789,Low temperature makes replies more predictable.,,true,,,A peaked distribution keeps picking the most likely answer.
 1791,1,multiple_choice,exercise,1789,Creative story wanted. Temperature?,Higher|Lower|Zero,0,,,"A higher temperature adds variety, which suits creative writing."
-1792,1,multiple_choice,exercise,1789,Exact facts wanted. Temperature?,Lower|Higher|Random,0,,,A lower temperature makes the model stick to its likeliest answer.
+1792,1,multiple_choice,exercise,1789,Exact facts wanted. Temperature?,Lower|Higher|Maximum,0,,,A lower temperature makes the model stick to its likeliest answer.
 1793,6,true_false,preview,1794,E5M2 is an FP8 format with a wide range.,,true,,,It has 5 exponent bits and 2 detail bits.
 1794,6,multiple_choice,main,,E5M2 has how many exponent bits?,Five|Two|Four,0,,,"E5M2 uses 5 exponent bits and 2 detail bits: wider range, less precision. E5M2 is an FP8 format with a wide range."
 1795,6,true_false,exercise,1794,E5M2 has more precision than E4M3.,,false,,,"E5M2 has fewer detail bits, so it trades precision for range."
@@ -972,17 +976,17 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1801,32,match_pairs,exercise,1798,Connect the terms to what they mean.,Structured pruning↔Removes whole channels|Unstructured pruning↔Zeroes single weights|Knowledge distillation↔Student mimics teacher|Soft labels↔Full probabilities,,,,Each term is paired with its plain-language meaning.
 1802,32,match_pairs,exercise,1798,Match the terms and meanings.,DistilBERT↔Smaller BERT|Low-rank factorization↔Two thin matrices|ALBERT↔Shared-layer BERT|Tied embeddings↔Shared embedding table,,,,Each term is paired with its plain-language meaning.
 1803,32,true_false,exercise,1798,Scalar means list of numbers.,,false,,,No: Scalar means single number.
-1804,32,true_false,preview,1805,This recap revisits VRAM.,,true,,,"Right: VRAM means gPU's own memory, and the cards that follow revisit it with other terms."
+1804,32,true_false,preview,1805,This recap revisits VRAM.,,true,,,"Right: VRAM means a GPU's own memory, and the cards that follow revisit it with other terms."
 1805,32,match_pairs,main,,Match each term to its meaning.,VRAM↔GPU's own memory|Compute-bound↔Limited by math|Dynamic batching↔Collect requests briefly|Operator fusion↔Merge adjacent operations,,,,Each term is paired with its plain-language meaning.
 1806,32,match_pairs,exercise,1805,Pair every term with its gloss.,Computation graph↔Operations as nodes|Graph compiler↔Rewrites graph faster|XLA↔Google's graph compiler|Q4↔About 4-bit,,,,Each term is paired with its plain-language meaning.
 1807,32,match_pairs,exercise,1805,Which meaning fits each term?,Inference runtime↔Runs trained models|OpenVINO↔Intel's toolkit|Execution provider↔Hardware backend plugin|Autoregressive decoding↔Token by token,,,,Each term is paired with its plain-language meaning.
 1808,32,match_pairs,exercise,1805,Connect the terms to what they mean.,Grouped-query attention↔Heads share keys|Sliding-window attention↔Only recent tokens|Speculative decoding↔Draft then verify|Acceptance rate↔Drafts kept,,,,Each term is paired with its plain-language meaning.
-1809,32,true_false,preview,1810,This recap revisits Serving engine.,,true,,,"Right: Serving engine means runs model service, and the cards that follow revisit it with other terms."
+1809,32,true_false,preview,1810,This recap revisits Serving engine.,,true,,,"Right: a serving engine runs the model as a service, and the cards that follow revisit it with other terms."
 1810,32,match_pairs,main,,Match each term to its meaning.,Serving engine↔Runs model service|KV block↔Chunk of cache|Block table↔Maps cache positions|QLoRA↔LoRA on 4-bit,,,,Each term is paired with its plain-language meaning.
 1811,32,match_pairs,exercise,1810,Pair every term with its gloss.,Chunked prefill↔Split long prompts|Goodput↔Requests meeting SLO|Sharding↔Split across GPUs|Data parallelism↔Replicated model copies,,,,Each term is paired with its plain-language meaning.
 1812,32,match_pairs,exercise,1810,Which meaning fits each term?,Expert↔One sub-network|Active parameters↔Used per token|Interconnect↔GPU-to-GPU wiring|NVLink↔Fast GPU link,,,,Each term is paired with its plain-language meaning.
 1813,32,match_pairs,exercise,1810,Connect the terms to what they mean.,PCIe↔Slower expansion link|Semantic caching↔Reuse similar answers|Embedding↔Meaning as numbers|Similarity threshold↔Match cutoff,,,,Each term is paired with its plain-language meaning.
-1814,32,true_false,preview,1815,This recap revisits Model routing.,,true,,,"Right: Model routing means pick best model, and the cards that follow revisit it with other terms."
+1814,32,true_false,preview,1815,This recap revisits Model routing.,,true,,,"Right: model routing means picking the best model, and the cards that follow revisit it with other terms."
 1815,32,match_pairs,main,,Match each term to its meaning.,Model routing↔Pick best model|Cascade↔Small model first|Scale out↔Add replicas|Queue depth↔Requests waiting,,,,Each term is paired with its plain-language meaning.
 1816,32,match_pairs,exercise,1815,Pair every term with its gloss.,Right-sizing↔Just-enough hardware|Break-even point↔Options cost equal|Self-hosting↔Run it yourself|On-device inference↔Runs on phone,,,,Each term is paired with its plain-language meaning.
 1817,32,match_pairs,exercise,1815,Which meaning fits each term?,Thermal throttling↔Slows when hot|Core ML↔Apple's ML framework|Hybrid deployment↔Device plus cloud|Golden set↔Fixed known-good tests,,,,Each term is paired with its plain-language meaning.
@@ -992,80 +996,80 @@ id,unit_id,type,role,related_main_id,prompt,options,correct_index,image,audio,ex
 1821,32,match_pairs,exercise,1820,Pair every term with its gloss.,Canary release↔Few users first|Low-hanging fruit↔Cheap easy wins|Premature optimization↔Optimizing before measuring|Latency-throughput trade-off↔Bigger batches wait,,,,Each term is paired with its plain-language meaning.
 1822,32,match_pairs,exercise,1820,Which meaning fits each term?,Decode phase↔Writes reply|Time to first token↔Wait for output|Time per output token↔Gap between tokens|Service level objective↔Measurable promise,,,,Each term is paired with its plain-language meaning.
 1823,32,match_pairs,exercise,1820,Connect the terms to what they mean.,Mixture of experts↔Few experts run|Memory fragmentation↔Wasted scattered memory|Outlier↔Extreme weight|E5M2↔Wide-range FP8,,,,Each term is paired with its plain-language meaning.
-1824,1,multiple_choice,exam,,A model's weights are the numbers it:,Learns|Prints|Deletes,0,,,Change the weights and you change what the model does.
-1825,1,multiple_choice,exam,,A tensor is a grid of:,Files|Numbers|Words,1,,,"A scalar is 0-D, a vector 1-D and a matrix 2-D."
-1826,1,true_false,exam,,A 7B model has about 7 billion weights.,,true,,,The B stands for billion parameters.
-1827,1,multiple_choice,exam,,Higher temperature makes probabilities:,Flatter|Sharper|Negative,0,,,Lower temperature makes them more peaked.
-1828,2,multiple_choice,exam,,During inference the weights:,Are deleted|Stay fixed|Keep changing,1,,,Inference runs a trained model to get a prediction.
-1829,2,multiple_choice,exam,,Which pass does inference skip?,Forward|Both|Backward,2,,,The backward pass is only needed to train.
-1830,2,true_false,exam,,Training happens on every request.,,false,,,Training is rare; inference runs on every request.
-1831,3,multiple_choice,exam,,Latency is the wait for:,Training|One request|All requests,1,,,Throughput counts requests per second.
-1832,3,multiple_choice,exam,,Inference memory is filled by weights and:,Datasets|Gradients|Activations,2,,,Activations are the intermediate results.
-1833,7,multiple_choice,exam,,Serving cost mostly follows:,Hardware time|Model names|Prompt style,0,,,You pay for chip-hours.
-1834,4,multiple_choice,exam,,A profiler finds:,Licenses|Bottlenecks|Typos,1,,,A bottleneck is the slowest part limiting the system.
-1835,4,multiple_choice,exam,,A fair speed test starts with a:,Timed run|Final report|Warm-up run,2,,,The warm-up run is not counted.
-1836,4,multiple_choice,exam,,p95 latency means 95% of requests finish:,Sooner|Later|Never,0,,,p50 is the median.
-1837,4,multiple_choice,exam,,You should benchmark on the:,Cheapest cloud|Target hardware|Fastest laptop,1,,,Use realistic input sizes too.
-1838,5,multiple_choice,exam,,Making a model faster often costs some:,Memory|Money|Accuracy,2,,,That is the accuracy-speed trade-off.
-1839,5,multiple_choice,exam,,An accuracy budget is the allowed:,Loss|Gain|Cost,0,,,For example a drop of 1%.
-1840,5,multiple_choice,exam,,A baseline is the model's numbers:,Next year|Before changes|After changes,1,,,Every optimization is compared with it.
-1841,5,multiple_choice,exam,,A held-out test set is never used for:,Testing|Scoring|Training,2,,,Its score shows how well the model generalizes.
-1842,6,multiple_choice,exam,,How many bytes does one FP32 number take?,Four|Two|One,0,,,FP16 takes two and INT8 takes one.
-1843,6,multiple_choice,exam,,One FP16 number takes how many bytes?,Eight|Two|Four,1,,,It is half-precision.
-1844,6,multiple_choice,exam,,BF16 keeps FP32's number:,Detail|Size|Range,2,,,It has fewer detail bits.
-1845,6,multiple_choice,exam,,INT8 uses what share of FP16's memory?,Half|Double|A quarter,0,,,One byte versus two.
-1846,6,true_false,exam,,FP8 uses more memory than FP16.,,false,,,FP8 is roughly half of FP16.
-1847,6,multiple_choice,exam,,Rounding error is lost:,Memory|Time|Precision,2,,,A number that cannot be stored exactly is rounded.
-1848,7,multiple_choice,exam,,Post-training quantization stores numbers with fewer:,Bits|Layers|Users,0,,,It happens after training.
-1849,7,multiple_choice,exam,,The real value is roughly the integer times the:,Batch|Scale|Bias,1,,,The scale converts stored integers back to floats.
-1850,7,multiple_choice,exam,,Calibration data is used to pick:,Labels|Prompts|Ranges,2,,,A few hundred typical inputs are enough.
-1851,7,multiple_choice,exam,,Weight-only quantization shrinks the:,Weights|Activations|Dataset,0,,,Activations stay at higher precision.
-1852,7,multiple_choice,exam,,AWQ scales which weights before rounding?,All equally|Important ones|Smallest ones,1,,,It helps 4-bit models keep accuracy.
-1853,7,multiple_choice,exam,,An outlier weight stretches the quantization:,Dataset|Cache|Scale,2,,,It hurts the precision of its neighbours.
-1854,8,multiple_choice,exam,,QAT usually starts from a:,Trained model|Random model|Tiny dataset,0,,,It fine-tunes briefly with fake rounding.
-1855,8,multiple_choice,exam,,QAT is worth it when post-training loses too much:,Time|Accuracy|Memory,1,,,Very low bit widths are the typical case.
-1856,9,multiple_choice,exam,,Pruning removes which weights?,The strongest|Random ones|The weakest,2,,,It drops weights that matter least.
-1857,9,multiple_choice,exam,,Sparsity is the share of:,Zeros|Layers|Users,0,,,A 90%-sparse model has 90% zero weights.
-1858,9,multiple_choice,exam,,"After pruning, accuracy is recovered by:",Sharing|Fine-tuning|Quantizing,1,,,A short round of extra training.
-1859,10,multiple_choice,exam,,A distillation student copies the teacher's:,Hardware|Prompts|Soft labels,2,,,Soft labels are full probability outputs.
-1860,10,multiple_choice,exam,,In distillation the teacher is the:,Large model|Small model|Dataset,0,,,The student is the small model that ships.
-1861,10,true_false,exam,,A student usually matches its teacher exactly.,,false,,,It typically lands slightly below the teacher.
-1862,11,multiple_choice,exam,,Low-rank factorization splits a matrix into:,Equal halves|Single rows|Thin factors,2,,,It stores fewer weights.
-1863,11,multiple_choice,exam,,Weight sharing reuses the:,Same weights|Same prompts|Same users,0,,,ALBERT reuses one layer across all layers.
-1864,11,true_false,exam,,Shared layers still cost full compute.,,true,,,A layer reused 12 times is stored once but run 12 times.
-1865,12,multiple_choice,exam,,GPUs suit neural networks because of many:,Large caches|Fast disks|Parallel cores,2,,,Thousands of simple cores work at once.
-1866,12,multiple_choice,exam,,VRAM is a GPU's own:,Memory|Cooling|Clock,0,,,A 7B FP16 model needs about 14 GB for weights.
-1867,12,multiple_choice,exam,,An NPU is a low-power:,Disk|AI chip|Network card,1,,,It is common in phones and laptops.
-1868,12,multiple_choice,exam,,Memory-bound work waits mostly on:,Arithmetic|Network|Memory reads,2,,,Compute-bound work is limited by math.
-1869,13,multiple_choice,exam,,Batching stacks several inputs into one:,Pass|Model|Cache,0,,,It keeps the GPU's cores busy.
-1870,13,multiple_choice,exam,,A bigger batch usually adds:,Weights|Latency|Accuracy,1,,,Requests wait for the batch to fill.
-1871,13,multiple_choice,exam,,Padding gives batch items the same:,Meaning|Owner|Length,2,,,Short inputs get dummy values.
-1872,14,multiple_choice,exam,,Operator fusion combines adjacent:,Operations|Models|Devices,0,,,"For example matmul, bias add and ReLU in one kernel."
-1873,14,multiple_choice,exam,,A graph compiler optimizes the model's:,Prompt|Graph|Dataset,1,,,"TensorRT, XLA and TVM are examples."
-1874,14,multiple_choice,exam,,Compiling costs an upfront:,Dataset|License|Wait,2,,,The first request is slower.
-1875,15,multiple_choice,exam,,GGUF is a file format for running:,Local LLMs|Image editors|Databases,0,,,It comes from the llama.cpp project.
-1876,15,multiple_choice,exam,,"After converting a model, you should verify the:",Date|Outputs|File name,1,,,Compare them with the original on sample inputs.
-1877,15,multiple_choice,exam,,Q4 in a GGUF name suggests:,4 layers|4 GPUs|4-bit weights,2,,,A lower number means a smaller file.
-1878,16,multiple_choice,exam,,An inference runtime does what with a saved model?,Runs it|Trains it|Sells it,0,,,It loads the weights and executes them on a CPU or GPU.
-1879,16,multiple_choice,exam,,An execution provider is a hardware:,Prompt|Backend|Dataset,1,,,It is a plug-in in ONNX Runtime.
-1880,17,multiple_choice,exam,,A token is a chunk of:,Weights|Memory|Text,2,,,"It may be a short word, a word piece or punctuation."
-1881,17,multiple_choice,exam,,The context window limits prompt plus:,Reply|Weights|Users,0,,,It is measured in tokens.
-1882,17,multiple_choice,exam,,Longer prompts mostly raise:,Weights|Cost|Accuracy,1,,,Every extra token adds compute time and memory.
-1883,18,multiple_choice,exam,,LLMs generate replies:,All at once|Backwards|Token by token,2,,,This is autoregressive decoding.
-1884,18,multiple_choice,exam,,The KV cache holds keys and:,Values|Weights|Prompts,0,,,One pair per earlier token.
-1885,18,true_false,exam,,The KV cache grows with context length.,,true,,,It also grows with the number of requests served.
-1886,19,multiple_choice,exam,,Attention compares each token to:,The first|The last|All others,2,,,That all-pairs comparison grows with length.
-1887,19,multiple_choice,exam,,FlashAttention mainly cuts:,Memory traffic|Weights|Tokens,0,,,"GPUs often wait on memory, not math."
-1888,19,multiple_choice,exam,,Grouped-query attention shrinks the:,Batch size|KV cache|Vocabulary,1,,,Several heads share keys and values.
-1889,20,multiple_choice,exam,,A draft model in speculative decoding:,Trains weights|Stores data|Guesses tokens,2,,,The target model checks the guesses.
-1890,20,multiple_choice,exam,,Drafted tokens are checked in:,One pass|Many passes|Training,0,,,The target scores them in one parallel pass.
-1891,20,multiple_choice,exam,,Speculative speedup depends on the:,Disk speed|Acceptance rate|Batch size,1,,,It is the share of drafted tokens kept.
-1892,21,multiple_choice,exam,,Static batching runs a fixed:,Queue|Cache|Group,2,,,Idle waiting appears when requests finish early.
-1893,21,multiple_choice,exam,,Continuous batching lets finished requests:,Leave early|Wait|Restart,0,,,Waiting ones join after every token step.
-1894,21,multiple_choice,exam,,PagedAttention reduces memory:,Latency|Fragmentation|Weights,1,,,It avoids reserving one big contiguous chunk.
-1895,22,multiple_choice,exam,,LoRA adds small:,Layers|Datasets|Adapters,2,,,The base weights stay frozen.
-1896,22,multiple_choice,exam,,QLoRA keeps its frozen base in:,4-bit|8-bit|32-bit,0,,,Small adapters are trained on top.
-1897,22,true_false,exam,,Full fine-tuning updates every weight.,,true,,,LoRA updates only small adapters instead.
-1898,30,multiple_choice,exam,,TTFT is the time to the first:,Request|Batch|Token,2,,,TPOT measures the gap between streamed tokens.
-1899,30,multiple_choice,exam,,The prefill phase processes prompt tokens:,Together|Singly|Never,0,,,The decode phase then generates the reply stepwise.
-1900,30,multiple_choice,exam,,Goodput counts requests that are:,Cached|Timely|Large,1,,,It measures those meeting the SLO.
+1824,1,multiple_choice,exam,,Retraining a spam filter. What is updated inside it?,Its weights|Its inputs|Its outputs,0,,,"Training changes the weights, the numbers the model learned."
+1825,1,multiple_choice,exam,,A spreadsheet of numbers is closest to which tensor?,1-D|2-D|3-D,1,,,Rows and columns make a two-dimensional grid.
+1826,1,true_false,exam,,A file with 3 billion weights is a 3B model.,,true,,,Model size names count the weights.
+1827,1,multiple_choice,exam,,A chatbot repeats itself. Which temperature change adds variety?,Raise it|Lower it|Zero it,0,,,"A higher temperature flattens the probabilities, so other words get picked."
+1828,2,multiple_choice,exam,,A translator ran all day. Its weights are now:,Partly updated|Unchanged|Slightly larger,1,,,Using a model does not change its weights.
+1829,2,multiple_choice,exam,,A photo app labels pictures. Which work is skipped?,Forward pass|Both passes|Backward pass,2,,,Only training needs the backward pass.
+1830,2,true_false,exam,,Asking a model questions teaches it permanently.,,false,,,"Answering is inference, which leaves the weights as they are."
+1831,3,multiple_choice,exam,,You time one voice command until its answer. Measuring?,Throughput|Latency|Memory footprint,1,,,The wait for one request is latency.
+1832,3,multiple_choice,exam,,A longer input makes memory jump. What grew?,Weight file|Model code|Activations,2,,,Activations are the in-between results and grow with the input.
+1833,3,multiple_choice,exam,,Halving seconds per request on rented GPUs mainly cuts:,Serving bills|Training bills|File size,0,,,You pay for hardware time.
+1834,4,multiple_choice,exam,,Which tool shows where a service is slow?,Debugger|Profiler|Linter,1,,,A profiler measures where time is spent.
+1835,4,multiple_choice,exam,,First run: 4 s. Later: 0.2 s. Report?,The first|The fastest|Warmed-up runs,2,,,Start-up work distorts the first run.
+1836,4,multiple_choice,exam,,p95 is 300 ms. Slower requests per 100?,About 5|About 95|About 50,0,,,95 percent finish within the p95 time.
+1837,4,multiple_choice,exam,,Smartwatch app. Time the model on?,Office server|The device|Your laptop,1,,,Speed depends on the hardware that runs it.
+1838,5,multiple_choice,exam,,A smaller model answers faster. What should you check?,File name|Training date|Accuracy,2,,,Speed gains can cost some accuracy.
+1839,5,multiple_choice,exam,,Budget: 2 points. A change loses 5. It is:,Outside budget|Inside budget|A baseline,0,,,The loss is larger than the allowed loss.
+1840,5,multiple_choice,exam,,"Before shrinking a model, which step saves your reference?",Set targets|Record scores|Delete tests,1,,,A baseline is what later results are compared with.
+1841,5,multiple_choice,exam,,Test examples leaked into training. The score becomes:,Too low|Unchanged|Too high,2,,,The model has already seen the answers.
+1842,6,multiple_choice,exam,,"1,000 FP32 weights take how many bytes?","4,000|2,000|1,000",0,,,Each FP32 number takes four bytes.
+1843,6,multiple_choice,exam,,A 10 GB FP32 model in FP16?,8 GB|5 GB|2.5 GB,1,,,FP16 takes half the bytes of FP32.
+1844,6,multiple_choice,exam,,Huge values overflow in FP16. Which same-size format helps?,INT16|FP8|BF16,2,,,BF16 keeps the wide range of FP32.
+1845,6,multiple_choice,exam,,A 14 GB FP16 model in INT8 is about:,7 GB|28 GB|3.5 GB,0,,,INT8 takes half the bytes of FP16.
+1846,6,true_false,exam,,Switching FP16 weights to FP8 frees memory.,,true,,,FP8 uses one byte where FP16 uses two.
+1847,6,multiple_choice,exam,,0.1234 is saved as 0.12. This is:,Overflow|Pruning|Rounding error,2,,,The fine detail was lost when rounding.
+1848,7,multiple_choice,exam,,"A finished model must shrink today, without retraining. Use:",Post-training quantization|Quantization-aware training|Distillation,0,,,It converts a trained model directly.
+1849,7,multiple_choice,exam,,"Stored integer 30, scale 0.1. Real value?",300|3|30.1,1,,,Multiply the integer by the scale.
+1850,7,multiple_choice,exam,,Why feed sample inputs through before quantizing activations?,Train weights|Test accuracy|Find ranges,2,,,The observed values set the ranges and scales.
+1851,7,multiple_choice,exam,,"After weight-only INT8, activations stay in:",Higher precision|INT8 too|1 bit,0,,,Only the weights are compressed.
+1852,7,multiple_choice,exam,,How does AWQ protect important weights?,Deleting them|Scaling them|Copying them,1,,,Scaling before rounding keeps more of their detail.
+1853,7,multiple_choice,exam,,One huge weight makes the others' rounding:,Finer|Unchanged|Coarser,2,,,"The outlier stretches the scale, so the steps grow."
+1854,8,multiple_choice,exam,,A team wants QAT. What do they load first?,Trained weights|Random weights|Empty layers,0,,,QAT usually fine-tunes a trained model.
+1855,8,multiple_choice,exam,,4-bit conversion breaks the accuracy budget. Next option?,Prune more|Use QAT|Raise temperature,1,,,QAT teaches the model to cope with rounding.
+1856,9,multiple_choice,exam,,"Weights: 0.9, -0.7, 0.01. Magnitude pruning removes:",0.9|-0.7|0.01,2,,,"The smallest size goes first, whatever the sign."
+1857,9,multiple_choice,exam,,80 of 100 weights are zero. Sparsity is:,80%|20%|100%,0,,,Sparsity is the share of zeros.
+1858,9,multiple_choice,exam,,A pruned model got worse. What usually repairs it?,More pruning|Fine-tuning|Lower precision,1,,,Short extra training lets the remaining weights adapt.
+1859,10,multiple_choice,exam,,"Teacher says ""cat 80%"". Student copies:","Only ""cat""|Teacher's weights|Those probabilities",2,,,Soft labels carry more than the final answer.
+1860,10,multiple_choice,exam,,Distilling 70B into 1B. The student?,1B model|70B model|Both,0,,,The small model learns from the large one.
+1861,10,true_false,exam,,Distillation guarantees no accuracy loss.,,false,,,A smaller student usually loses some quality.
+1862,11,multiple_choice,exam,,A 500x500 matrix becomes 500x10 times 10x500. This is:,Magnitude pruning|Quantization|Low-rank factorization,2,,,Two thin matrices replace one big one.
+1863,11,multiple_choice,exam,,Ten layers use one set of weights. This saves:,Memory|Compute|Training data,0,,,The set is stored once but still runs every time.
+1864,11,true_false,exam,,Weight sharing makes each forward pass much faster.,,false,,,The shared layer is still computed at every use.
+1865,12,multiple_choice,exam,,Why do GPUs suit matrix math?,Strict order|Fast disks|Parallel math,2,,,Thousands of cores can work at once.
+1866,12,multiple_choice,exam,,"Model fits on disk, not GPU. Short of?",VRAM|Disk space|Clock speed,0,,,The weights must fit in the GPU's memory.
+1867,12,multiple_choice,exam,,Low-power face unlock runs on the:,Modem|NPU|Memory card,1,,,An NPU is built for low-power neural work.
+1868,12,multiple_choice,exam,,"Faster math units, same speed. The job is probably:",Compute-bound|Disk-full|Memory-bound,2,,,"It was waiting for data, not for arithmetic."
+1869,13,multiple_choice,exam,,Eight photos go through the model together. This is:,Batching|Pruning|Caching,0,,,Several inputs share one pass.
+1870,13,multiple_choice,exam,,Batch grows from 1 to 64. Each user:,Waits less|Waits longer|Loses accuracy,1,,,Requests wait for the batch and the bigger pass.
+1871,13,multiple_choice,exam,,"Lengths 3, 9, 5. Pad to:",3|17|9,2,,,Padding matches the longest item.
+1872,14,multiple_choice,exam,,Kernels for multiply and add become one. This is:,Operator fusion|Weight sharing|Batching,0,,,Adjacent operations are combined.
+1873,14,multiple_choice,exam,,A compiler wants to merge steps. It studies the:,Training log|Computation graph|Token list,1,,,The graph shows which operations feed which.
+1874,14,multiple_choice,exam,,A compiled service answers its first request slowly. Why?,Weights shrank|Accuracy dropped|Compiling first,2,,,Compilation is paid up front.
+1875,15,multiple_choice,exam,,You want to chat offline with llama.cpp. Download:,.gguf file|.csv file|.py file,0,,,llama.cpp loads GGUF model files.
+1876,15,multiple_choice,exam,,An exported model loads fine. Is the job done?,"Yes, done|Compare outputs|Retrain it",1,,,Loading does not prove the answers match.
+1877,15,multiple_choice,exam,,Laptop is short of RAM. Which GGUF download?,Q8|FP16|Q4,2,,,Q4 stores about four bits per weight.
+1878,16,multiple_choice,exam,,A saved model needs software to execute it:,A runtime|A tokenizer|An optimizer,0,,,A runtime loads and runs the model.
+1879,16,multiple_choice,exam,,"Same ONNX model, Intel chip. Change:",The weights|Execution provider|Training data,1,,,The provider connects the runtime to the hardware.
+1880,17,multiple_choice,exam,,"""Unbelievable"" split into ""un"", ""believ"", ""able"". Each piece:",Layer|Word|Token,2,,,Tokens are the chunks of text a model reads.
+1881,17,multiple_choice,exam,,"Window 8,000, prompt 7,500. Room for the reply?","500|8,000|15,500",0,,,Prompt and reply share the window.
+1882,17,multiple_choice,exam,,You paste a whole manual into every question. Expect:,Lower bills|Higher bills|Better weights,1,,,Every input token costs time and money.
+1883,18,multiple_choice,exam,,A 50-token reply needs about how many decoding steps?,One|Five|Fifty,2,,,Each step produces one new token.
+1884,18,multiple_choice,exam,,Turn 20 reuses earlier work via:,KV cache|New weights|Bigger vocabulary,0,,,Stored keys and values avoid recomputing.
+1885,18,true_false,exam,,Longer chats need more GPU memory.,,true,,,The KV cache grows with every token.
+1886,19,multiple_choice,exam,,Text doubles in length. Full attention work grows about:,2 times|Same|4 times,2,,,Every token is compared with every earlier one.
+1887,19,multiple_choice,exam,,"With FlashAttention, a model's answers are:",Essentially unchanged|Much shorter|Less accurate,0,,,It computes the same result with less memory traffic.
+1888,19,multiple_choice,exam,,32 query heads share 8 key-value heads. Cache becomes:,4x bigger|4x smaller|Unchanged,1,,,There are a quarter as many key and value sets.
+1889,20,multiple_choice,exam,,What proposes several tokens ahead in speculative decoding?,Target model|The tokenizer|Small model,2,,,"The small draft model guesses, the large one checks."
+1890,20,multiple_choice,exam,,A draft guesses five tokens. The target checks them:,Together|One-by-one|By retraining,0,,,One pass verifies the whole run.
+1891,20,multiple_choice,exam,,Speculative decoding gave no speedup. Likely cause?,Extra VRAM|Poor guesses|FP16 weights,1,,,Rejected guesses waste work.
+1892,21,multiple_choice,exam,,One long reply keeps seven batch slots idle. System?,Continuous batching|Dynamic batching|Static batching,2,,,A static group finishes only when the longest does.
+1893,21,multiple_choice,exam,,A slot frees mid-run. Continuous batching then:,Admits another|Waits longer|Restarts batch,0,,,Waiting requests join at once.
+1894,21,multiple_choice,exam,,Cache memory is full of unused reservations. Use:,Longer prompts|Paged blocks|Higher precision,1,,,Blocks are given out only as needed.
+1895,22,multiple_choice,exam,,"To teach your writing style cheaply, train:",All weights|The tokenizer|Small adapters,2,,,LoRA trains small adapters and freezes the base.
+1896,22,multiple_choice,exam,,QLoRA saves memory mainly by storing the base:,At 4-bit|At FP32|As text,0,,,The frozen base is kept in 4-bit.
+1897,22,true_false,exam,,LoRA updates every weight of the base model.,,false,,,The base stays frozen; only adapters learn.
+1898,30,multiple_choice,exam,,"Blank for 6 s, then streams. Metric?",TPOT|Vocabulary|TTFT,2,,,The first token is late.
+1899,30,multiple_choice,exam,,"Which phase reads your 5,000-token question?",Prefill|Decode|Training,0,,,Prefill processes the prompt.
+1900,30,multiple_choice,exam,,"100 requests, 100 finish, 60 on time. Goodput counts:",All 100|The 60|The 40,1,,,Only requests meeting the target count.

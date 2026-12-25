@@ -18,7 +18,7 @@ Nobody wants to build this scheduling by hand, and that is where a **serving eng
 **vLLM** is an open-source serving engine for language models. It is known for continuous batching and for a memory technique called PagedAttention, which together let it serve many users at once on one GPU. It runs on several makes of hardware, and many teams choose it first.
 
 ## TensorRT-LLM {#tensorrt-llm}
-**TensorRT-LLM** is NVIDIA's library for compiling and serving fast language-model engines. You get heavily tuned inference, often the fastest available on NVIDIA GPUs. The catch is that it works only on NVIDIA GPUs, and models need a compile step first.
+**TensorRT-LLM** is NVIDIA's library for serving language models fast. In current releases it runs directly through a PyTorch backend on NVIDIA GPUs, so models load without a separate compile step. You get heavily tuned inference, often the fastest available on NVIDIA hardware. The catch is that it works only on NVIDIA GPUs.
 
 ## A worked example {#example}
 Let's compare the two schemes on eight requests, served by four slots. The lengths below are the reply lengths in steps.
@@ -59,4 +59,4 @@ A common slip is judging a serving engine with one benchmark in which every requ
 - Static batching holds every slot until the longest reply finishes.
 - Continuous batching swaps finished requests out after every step, which keeps the batch full.
 - A serving engine bundles scheduling, batching and memory management.
-- vLLM is an open-source engine, and TensorRT-LLM is NVIDIA's compiled, NVIDIA-only option.
+- vLLM is an open-source engine, and TensorRT-LLM is NVIDIA's heavily tuned, NVIDIA-only option.

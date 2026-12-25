@@ -1,9 +1,9 @@
 # Model routing and cascades: the right model for each request
 
-**Covers:** Model routing, Cascade
+**Covers:** Model routing, Cascade, Router
 
 ## One model for everything is wasteful {#overview}
-Not every request needs the biggest model. A question like "what is 2 + 2?" or "summarise this one-line note" can be answered by a small, cheap model as well as by a large one. A hard question may need the big one. If you send everything to the largest model, you pay for power that most requests never use. Routing fixes that by matching each request to a model that suits it.
+Not every request needs the biggest model. A question like "what is 2 + 2?" or "summarise this one-line note" can be answered by a small, cheap model as well as by a large one. A hard question may need the big one. If you send everything to the largest model, you pay for power that most requests never use. Routing fixes that by matching each request to a model that suits it. The part that makes this choice is called a router.
 
 ## Model routing {#model-routing}
 **Model routing** sends each request to the most suitable model: a cheap small one for easy tasks, a large one for hard tasks. Something has to decide, and there are a few common ways. You can use simple rules based on the task type, a small classifier that predicts how hard the request is, or the model's own confidence. Done well, routing saves money without hurting quality on the requests that matter.

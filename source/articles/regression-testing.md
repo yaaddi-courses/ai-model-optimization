@@ -1,9 +1,9 @@
 # Regression testing after optimizing
 
-**Covers:** Regression, Golden set, Canary release, Shadow testing
+**Covers:** Regression, Golden set, Canary release, Shadow testing, Rollback
 
 ## Faster is only good if it is still right {#overview}
-Every optimization changes the model or the way it runs, and any change can break something that used to work. A smaller model may get a rare kind of question wrong. A new runtime may round a number differently. You find out only if you look. So testing after an optimization is not optional extra work. It is what turns "it is faster" into "it is faster and still correct".
+Every optimization changes the model or the way it runs, and any change can break something that used to work. A smaller model may get a rare kind of question wrong. A new runtime may round a number differently. You find out only if you look. So testing after an optimization is not optional extra work. It is what turns "it is faster" into "it is faster and still correct". And if a new version does misbehave in production, a rollback switches back to the previous one.
 
 ## Regression {#regression}
 A **regression** is a change that makes something that used to work correctly get worse. After an optimization, a regression could be a drop in accuracy, a new kind of wrong answer or a broken edge case. The word covers speed too: a change that makes a fast thing slow is a regression as well. The point of testing is to catch these before your users do.

@@ -1,6 +1,6 @@
 # CPUs, GPUs and other accelerators: choosing the chip
 
-**Covers:** CPU, GPU, VRAM, NPU, TPU, Accelerator
+**Covers:** CPU, GPU, VRAM, NPU, TPU, Accelerator, GPUs, CPUs, NPUs, TPUs
 
 ## Why the chip matters {#overview}
 The same model can answer in a fraction of a second on one chip and take many seconds on another. Why such a gap? A model is made of a huge number of simple multiplications, and chips differ greatly in how well they handle that kind of work. So choosing the chip is one of the biggest levers you have on speed and cost. Let's go through the main kinds and what each one is good at.

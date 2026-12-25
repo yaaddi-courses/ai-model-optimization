@@ -3,7 +3,7 @@
 **Covers:** Parallelism, Sharding, Data parallelism, Tensor parallelism, Pipeline parallelism
 
 ## When one GPU is not enough {#overview}
-Some models are too big for one GPU's memory. A model with 70 billion weights at 16 bits needs about 140 GB for the weights alone, and the largest single GPUs offer around 80 GB. Other times a model fits, but a single GPU cannot serve enough users. In both cases the answer is to use more than one GPU. There are several ways to divide the work, and each solves a different problem. Let's go through them.
+Some models are too big for one GPU's memory. A model with 70 billion weights at 16 bits needs about 140 GB for the weights alone, which will not fit on a common 80 GB datacenter GPU (and even newer GPUs with 141 to 192 GB or more run out on larger models). Other times a model fits, but a single GPU cannot serve enough users. In both cases the answer is to use more than one GPU. There are several ways to divide the work, and each solves a different problem. Let's go through them.
 
 ## Parallelism {#parallelism}
 **Parallelism** means doing many operations at the same time. It is what makes a GPU fast in the first place, since thousands of cores multiply different numbers at once. In multi-GPU serving, the word covers the different ways of spreading a model or its traffic over several GPUs, which we describe below.

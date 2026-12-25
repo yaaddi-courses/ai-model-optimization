@@ -1,6 +1,6 @@
 # Cost per request: renting an API or running your own
 
-**Covers:** Cost per request, Cost-per-request, Right-sizing, Per-token pricing, Break-even point, Self-hosting, API
+**Covers:** Cost per request, Cost-per-request, Right-sizing, Per-token pricing, Reasoning tokens, Break-even point, Self-hosting, API, APIs
 
 ## Putting a price on every answer {#overview}
 Speed and size are not the goal in themselves. A team usually optimizes to save money, and the easiest way to compare money is as a cost for each answer. In this article we compute that number, look at how providers charge for their models, and work out when it pays to run your own.
@@ -13,6 +13,9 @@ How do most people use a model without owning one? Through an **API**, short for
 
 ## Per-token pricing {#per-token-pricing}
 Providers usually charge by the amount of text. With **per-token pricing**, you pay for the tokens you send in and the tokens you get back, often quoted per million tokens. Output tokens usually cost more than input tokens. Longer prompts and longer answers cost proportionally more, so trimming a prompt saves money directly.
+
+## Reasoning tokens {#reasoning-tokens}
+Many current models think before they answer. **Reasoning tokens** are the tokens such a model writes while working out its reply. You often do not see them, or see only a summary, yet providers bill them as output tokens. They also take up room in the context window and count against the output limit. So a two-line answer can cost as much as a long one, and a limit set too low can be used up before any answer appears. When you estimate cost, read the token counts the provider reports rather than counting the words on screen. Many services let you lower the reasoning effort for easy tasks.
 
 ## Self-hosting {#self-hosting}
 The other route is **self-hosting**: running a model on hardware you rent or own, instead of calling a provider's API. It gives you control over the model, its data and its speed, and at high volume it can cost less. It also means you take on the operations work: deployment, scaling, monitoring and handling failures.
@@ -57,6 +60,7 @@ A common slip is counting only the hardware bill when comparing self-hosting wit
 ## Key points {#key-points}
 - Cost per request divides total spending by the number of requests, giving one number you can compare.
 - An API sells model access, and per-token pricing charges for tokens in and out.
+- Reasoning tokens are billed as output, even when you cannot see them.
 - Self-hosting trades a fixed cost and operations work for a low cost per request.
 - The break-even point tells you at what volume the two options cost the same.
 - Right-sizing avoids paying for hardware that stays idle.

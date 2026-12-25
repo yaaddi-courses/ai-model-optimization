@@ -1,9 +1,9 @@
 # INT4, INT32 and FP64: the formats at both extremes
 
-**Covers:** INT4, 4-bit weights, INT32, FP64
+**Covers:** INT4, 4-bit weights, INT32, FP64, FP4
 
 ## Beyond the common formats {#overview}
-FP32, FP16 and INT8 cover most everyday work, but you will meet formats on either side of them. Some are far smaller and squeeze a model into very little memory. Others are far larger and are rarely worth their cost in a model. Knowing where each one sits keeps you from confusing them, which is a classic trap in exam questions and in real planning. Let's go through them from small to large.
+FP32, FP16 and INT8 cover most everyday work, but you will meet formats on either side of them. Some, such as INT4 or FP4 (a 4-bit floating-point format used on some modern datacenter GPUs), are far smaller and squeeze a model into very little memory. Others are far larger and are rarely worth their cost in a model. Knowing where each one sits keeps you from confusing them, which is a classic trap in exam questions and in real planning. Let's go through them from small to large.
 
 ## INT4 {#int4}
 **INT4** is a 4-bit whole-number format. Four bits give only 16 different patterns, so the values run from −8 to 7. Two INT4 values fit in a single byte.
@@ -11,7 +11,7 @@ FP32, FP16 and INT8 cover most everyday work, but you will meet formats on eithe
 A grid that coarse cannot store a weight exactly. So INT4 is always used together with a scale that stretches the 16 steps over the real range of the weights. Its job is to shrink the weights of large models to a quarter of their size at 16 bits.
 
 ## 4-bit weights {#4-bit-weights}
-**4-bit weights** is the name for a model whose weights are each stored in 4 bits, usually as INT4 or a similar 4-bit code. The memory saving is large. A model with 7 billion weights needs about 3.5 GB for its weights, compared with 14 GB at 16 bits.
+**4-bit weights** is the name for a model whose weights are each stored in 4 bits, such as INT4 or, on recent datacenter GPUs, as a 4-bit floating-point format such as MXFP4 or NVFP4 (both kinds of FP4). The memory saving is large. A model with 7 billion weights needs about 3.5 GB for its weights, compared with 14 GB at 16 bits.
 
 The price is coarser numbers. Careful methods keep the accuracy loss small, and many large models run well at 4 bits. Small models tend to suffer more, because they have less spare capacity to absorb the rounding.
 
@@ -51,6 +51,6 @@ A common slip is mixing up a number's type with its size. A format's name tells 
 
 ## Key points {#key-points}
 - INT4 stores 16 values (−8 to 7), so it always needs a scale to be useful.
-- 4-bit weights cut a model's weight memory to a quarter of the 16-bit size.
+- 4-bit weights (such as INT4 or FP4) cut a model's weight memory to a quarter of the 16-bit size.
 - INT32 uses 32 bits per value and serves counting and accumulation, not weight storage.
 - FP64 doubles FP32's memory and is not worth it for model weights.

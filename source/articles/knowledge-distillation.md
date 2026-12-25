@@ -1,9 +1,9 @@
 # Knowledge distillation: a small model learns from a big one
 
-**Covers:** Knowledge distillation, Teacher model, Student model, Soft labels, Temperature, DistilBERT, BERT, ResNet
+**Covers:** Knowledge distillation, Teacher model, Student model, Soft labels, Temperature, DistilBERT, BERT, ResNet, Distillation
 
 ## The idea {#overview}
-Suppose you want a small model that behaves like a big one. You could cut the big model down, but there is another way: train a different, smaller model to imitate it. This is **knowledge distillation**. A large, accurate model guides a small one during training. The small one ends up much cheaper to run, and it keeps a good part of the large one's quality. The shrinking happens through learning, not through deleting or rounding.
+Suppose you want a small model that behaves like a big one. You could cut the big model down, but there is another way: train a different, smaller model to imitate it. This is **knowledge distillation**, often just called distillation. A large, accurate model guides a small one during training. The small one ends up much cheaper to run, and it keeps a good part of the large one's quality. The shrinking happens through learning, not through deleting or rounding.
 
 ## Teacher model {#teacher-model}
 Every lesson needs a teacher. The **teacher model** is the large, accurate model whose behaviour you want to copy. You use it only for its answers. Its own weights are not changed during distillation, and you do not need to deploy it afterwards.

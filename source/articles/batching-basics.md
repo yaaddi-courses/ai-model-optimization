@@ -1,12 +1,12 @@
 # Batching: keeping the hardware busy
 
-**Covers:** Batching, Utilization, GPU utilization, Dynamic batching, Padding
+**Covers:** Batching, Utilization, GPU utilization, Dynamic batching, Padding, Batch, Batches
 
 ## One at a time wastes the chip {#overview}
 A GPU is built to do thousands of operations at the same moment. If you give it one request at a time, most of that capacity sits idle while it reads the weights for a single small job. Think of a bus that drives across town with one passenger. The better plan is to hand the chip several requests together, so one reading of the weights serves all of them. This is the most widely used way to raise throughput, and in this article we look at how it works and where it costs you.
 
 ## Batching {#batching}
-**Batching** means grouping several inputs and processing them in one pass. The weights are read once, and every input in the group is multiplied with them together. Throughput rises, because the cost of reading is shared. There is a trade-off, though. Each request may wait for the group to fill, and the group takes a little longer to compute than a single request would.
+**Batching** means grouping several inputs and processing them in one pass. Such a group is called a batch. The weights are read once, and every input in the group is multiplied with them together. Throughput rises, because the cost of reading is shared. There is a trade-off, though. Each request may wait for the group to fill, and the group takes a little longer to compute than a single request would.
 
 ## Utilization {#utilization}
 How do you know whether a chip is being used well? **Utilization** is the share of a chip's capacity that is doing useful work. A chip that is busy 30% of the time, or that uses 30% of its arithmetic units, has a utilization of 30%. Low utilization is a sign that you are paying for capacity you do not use.

@@ -1,9 +1,9 @@
 # Inference runtimes: ONNX Runtime, OpenVINO and execution providers
 
-**Covers:** Inference runtime, ONNX Runtime, OpenVINO, Execution provider
+**Covers:** Inference runtime, ONNX Runtime, OpenVINO, Execution provider, Runtime, Runtimes, Backend, Backends
 
 ## Running a saved model {#overview}
-A file full of weights does nothing on its own, much like a recipe does not cook anything. Something must load it, send it inputs and run the arithmetic on the chip that is available. You could write all of that by hand for every device, but nobody wants to. A runtime does it for you, and in this article we see how.
+A file full of weights does nothing on its own, much like a recipe does not cook anything. Something must load it, send it inputs and run the arithmetic on the chip that is available. You could write all of that by hand for every device, but nobody wants to. A runtime does it for you: it is the software that loads a saved model and runs it on the hardware. The part of such a tool that does the work on one particular kind of hardware is called a backend. In this article we see how the pieces fit.
 
 ## Inference runtime {#inference-runtime}
 An **inference runtime** is the program that loads a trained model and carries out its arithmetic efficiently on the chip you have. You can ask for predictions without writing any low-level code. The runtime handles memory, picks fast implementations of each operation, and often applies optimizations such as fusing steps. Runtimes only run models. They do not train them.

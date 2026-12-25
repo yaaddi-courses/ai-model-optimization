@@ -1,6 +1,6 @@
 # On-device and edge deployment
 
-**Covers:** On-device inference, Edge deployment, Thermal throttling, Core ML, Hybrid deployment, GPS
+**Covers:** On-device inference, Edge deployment, Thermal throttling, Core ML, Hybrid deployment, GPS, MLX
 
 ## Moving the model closer to the user {#overview}
 So far we have pictured the model in a data centre, with users sending requests across the network. Running it somewhere else has real advantages. The reply does not wait for a network round trip. The service works without a connection. Private data never leaves the person's device, and you do not pay for a server on every use. The price is that the hardware is small and varied, so the model has to be small too.
@@ -15,7 +15,7 @@ So far we have pictured the model in a data centre, with users sending requests 
 Small devices cannot shed heat as fast as servers can. **Thermal throttling** is when hardware slows itself down to avoid overheating. A phone running a heavy model may be quick for the first minute, and then drop to half speed. Short bursts of work suit a phone well. Sustained work does not, so test the speed over minutes, not seconds.
 
 ## Core ML {#core-ml}
-**Core ML** is Apple's framework for running machine learning models on iPhones, iPads and Macs. You give it a converted model, and it decides how to split the work between the CPU, the GPU and the device's Neural Engine, which is Apple's neural processing unit. The app does not have to make that choice.
+**Core ML** is Apple's framework for running machine learning models on iPhones, iPads and Macs. You give it a converted model, and it decides how to split the work between the CPU, the GPU and the device's Neural Engine, which is Apple's neural processing unit. The app does not have to make that choice. Apple's newer stack also includes MLX (Apple's machine learning library for Apple Silicon), the Foundation Models framework and, announced in 2026, Core AI, which Apple presents for running neural networks and large language models on its devices.
 
 ## Hybrid deployment {#hybrid-deployment}
 Why choose only one place? In **hybrid deployment**, inference is split between the device and the cloud. For example, a small model on the phone answers easy requests at once, and hard ones go to a bigger model on a server. This balances speed, cost and quality, and it keeps working in a basic way when the network is down.

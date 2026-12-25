@@ -3,7 +3,7 @@
 **Covers:** FP8, E4M3, E5M2, E8M7, E2M5
 
 ## What is FP8? {#overview}
-You may already know that floating-point numbers such as FP16 and BF16 store a sign, an exponent and a fraction. **FP8** applies the same idea in only 8 bits, which is half the memory of FP16. Newer GPUs have hardware that works directly on FP8, so it can make a model both smaller and faster.
+You may already know that floating-point numbers such as FP16 and BF16 store a sign, an exponent and a fraction. **FP8** applies the same idea in only 8 bits, which is half the memory of FP16. Modern datacenter GPUs have hardware that works directly on FP8, so it can make a model both smaller and faster.
 
 There is a catch. Eight bits leave very little room. Once the sign takes one bit, the remaining seven must be shared between the exponent and the fraction. Every split is a compromise, and that is why there is more than one FP8 format.
 

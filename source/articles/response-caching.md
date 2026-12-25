@@ -1,9 +1,9 @@
 # Response caching: not running the model at all
 
-**Covers:** Response cache, Cache hit, Cache miss, Cache misses, TTL
+**Covers:** Response cache, Cache hit, Cache miss, Cache misses, TTL, Cache, Caches
 
 ## The cheapest request is the one you skip {#overview}
-Every optimization so far makes the model run faster or cheaper. A cache goes further: for some requests, the model does not run at all. Many services get the same questions again and again, such as "what are your opening hours?" or the same document summarised for many people. If the answer was good once, it can be returned from storage in microseconds at almost no cost.
+Every optimization so far makes the model run faster or cheaper. A cache, a store that keeps earlier results for reuse, goes further: for some requests, the model does not run at all. Many services get the same questions again and again, such as "what are your opening hours?" or the same document summarised for many people. If the answer was good once, it can be returned from storage in microseconds at almost no cost.
 
 ## Response cache {#response-cache}
 A **response cache** stores previous model answers, keyed by the request. When the same request arrives again, the service looks it up and returns the saved answer instead of calling the model. A cache can be as small as a dictionary in memory or as large as a shared database across many servers.

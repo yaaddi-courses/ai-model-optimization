@@ -1,12 +1,12 @@
 # Attention and the KV cache: how a model remembers what it has read
 
-**Covers:** Attention, Attention head, KV, KV cache, Autoregressive decoding
+**Covers:** Attention, Attention head, KV, KV cache, Autoregressive decoding, Transformer
 
 ## How a language model writes {#overview}
 When you type a message on your phone, you pick one word at a time, and each word depends on the ones before it. A language model writes the same way. It does not produce a whole reply at once; it produces one piece at a time. This one fact explains most of the memory and speed problems of serving language models, and it is the reason a special cache exists. To follow the story, we need three ideas: attention, the step-by-step writing loop, and the cache that keeps the loop from repeating work.
 
 ## Attention {#attention}
-Take the sentence "The trophy did not fit in the suitcase because it was too big". What does "it" mean? You know it is the trophy, because you looked back at the earlier words. The model needs to do the same look-back, and **attention** is the step where it does. Each token is compared with the other tokens in the text, so that the model can decide which ones matter most for predicting what comes next.
+Take the sentence "The trophy did not fit in the suitcase because it was too big". What does "it" mean? You know it is the trophy, because you looked back at the earlier words. Most language models are transformers: a transformer is a neural network design built around this kind of look-back. The model needs to do the same look-back, and **attention** is the step where it does. Each token is compared with the other tokens in the text, so that the model can decide which ones matter most for predicting what comes next.
 
 How does the comparison work? For each token the model builds three lists of numbers. A **query** says what the token is looking for. A **key** and a **value** describe what the token has to offer. A token compares its query with every key, and this gives a score for each earlier token. The scores say how much to listen to each one, and the model mixes the values in those proportions.
 
